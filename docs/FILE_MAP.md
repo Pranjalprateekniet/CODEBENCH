@@ -12,6 +12,8 @@
 - `apps/api/Dockerfile` — Python 3.12 slim container running FastAPI via `uvicorn`.
 - `apps/api/pyproject.toml` — FastAPI, SQLAlchemy 2, Alembic, and psycopg dependencies, plus pytest and ruff config.
 - `apps/api/app/main.py` — Minimal FastAPI app and settings exposing `GET /health`.
+- `apps/api/app/catalogue/schema.py` — Pydantic v2 Question JSON schema (`java`/`python`/`cpp` starter code), SHA-256 hash, and file loader.
+- `apps/api/app/catalogue/importer.py` — Idempotent CLI seed importer for `content/questions/*.json` and `APP_ENV=dev`-gated dev user seeding.
 - `apps/api/app/db/models.py` — SQLAlchemy 2 declarative models for the 10 Phase 1 catalogue tables (OAuth-ready `users`, JSONB `starter_code`).
 - `apps/api/app/db/session.py` — Minimal SQLAlchemy 2 engine, `SessionLocal`, `get_db()`, and psycopg URL normalizer.
 - `apps/api/alembic.ini` — Alembic configuration pointing to `migrations/`.
@@ -19,6 +21,8 @@
 - `apps/api/migrations/versions/0001_phase1_catalogue.py` — Initial upgrade/downgrade migration for the 10 Phase 1 catalogue tables.
 - `apps/api/tests/test_health.py` — Smoke test verifying `GET /health` returns 200 OK.
 - `apps/api/tests/test_models.py` — Schema tests for Phase 1 table scope, OAuth-ready `users`, `starter_code` JSONB, `drafts` uniqueness, and Alembic revision.
+- `apps/api/tests/test_importer.py` — Tests for Question JSON validation (valid + invalid) and idempotent re-import behavior.
+- `content/questions/pair-sum-indices.json` — Original sample question JSON (Java, Python, C++ starter code) for validator and importer testing.
 - `apps/web/Dockerfile` — Node 20 slim container running the Next.js dev server.
 - `apps/web/package.json` — Next.js 15, React 19, TypeScript, and Tailwind v4 scripts and dependencies.
 - `apps/web/tsconfig.json` — Strict TypeScript configuration for Next.js.

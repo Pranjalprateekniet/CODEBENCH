@@ -1,0 +1,43 @@
+{
+  "slug": "pair-sum-indices",
+  "version": 1,
+  "title": "Pair Sum Indices",
+  "difficulty": "easy",
+  "topics": ["arrays", "hashing"],
+  "statement_md": "Given an array of integers `nums` and an integer `target`, return the indices of two distinct elements whose values add up to `target`. You may assume exactly one valid pair exists, and you may return the indices in any order.",
+  "constraints_md": "- `2 <= nums.length <= 10^5`\n- `-10^9 <= nums[i], target <= 10^9`\n- Exactly one valid answer exists.",
+  "examples": [
+    {
+      "input": "nums = [2, 7, 11, 15], target = 9",
+      "output": "[0, 1]",
+      "explanation": "nums[0] + nums[1] == 2 + 7 == 9."
+    },
+    {
+      "input": "nums = [3, 2, 4], target = 6",
+      "output": "[1, 2]"
+    }
+  ],
+  "starter_code": {
+    "java": "class Solution {\n    public int[] pairSumIndices(int[] nums, int target) {\n        return new int[0];\n    }\n}\n",
+    "python": "class Solution:\n    def pair_sum_indices(self, nums: list[int], target: int) -> list[int]:\n        return []\n",
+    "cpp": "#include <vector>\n\nclass Solution {\npublic:\n    std::vector<int> pairSumIndices(std::vector<int>& nums, int target) {\n        return {};\n    }\n};\n"
+  },
+  "signature": {
+    "name": "pairSumIndices",
+    "params": [
+      {"name": "nums", "type": "int[]"},
+      {"name": "target", "type": "int"}
+    ],
+    "returns": "int[]"
+  },
+  "limits": {
+    "time_ms": 2000,
+    "memory_kb": 262144
+  },
+  "source_metadata": {
+    "name": "CodeBench Original",
+    "licence": "original",
+    "confidence": 1.0
+  }
+}
+
