@@ -4,4 +4,20 @@
 - `docs/AI Mock Interview Platform Development Planner.pdf` — Master development planner (v1.1) with architecture, schema, and 5-phase task tracker.
 - `docs/decisions.md` — Finalized Phase 1 open decisions (OD-1 to OD-5) for Task P1-01.
 - `docs/FILE_MAP.md` — One-line index of repository files.
-
+- `docker-compose.yml` — Local multi-service setup for `postgres`, `api`, and `web` (no Redis or Judge0).
+- `.env.example` — Environment template with Postgres, `APP_ENV=dev`, `DEV_USER_EMAIL`, and API URL (no OAuth secrets).
+- `.gitignore` — Excludes `.env`, Python caches/venvs, and Node/Next.js build artifacts from git.
+- `scripts/check_loc.py` — Enforces <= 250 LOC per file and <= 9,500 total LOC under `apps/` (non-blank, non-comment).
+- `.github/workflows/ci.yml` — Minimal GitHub Actions CI for LOC check, API lint/tests, and web lint/typecheck/build.
+- `apps/api/Dockerfile` — Python 3.12 slim container running FastAPI via `uvicorn`.
+- `apps/api/pyproject.toml` — FastAPI backend dependencies, pytest config, and ruff lint config.
+- `apps/api/app/main.py` — Minimal FastAPI app and settings exposing `GET /health`.
+- `apps/api/tests/test_health.py` — Smoke test verifying `GET /health` returns 200 OK.
+- `apps/web/Dockerfile` — Node 20 slim container running the Next.js dev server.
+- `apps/web/package.json` — Next.js 15, React 19, TypeScript, and Tailwind v4 scripts and dependencies.
+- `apps/web/tsconfig.json` — Strict TypeScript configuration for Next.js.
+- `apps/web/next.config.ts` — Minimal Next.js configuration.
+- `apps/web/postcss.config.mjs` — PostCSS config enabling `@tailwindcss/postcss` for Tailwind v4.
+- `apps/web/src/app/globals.css` — Root stylesheet importing Tailwind v4.
+- `apps/web/src/app/layout.tsx` — Minimal Next.js root layout.
+- `apps/web/src/app/page.tsx` — Placeholder home page confirming the Phase 1 web scaffold is running.
