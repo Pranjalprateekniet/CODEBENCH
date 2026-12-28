@@ -22,7 +22,16 @@
 - `apps/api/tests/test_health.py` — Smoke test verifying `GET /health` returns 200 OK.
 - `apps/api/tests/test_models.py` — Schema tests for Phase 1 table scope, OAuth-ready `users`, `starter_code` JSONB, `drafts` uniqueness, and Alembic revision.
 - `apps/api/tests/test_importer.py` — Tests for Question JSON validation (valid + invalid) and idempotent re-import behavior.
-- `content/questions/pair-sum-indices.json` — Original sample question JSON (Java, Python, C++ starter code) for validator and importer testing.
+- `content/questions/pair-sum-indices.json` — Easy Arrays/Hashing question JSON (Java, Python, C++ starter code).
+- `content/questions/balanced-container-water.json` — Medium Two Pointers question JSON (Java, Python, C++ starter code).
+- `content/questions/longest-unique-telemetry-window.json` — Medium Sliding Window question JSON (Java, Python, C++ starter code).
+- `content/questions/bracket-stream-validator.json` — Easy Stack question JSON (Java, Python, C++ starter code).
+- `content/questions/rotated-log-search.json` — Medium Binary Search question JSON (Java, Python, C++ starter code).
+- `content/questions/reverse-linked-batches.json` — Hard Linked List question JSON (Java, Python, C++ starter code).
+- `content/questions/binary-tree-level-averages.json` — Easy Trees (BFS) question JSON (Java, Python, C++ starter code).
+- `content/questions/course-prereq-schedule.json` — Medium Graphs (Topological Sort) question JSON (Java, Python, C++ starter code).
+- `content/questions/coin-step-minimum.json` — Medium 1D Dynamic Programming question JSON (Java, Python, C++ starter code).
+- `content/questions/edit-distance-cost.json` — Hard 2D Dynamic Programming question JSON (Java, Python, C++ starter code).
 - `apps/web/Dockerfile` — Node 20 slim container running the Next.js dev server.
 - `apps/web/package.json` — Next.js 15, React 19, TypeScript, and Tailwind v4 scripts and dependencies.
 - `apps/web/tsconfig.json` — Strict TypeScript configuration for Next.js.

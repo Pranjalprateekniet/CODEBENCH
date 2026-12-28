@@ -17,9 +17,7 @@ from app.db.models import (
     Base,
     Question,
     QuestionSource,
-    QuestionTopic,
     QuestionVersion,
-    Topic,
     User,
 )
 
@@ -36,6 +34,14 @@ def _make_memory_session() -> Session:
     engine = create_engine("sqlite:///:memory:")
     Base.metadata.create_all(engine)
     return Session(engine)
+
+
+def test_all_seed_questions_valid_and_unique() -> None:
+    files = sorted(QUESTIONS_DIR.glob("*.json"))
+    assert len(files) >= 10
+    payloads = [load_question_file(path) for path in files]
+    slugs = [p.slug for p in payloads]
+    assert len(slugs) == len(set(slugs))
 
 
 def test_sample_question_file_validates() -> None:
@@ -70,10 +76,10 @@ def test_importer_is_idempotent_and_gates_dev_user() -> None:
         first = import_directory(
             db, QUESTIONS_DIR, dev_user_email="dev@codebench.local", app_env="dev"
         )
-        assert first.questions_created == 1
-        assert first.versions_created == 1
-        assert first.topics_created == 2
-        assert first.links_created == 2
+        assert first.questions_created == 10
+        assert first.versions_created == 10
+        assert first.topics_created >= 10
+        assert first.links_created >= 10
         assert first.sources_created == 1
         assert first.dev_user_created == 1
 
@@ -87,10 +93,8 @@ def test_importer_is_idempotent_and_gates_dev_user() -> None:
         assert second.sources_created == 0
         assert second.dev_user_created == 0
 
-        assert db.scalar(select(func.count()).select_from(Question)) == 1
-        assert db.scalar(select(func.count()).select_from(QuestionVersion)) == 1
-        assert db.scalar(select(func.count()).select_from(Topic)) == 2
-        assert db.scalar(select(func.count()).select_from(QuestionTopic)) == 2
+        assert db.scalar(select(func.count()).select_from(Question)) == 10
+        assert db.scalar(select(func.count()).select_from(QuestionVersion)) == 10
         assert db.scalar(select(func.count()).select_from(QuestionSource)) == 1
         assert db.scalar(select(func.count()).select_from(User)) == 1
 

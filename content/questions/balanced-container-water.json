@@ -1,0 +1,33 @@
+{
+  "slug": "balanced-container-water",
+  "version": 1,
+  "title": "Balanced Container Water",
+  "difficulty": "medium",
+  "topics": ["two-pointers", "arrays"],
+  "statement_md": "You are given an integer array `heights` where `heights[i]` represents the height of a vertical barrier placed at index `i`. Choose two distinct indices `i < j` such that the container formed between `heights[i]` and `heights[j]` holds the maximum possible volume of water, defined as `(j - i) * min(heights[i], heights[j])`. Return that maximum volume.",
+  "constraints_md": "- `2 <= heights.length <= 10^5`\n- `0 <= heights[i] <= 10^4`",
+  "examples": [
+    {
+      "input": "heights = [1, 8, 6, 2, 5, 4, 8, 3, 7]",
+      "output": "49",
+      "explanation": "Barriers at index 1 (height 8) and index 8 (height 7) give width 7 and min height 7 -> 49."
+    },
+    {
+      "input": "heights = [1, 1]",
+      "output": "1"
+    }
+  ],
+  "starter_code": {
+    "java": "class Solution {\n    public int maxContainerVolume(int[] heights) {\n        return 0;\n    }\n}\n",
+    "python": "class Solution:\n    def max_container_volume(self, heights: list[int]) -> int:\n        return 0\n",
+    "cpp": "#include <vector>\n\nclass Solution {\npublic:\n    int maxContainerVolume(std::vector<int>& heights) {\n        return 0;\n    }\n};\n"
+  },
+  "signature": {
+    "name": "maxContainerVolume",
+    "params": [{"name": "heights", "type": "int[]"}],
+    "returns": "int"
+  },
+  "limits": {"time_ms": 2000, "memory_kb": 262144},
+  "source_metadata": {"name": "CodeBench Original", "licence": "original", "confidence": 1.0}
+}
+

@@ -1,0 +1,33 @@
+{
+  "slug": "edit-distance-cost",
+  "version": 1,
+  "title": "String Edit Distance",
+  "difficulty": "hard",
+  "topics": ["dynamic-programming", "strings"],
+  "statement_md": "Given two strings `source` and `target`, compute the minimum number of single-character operations needed to transform `source` into `target`. Allowed operations are: insert one character, delete one character, or replace one character.",
+  "constraints_md": "- `0 <= source.length, target.length <= 500`\n- `source` and `target` consist of lowercase English letters.",
+  "examples": [
+    {
+      "input": "source = \"plan\", target = \"play\"",
+      "output": "1",
+      "explanation": "Replace 'n' with 'y'."
+    },
+    {
+      "input": "source = \"kitten\", target = \"sitting\"",
+      "output": "3"
+    }
+  ],
+  "starter_code": {
+    "java": "class Solution {\n    public int minEditDistance(String source, String target) {\n        return 0;\n    }\n}\n",
+    "python": "class Solution:\n    def min_edit_distance(self, source: str, target: str) -> int:\n        return 0\n",
+    "cpp": "#include <string>\n\nclass Solution {\npublic:\n    int minEditDistance(std::string source, std::string target) {\n        return 0;\n    }\n};\n"
+  },
+  "signature": {
+    "name": "minEditDistance",
+    "params": [{"name": "source", "type": "String"}, {"name": "target", "type": "String"}],
+    "returns": "int"
+  },
+  "limits": {"time_ms": 2000, "memory_kb": 262144},
+  "source_metadata": {"name": "CodeBench Original", "licence": "original", "confidence": 1.0}
+}
+

@@ -1,0 +1,32 @@
+{
+  "slug": "reverse-linked-batches",
+  "version": 1,
+  "title": "Reverse Linked Batches",
+  "difficulty": "hard",
+  "topics": ["linked-list"],
+  "statement_md": "Given the `head` of a singly linked list and a positive integer `k`, reverse the nodes in contiguous groups of size `k` and return the new head. If the trailing group has fewer than `k` nodes, leave those remaining nodes in their original order. You must relink nodes in-place using `O(1)` extra pointer space.",
+  "constraints_md": "- `1 <= number of nodes <= 5000`\n- `1 <= k <= number of nodes`\n- `0 <= node.val <= 10^4`",
+  "examples": [
+    {
+      "input": "head = [1, 2, 3, 4, 5], k = 2",
+      "output": "[2, 1, 4, 3, 5]"
+    },
+    {
+      "input": "head = [1, 2, 3, 4, 5], k = 3",
+      "output": "[3, 2, 1, 4, 5]"
+    }
+  ],
+  "starter_code": {
+    "java": "class Solution {\n    public ListNode reverseBatches(ListNode head, int k) {\n        return head;\n    }\n}\n",
+    "python": "class Solution:\n    def reverse_batches(self, head: \"ListNode | None\", k: int) -> \"ListNode | None\":\n        return head\n",
+    "cpp": "class Solution {\npublic:\n    ListNode* reverseBatches(ListNode* head, int k) {\n        return head;\n    }\n};\n"
+  },
+  "signature": {
+    "name": "reverseBatches",
+    "params": [{"name": "head", "type": "ListNode"}, {"name": "k", "type": "int"}],
+    "returns": "ListNode"
+  },
+  "limits": {"time_ms": 2000, "memory_kb": 262144},
+  "source_metadata": {"name": "CodeBench Original", "licence": "original", "confidence": 1.0}
+}
+

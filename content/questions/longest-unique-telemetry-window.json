@@ -1,0 +1,33 @@
+{
+  "slug": "longest-unique-telemetry-window",
+  "version": 1,
+  "title": "Longest Unique Telemetry Window",
+  "difficulty": "medium",
+  "topics": ["sliding-window", "hashing"],
+  "statement_md": "A monitoring agent emits a stream of single-character event codes represented as a string `events`. Find the length of the longest contiguous substring in `events` that contains no repeated event code.",
+  "constraints_md": "- `0 <= events.length <= 10^5`\n- `events` consists of printable ASCII characters.",
+  "examples": [
+    {
+      "input": "events = \"abcaefgh\"",
+      "output": "7",
+      "explanation": "The substring \"bcaefgh\" has length 7 with all distinct characters."
+    },
+    {
+      "input": "events = \"zzzz\"",
+      "output": "1"
+    }
+  ],
+  "starter_code": {
+    "java": "class Solution {\n    public int longestUniqueWindow(String events) {\n        return 0;\n    }\n}\n",
+    "python": "class Solution:\n    def longest_unique_window(self, events: str) -> int:\n        return 0\n",
+    "cpp": "#include <string>\n\nclass Solution {\npublic:\n    int longestUniqueWindow(std::string events) {\n        return 0;\n    }\n};\n"
+  },
+  "signature": {
+    "name": "longestUniqueWindow",
+    "params": [{"name": "events", "type": "String"}],
+    "returns": "int"
+  },
+  "limits": {"time_ms": 2000, "memory_kb": 262144},
+  "source_metadata": {"name": "CodeBench Original", "licence": "original", "confidence": 1.0}
+}
+

@@ -1,0 +1,33 @@
+{
+  "slug": "bracket-stream-validator",
+  "version": 1,
+  "title": "Bracket Stream Validator",
+  "difficulty": "easy",
+  "topics": ["stack", "strings"],
+  "statement_md": "Given a string `tokens` containing only the characters `(`, `)`, `{`, `}`, `[`, and `]`, determine whether every opening bracket is closed by the matching bracket type in proper last-opened, first-closed order.",
+  "constraints_md": "- `1 <= tokens.length <= 10^4`\n- `tokens[i]` is one of `()[]{}`.",
+  "examples": [
+    {
+      "input": "tokens = \"{[()]}\"",
+      "output": "true"
+    },
+    {
+      "input": "tokens = \"([)]\"",
+      "output": "false",
+      "explanation": "The inner '[' is not closed before ')'."
+    }
+  ],
+  "starter_code": {
+    "java": "class Solution {\n    public boolean isValidBrackets(String tokens) {\n        return false;\n    }\n}\n",
+    "python": "class Solution:\n    def is_valid_brackets(self, tokens: str) -> bool:\n        return False\n",
+    "cpp": "#include <string>\n\nclass Solution {\npublic:\n    bool isValidBrackets(std::string tokens) {\n        return false;\n    }\n};\n"
+  },
+  "signature": {
+    "name": "isValidBrackets",
+    "params": [{"name": "tokens", "type": "String"}],
+    "returns": "boolean"
+  },
+  "limits": {"time_ms": 2000, "memory_kb": 262144},
+  "source_metadata": {"name": "CodeBench Original", "licence": "original", "confidence": 1.0}
+}
+

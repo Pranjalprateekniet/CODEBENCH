@@ -1,0 +1,32 @@
+{
+  "slug": "rotated-log-search",
+  "version": 1,
+  "title": "Rotated Log Search",
+  "difficulty": "medium",
+  "topics": ["binary-search", "arrays"],
+  "statement_md": "An ascending sequence of unique integer log IDs `ids` was cyclically shifted at an unknown pivot index. Given `ids` and a `target` ID, return the index of `target` in `O(log n)` time, or `-1` if it is not present.",
+  "constraints_md": "- `1 <= ids.length <= 10^5`\n- `-10^9 <= ids[i], target <= 10^9`\n- All values in `ids` are distinct.",
+  "examples": [
+    {
+      "input": "ids = [14, 18, 22, 3, 7, 9, 11], target = 7",
+      "output": "4"
+    },
+    {
+      "input": "ids = [14, 18, 22, 3, 7, 9, 11], target = 5",
+      "output": "-1"
+    }
+  ],
+  "starter_code": {
+    "java": "class Solution {\n    public int searchRotatedLogs(int[] ids, int target) {\n        return -1;\n    }\n}\n",
+    "python": "class Solution:\n    def search_rotated_logs(self, ids: list[int], target: int) -> int:\n        return -1\n",
+    "cpp": "#include <vector>\n\nclass Solution {\npublic:\n    int searchRotatedLogs(std::vector<int>& ids, int target) {\n        return -1;\n    }\n};\n"
+  },
+  "signature": {
+    "name": "searchRotatedLogs",
+    "params": [{"name": "ids", "type": "int[]"}, {"name": "target", "type": "int"}],
+    "returns": "int"
+  },
+  "limits": {"time_ms": 2000, "memory_kb": 262144},
+  "source_metadata": {"name": "CodeBench Original", "licence": "original", "confidence": 1.0}
+}
+
