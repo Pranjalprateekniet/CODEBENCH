@@ -61,3 +61,35 @@ export function fetchTopics(): Promise<TopicItem[]> {
   return getJson<TopicItem[]>("/api/topics");
 }
 
+export async function fetchDrafts(
+  slug: string,
+): Promise<Partial<Record<LanguageId, string>>> {
+  const data = await getJson<{ drafts: Partial<Record<LanguageId, string>> }>(
+    `/api/questions/${encodeURIComponent(slug)}/drafts`,
+  );
+  return data.drafts;
+}
+
+export async function saveDraft(
+  slug: string,
+  language: LanguageId,
+  code: string,
+): Promise<{ language: LanguageId; code: string; updated_at: string }> {
+  const res = await fetch(
+    `${API_BASE}/api/questions/${encodeURIComponent(slug)}/drafts/${language}`,
+    {
+      method: "PUT",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ code }),
+    },
+  );
+  if (!res.ok) {
+    throw new Error(`API ${res.status}: ${res.statusText}`);
+  }
+  return (await res.json()) as {
+    language: LanguageId;
+    code: string;
+    updated_at: string;
+  };
+}
+

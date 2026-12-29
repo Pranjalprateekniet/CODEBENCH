@@ -1,8 +1,8 @@
 "use client";
 
 import dynamic from "next/dynamic";
-import { useState } from "react";
-import type { LanguageId } from "@/lib/api";
+import { useEffect, useRef, useState } from "react";
+import { type LanguageId, fetchDrafts, saveDraft } from "@/lib/api";
 
 const MonacoEditor = dynamic(() => import("@monaco-editor/react"), {
   ssr: false,
@@ -19,9 +19,20 @@ const LANGUAGES: { id: LanguageId; label: string }[] = [
   { id: "cpp", label: "C++" },
 ];
 
+type SaveStatus = "idle" | "saving" | "saved" | "error";
+
+const STATUS_TEXT: Record<SaveStatus, string> = {
+  idle: "",
+  saving: "Saving...",
+  saved: "Saved",
+  error: "Save failed",
+};
+
 export function CodeEditorPane({
+  slug,
   starterCode,
 }: {
+  slug: string;
   starterCode: Record<LanguageId, string>;
 }) {
   const [language, setLanguage] = useState<LanguageId>("java");
@@ -30,14 +41,65 @@ export function CodeEditorPane({
     python: starterCode.python ?? "",
     cpp: starterCode.cpp ?? "",
   }));
+  const [saveStatus, setSaveStatus] = useState<SaveStatus>("idle");
+  const timersRef = useRef<Partial<Record<LanguageId, ReturnType<typeof setTimeout>>>>({});
 
-  const currentCode = buffers[language] ?? "";
+  useEffect(() => {
+    let active = true;
+    fetchDrafts(slug)
+      .then((drafts) => {
+        if (!active) return;
+        setBuffers({
+          java: drafts.java ?? starterCode.java ?? "",
+          python: drafts.python ?? starterCode.python ?? "",
+          cpp: drafts.cpp ?? starterCode.cpp ?? "",
+        });
+      })
+      .catch(() => {
+        // Keep starter code fallback if drafts fail to load.
+      });
+    return () => {
+      active = false;
+      for (const timer of Object.values(timersRef.current)) {
+        if (timer) clearTimeout(timer);
+      }
+      timersRef.current = {};
+    };
+  }, [slug, starterCode]);
+
+  async function persistDraft(targetLang: LanguageId, code: string) {
+    setSaveStatus("saving");
+    try {
+      await saveDraft(slug, targetLang, code);
+      setSaveStatus("saved");
+    } catch {
+      setSaveStatus("error");
+    }
+  }
+
+  function handleCodeChange(value: string | undefined) {
+    const targetLang = language;
+    const nextCode = value ?? "";
+    setBuffers((prev) => ({ ...prev, [targetLang]: nextCode }));
+
+    const existing = timersRef.current[targetLang];
+    if (existing) clearTimeout(existing);
+    timersRef.current[targetLang] = setTimeout(() => {
+      delete timersRef.current[targetLang];
+      void persistDraft(targetLang, nextCode);
+    }, 800);
+  }
 
   function handleReset() {
-    setBuffers((prev) => ({
-      ...prev,
-      [language]: starterCode[language] ?? "",
-    }));
+    const targetLang = language;
+    const starter = starterCode[targetLang] ?? "";
+    const existing = timersRef.current[targetLang];
+    if (existing) {
+      clearTimeout(existing);
+      delete timersRef.current[targetLang];
+    }
+    setBuffers((prev) => ({ ...prev, [targetLang]: starter }));
+    void persistDraft(targetLang, starter);
   }
 
   return (
@@ -63,6 +125,15 @@ export function CodeEditorPane({
           >
             Reset
           </button>
+          {saveStatus !== "idle" && (
+            <span
+              className={`text-xs ${
+                saveStatus === "error" ? "text-rose-400" : "text-neutral-400"
+              }`}
+            >
+              {STATUS_TEXT[saveStatus]}
+            </span>
+          )}
         </div>
 
         <div className="flex items-center gap-2">
@@ -90,20 +161,17 @@ export function CodeEditorPane({
           height="100%"
           theme="vs-dark"
           language={language}
-          value={currentCode}
-          onChange={(value) =>
-            setBuffers((prev) => ({ ...prev, [language]: value ?? "" }))
-          }
+          value={buffers[language] ?? ""}
+          onChange={handleCodeChange}
           options={{
             fontSize: 14,
             minimap: { enabled: false },
             scrollBeyondLastLine: false,
             automaticLayout: true,
-            tabSize: language === "java" || language === "cpp" ? 4 : 4,
+            tabSize: 4,
           }}
         />
       </div>
     </div>
   );
 }
-
