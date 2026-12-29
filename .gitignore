@@ -2,6 +2,7 @@
 .env
 .env.local
 .env.*.local
+infra/judge0/judge0.conf
 
 # Python
 __pycache__/

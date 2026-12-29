@@ -1,0 +1,38 @@
+# Judge0 CE 1.13.1 hardened configuration template
+# Copy to infra/judge0/judge0.conf on the dedicated Ubuntu 22.04 VM and replace all placeholders.
+
+# Auth (must match backend JUDGE0_AUTH_TOKEN)
+AUTHN_HEADER=X-Auth-Token
+AUTHN_TOKEN=replace-with-strong-random-token
+
+# Internal datastore credentials (must be changed from defaults)
+POSTGRES_HOST=db
+POSTGRES_DB=judge0
+POSTGRES_USER=judge0
+POSTGRES_PASSWORD=replace-with-strong-postgres-password
+REDIS_HOST=redis
+REDIS_PASSWORD=replace-with-strong-redis-password
+
+# Sandbox network isolation
+ENABLE_NETWORK=false
+ALLOW_ENABLE_NETWORK=false
+
+# Section 7 execution limits (cannot be overridden by candidates)
+CPU_TIME_LIMIT=2
+MAX_CPU_TIME_LIMIT=2
+CPU_EXTRA_TIME=0.5
+MAX_CPU_EXTRA_TIME=0.5
+WALL_TIME_LIMIT=15
+MAX_WALL_TIME_LIMIT=15
+MEMORY_LIMIT=256000
+MAX_MEMORY_LIMIT=256000
+STACK_LIMIT=64000
+MAX_STACK_LIMIT=64000
+MAX_FILE_SIZE=64
+MAX_MAX_FILE_SIZE=64
+# High enough for JVM startup while blocking fork bombs
+MAX_PROCESSES_AND_OR_THREADS=60
+MAX_MAX_PROCESSES_AND_OR_THREADS=60
+ENABLE_PER_PROCESS_AND_THREAD_TIME_LIMIT=false
+ENABLE_PER_PROCESS_AND_THREAD_MEMORY_LIMIT=false
+

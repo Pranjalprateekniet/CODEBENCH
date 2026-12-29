@@ -5,16 +5,18 @@
 - `docs/decisions.md` — Finalized Phase 1 open decisions (OD-1 to OD-5) for Task P1-01.
 - `docs/FILE_MAP.md` — One-line index of repository files.
 - `docker-compose.yml` — Local multi-service setup for `postgres`, `api`, and `web` (no Redis or Judge0).
-- `.env.example` — Environment template with Postgres, `APP_ENV=dev`, `DEV_USER_EMAIL`, and API URL (no OAuth secrets).
+- `.env.example` — Environment template with Postgres, `APP_ENV=dev`, `DEV_USER_EMAIL`, API URL, and Judge0 placeholders.
 - `.gitignore` — Excludes `.env`, Python caches/venvs, and Node/Next.js build artifacts from git.
 - `scripts/check_loc.py` — Enforces <= 250 LOC per file and <= 9,500 total LOC under `apps/` (non-blank, non-comment).
 - `.github/workflows/ci.yml` — Minimal GitHub Actions CI for LOC check, API lint/tests, and web lint/typecheck/build.
 - `apps/api/Dockerfile` — Python 3.12 slim container running FastAPI via `uvicorn`.
-- `apps/api/pyproject.toml` — FastAPI, SQLAlchemy 2, Alembic, and psycopg dependencies, plus pytest and ruff config.
+- `apps/api/pyproject.toml` — FastAPI, httpx, SQLAlchemy 2, Alembic, and psycopg dependencies, plus pytest and ruff config.
 - `apps/api/app/main.py` — FastAPI entrypoint with CORS for `localhost:3000`, `/health`, catalogue, and drafts routers.
 - `apps/api/app/catalogue/drafts.py` — Dev-gated `get_current_user()` and `GET/PUT /api/questions/{slug}/drafts` endpoints.
 - `apps/api/app/catalogue/router.py` — Read-only `/api/questions`, `/api/questions/{slug}`, and `/api/topics` endpoints.
 - `apps/api/app/catalogue/schema.py` — Pydantic v2 Question JSON schema (`java`/`python`/`cpp` starter code), SHA-256 hash, and file loader.
+- `apps/api/app/execution/languages.py` — Judge0 language registry (`java`, `python`, `cpp`) and default Section 7 execution limits.
+- `apps/api/app/execution/judge0_client.py` — Thin async httpx client for Judge0 CE 1.13.1 with base64 encoding and `X-Auth-Token` auth.
 - `apps/api/app/catalogue/importer.py` — Idempotent CLI seed importer for `content/questions/*.json` and `APP_ENV=dev`-gated dev user seeding.
 - `apps/api/app/db/models.py` — SQLAlchemy 2 declarative models for the 10 Phase 1 catalogue tables (OAuth-ready `users`, JSONB `starter_code`).
 - `apps/api/app/db/session.py` — Minimal SQLAlchemy 2 engine, `SessionLocal`, `get_db()`, and psycopg URL normalizer.
@@ -26,6 +28,7 @@
 - `apps/api/tests/test_importer.py` — Tests for Question JSON validation (valid + invalid) and idempotent re-import behavior.
 - `apps/api/tests/test_catalogue_api.py` — API tests for catalogue list, difficulty/topic/search filters, detail 200/404, and topics.
 - `apps/api/tests/test_drafts_api.py` — API tests for dev-gated auth, draft retrieval, upsert, language isolation, and 404/422 errors.
+- `apps/api/tests/test_judge0_client.py` — MockTransport unit tests for Judge0 client auth, base64 encode/decode, and error handling.
 - `content/questions/pair-sum-indices.json` — Easy Arrays/Hashing question JSON (Java, Python, C++ starter code).
 - `content/questions/balanced-container-water.json` — Medium Two Pointers question JSON (Java, Python, C++ starter code).
 - `content/questions/longest-unique-telemetry-window.json` — Medium Sliding Window question JSON (Java, Python, C++ starter code).
@@ -40,6 +43,9 @@
 - `apps/web/package.json` — Next.js 15, React 19, TypeScript, Tailwind v4, `@monaco-editor/react`, and `@playwright/test` dependencies.
 - `apps/web/playwright.config.ts` — Playwright configuration targeting `http://localhost:3000` for `e2e/` specs.
 - `apps/web/e2e/phase1.spec.ts` — Phase 1 E2E gate verifying catalogue filters, Monaco editing, draft autosave, reload, and reset.
+- `infra/judge0/docker-compose.yml` — Isolated Judge0 CE 1.13.1 Compose stack binding port 2358 to `127.0.0.1` only.
+- `infra/judge0/judge0.conf.example` — Hardened Judge0 config template (no network, `X-Auth-Token`, Section 7 limits).
+- `infra/judge0/README.md` — Ubuntu 22.04 cgroup v1 setup instructions and Java hello-world smoke test.
 - `apps/web/tsconfig.json` — Strict TypeScript configuration for Next.js.
 - `apps/web/next.config.ts` — Minimal Next.js configuration.
 - `apps/web/postcss.config.mjs` — PostCSS config enabling `@tailwindcss/postcss` for Tailwind v4.
