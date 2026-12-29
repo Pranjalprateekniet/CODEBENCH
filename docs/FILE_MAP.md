@@ -61,6 +61,7 @@
 - `infra/judge0/README.md` — Ubuntu 22.04 cgroup v1 setup instructions and Java hello-world smoke test.
 - `apps/web/tsconfig.json` — Strict TypeScript configuration for Next.js.
 - `apps/web/next.config.ts` — Minimal Next.js configuration.
+- `apps/web/eslint.config.mjs` — ESLint 9 flat config extending `next/core-web-vitals` and `next/typescript`.
 - `apps/web/postcss.config.mjs` — PostCSS config enabling `@tailwindcss/postcss` for Tailwind v4.
 - `apps/web/src/app/globals.css` — Root stylesheet importing Tailwind v4.
 - `apps/web/src/app/layout.tsx` — Minimal Next.js root layout.
