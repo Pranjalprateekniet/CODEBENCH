@@ -1,0 +1,63 @@
+export type LanguageId = "java" | "python" | "cpp";
+export type Difficulty = "easy" | "medium" | "hard";
+
+export interface TopicItem {
+  slug: string;
+  name: string;
+}
+
+export interface QuestionSummary {
+  id: number;
+  slug: string;
+  title: string;
+  difficulty: Difficulty;
+  topics: string[];
+}
+
+export interface QuestionExample {
+  input: string;
+  output: string;
+  explanation?: string | null;
+}
+
+export interface QuestionDetail extends QuestionSummary {
+  statement_md: string;
+  constraints_md: string;
+  examples: QuestionExample[];
+  starter_code: Record<LanguageId, string>;
+  signature: Record<string, unknown>;
+  limits: Record<string, unknown>;
+}
+
+const API_BASE =
+  process.env.NEXT_PUBLIC_API_URL?.replace(/\/$/, "") || "http://localhost:8000";
+
+async function getJson<T>(path: string): Promise<T> {
+  const res = await fetch(`${API_BASE}${path}`, { cache: "no-store" });
+  if (!res.ok) {
+    throw new Error(`API ${res.status}: ${res.statusText}`);
+  }
+  return (await res.json()) as T;
+}
+
+export function fetchQuestions(filters?: {
+  difficulty?: Difficulty | "";
+  topic?: string;
+  q?: string;
+}): Promise<QuestionSummary[]> {
+  const params = new URLSearchParams();
+  if (filters?.difficulty) params.set("difficulty", filters.difficulty);
+  if (filters?.topic) params.set("topic", filters.topic);
+  if (filters?.q?.trim()) params.set("q", filters.q.trim());
+  const qs = params.toString();
+  return getJson<QuestionSummary[]>(`/api/questions${qs ? `?${qs}` : ""}`);
+}
+
+export function fetchQuestion(slug: string): Promise<QuestionDetail> {
+  return getJson<QuestionDetail>(`/api/questions/${encodeURIComponent(slug)}`);
+}
+
+export function fetchTopics(): Promise<TopicItem[]> {
+  return getJson<TopicItem[]>("/api/topics");
+}
+

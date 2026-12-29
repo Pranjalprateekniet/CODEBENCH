@@ -19,7 +19,8 @@ from app.db.models import (
 from app.db.session import SessionLocal
 from app.main import settings
 
-DEFAULT_QUESTIONS_DIR = Path(__file__).resolve().parents[4] / "content" / "questions"
+_PARENTS = Path(__file__).resolve().parents
+DEFAULT_QUESTIONS_DIR = (_PARENTS[4] if len(_PARENTS) > 4 else Path("/")) / "content" / "questions"
 
 
 @dataclass

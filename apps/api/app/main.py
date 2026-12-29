@@ -1,7 +1,10 @@
 """Minimal FastAPI entrypoint for CodeBench Phase 1."""
 
 from fastapi import FastAPI
+from fastapi.middleware.cors import CORSMiddleware
 from pydantic_settings import BaseSettings, SettingsConfigDict
+
+from app.catalogue.router import router as catalogue_router
 
 
 class Settings(BaseSettings):
@@ -13,7 +16,16 @@ class Settings(BaseSettings):
 
 
 settings = Settings()
+
 app = FastAPI(title="CodeBench API", version="0.1.0")
+app.add_middleware(
+    CORSMiddleware,
+    allow_origins=["http://localhost:3000"],
+    allow_credentials=True,
+    allow_methods=["*"],
+    allow_headers=["*"],
+)
+app.include_router(catalogue_router, prefix="/api")
 
 
 @app.get("/health")

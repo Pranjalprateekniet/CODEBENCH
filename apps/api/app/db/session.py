@@ -2,10 +2,14 @@
 
 from collections.abc import Generator
 
+from pydantic_settings import BaseSettings, SettingsConfigDict
 from sqlalchemy import create_engine
 from sqlalchemy.orm import Session, sessionmaker
 
-from app.main import settings
+
+class _DbSettings(BaseSettings):
+    database_url: str = "postgresql://codebench:codebench@localhost:5432/codebench"
+    model_config = SettingsConfigDict(env_file=".env", extra="ignore")
 
 
 def normalize_database_url(url: str) -> str:
@@ -15,7 +19,7 @@ def normalize_database_url(url: str) -> str:
     return url
 
 
-engine = create_engine(normalize_database_url(settings.database_url), pool_pre_ping=True)
+engine = create_engine(normalize_database_url(_DbSettings().database_url), pool_pre_ping=True)
 SessionLocal = sessionmaker(bind=engine, autoflush=False, expire_on_commit=False)
 
 

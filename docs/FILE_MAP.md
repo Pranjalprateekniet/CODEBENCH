@@ -11,7 +11,8 @@
 - `.github/workflows/ci.yml` — Minimal GitHub Actions CI for LOC check, API lint/tests, and web lint/typecheck/build.
 - `apps/api/Dockerfile` — Python 3.12 slim container running FastAPI via `uvicorn`.
 - `apps/api/pyproject.toml` — FastAPI, SQLAlchemy 2, Alembic, and psycopg dependencies, plus pytest and ruff config.
-- `apps/api/app/main.py` — Minimal FastAPI app and settings exposing `GET /health`.
+- `apps/api/app/main.py` — FastAPI entrypoint with CORS for `localhost:3000`, `/health`, and `/api` catalogue router.
+- `apps/api/app/catalogue/router.py` — Read-only `/api/questions`, `/api/questions/{slug}`, and `/api/topics` endpoints.
 - `apps/api/app/catalogue/schema.py` — Pydantic v2 Question JSON schema (`java`/`python`/`cpp` starter code), SHA-256 hash, and file loader.
 - `apps/api/app/catalogue/importer.py` — Idempotent CLI seed importer for `content/questions/*.json` and `APP_ENV=dev`-gated dev user seeding.
 - `apps/api/app/db/models.py` — SQLAlchemy 2 declarative models for the 10 Phase 1 catalogue tables (OAuth-ready `users`, JSONB `starter_code`).
@@ -22,6 +23,7 @@
 - `apps/api/tests/test_health.py` — Smoke test verifying `GET /health` returns 200 OK.
 - `apps/api/tests/test_models.py` — Schema tests for Phase 1 table scope, OAuth-ready `users`, `starter_code` JSONB, `drafts` uniqueness, and Alembic revision.
 - `apps/api/tests/test_importer.py` — Tests for Question JSON validation (valid + invalid) and idempotent re-import behavior.
+- `apps/api/tests/test_catalogue_api.py` — API tests for catalogue list, difficulty/topic/search filters, detail 200/404, and topics.
 - `content/questions/pair-sum-indices.json` — Easy Arrays/Hashing question JSON (Java, Python, C++ starter code).
 - `content/questions/balanced-container-water.json` — Medium Two Pointers question JSON (Java, Python, C++ starter code).
 - `content/questions/longest-unique-telemetry-window.json` — Medium Sliding Window question JSON (Java, Python, C++ starter code).
@@ -33,10 +35,15 @@
 - `content/questions/coin-step-minimum.json` — Medium 1D Dynamic Programming question JSON (Java, Python, C++ starter code).
 - `content/questions/edit-distance-cost.json` — Hard 2D Dynamic Programming question JSON (Java, Python, C++ starter code).
 - `apps/web/Dockerfile` — Node 20 slim container running the Next.js dev server.
-- `apps/web/package.json` — Next.js 15, React 19, TypeScript, and Tailwind v4 scripts and dependencies.
+- `apps/web/package.json` — Next.js 15, React 19, TypeScript, Tailwind v4, and `@monaco-editor/react` dependencies.
 - `apps/web/tsconfig.json` — Strict TypeScript configuration for Next.js.
 - `apps/web/next.config.ts` — Minimal Next.js configuration.
 - `apps/web/postcss.config.mjs` — PostCSS config enabling `@tailwindcss/postcss` for Tailwind v4.
 - `apps/web/src/app/globals.css` — Root stylesheet importing Tailwind v4.
 - `apps/web/src/app/layout.tsx` — Minimal Next.js root layout.
-- `apps/web/src/app/page.tsx` — Placeholder home page confirming the Phase 1 web scaffold is running.
+- `apps/web/src/app/page.tsx` — Problem catalogue page with search, difficulty, and topic filters.
+- `apps/web/src/app/questions/[slug]/page.tsx` — Resizable split-pane workspace page with header, timer, and Monaco editor.
+- `apps/web/src/lib/api.ts` — Typed frontend API client for `/api/questions`, `/api/questions/{slug}`, and `/api/topics`.
+- `apps/web/src/components/TimerControls.tsx` — Start/pause/reset interview timer component (`MM:SS`).
+- `apps/web/src/components/ProblemPane.tsx` — Left split pane displaying problem statement, examples, and constraints.
+- `apps/web/src/components/CodeEditorPane.tsx` — Right split pane with Java/Python/C++ selector, Reset, and `@monaco-editor/react`.
