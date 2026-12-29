@@ -6,6 +6,7 @@ from pydantic_settings import BaseSettings, SettingsConfigDict
 
 from app.catalogue.drafts import router as drafts_router
 from app.catalogue.router import router as catalogue_router
+from app.execution.router import router as execution_router
 
 
 class Settings(BaseSettings):
@@ -28,6 +29,7 @@ app.add_middleware(
 )
 app.include_router(catalogue_router, prefix="/api")
 app.include_router(drafts_router, prefix="/api")
+app.include_router(execution_router, prefix="/api")
 
 
 @app.get("/health")

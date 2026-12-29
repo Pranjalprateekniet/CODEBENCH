@@ -93,3 +93,58 @@ export async function saveDraft(
   };
 }
 
+export type RunVerdict =
+  | "Accepted"
+  | "Wrong Answer"
+  | "Compilation Error"
+  | "Runtime Error"
+  | "Time Limit Exceeded"
+  | "Internal Error";
+
+export interface ErrorMarker {
+  line: number;
+  message: string;
+}
+
+export interface CaseResult {
+  ordinal: number;
+  input: unknown;
+  expected: unknown;
+  actual: unknown;
+  passed: boolean;
+  stdout?: string | null;
+  error?: string | null;
+}
+
+export interface RunResponse {
+  verdict: RunVerdict;
+  passed: number;
+  total: number;
+  time_ms?: number | null;
+  memory_kb?: number | null;
+  cases: CaseResult[];
+  compile_error?: string | null;
+  stderr?: string | null;
+  stdout?: string | null;
+  markers: ErrorMarker[];
+}
+
+export async function runCode(
+  slug: string,
+  language: LanguageId,
+  sourceCode: string,
+): Promise<RunResponse> {
+  const res = await fetch(`${API_BASE}/api/code/run`, {
+    method: "POST",
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify({ slug, language, source_code: sourceCode }),
+  });
+  if (!res.ok) {
+    const errBody = await res.json().catch(() => null);
+    const detail =
+      errBody && typeof errBody.detail === "string" ? errBody.detail : res.statusText;
+    throw new Error(`API ${res.status}: ${detail}`);
+  }
+  return (await res.json()) as RunResponse;
+}
+

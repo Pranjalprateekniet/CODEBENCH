@@ -11,7 +11,7 @@
 - `.github/workflows/ci.yml` — Minimal GitHub Actions CI for LOC check, API lint/tests, and web lint/typecheck/build.
 - `apps/api/Dockerfile` — Python 3.12 slim container running FastAPI via `uvicorn`.
 - `apps/api/pyproject.toml` — FastAPI, httpx, SQLAlchemy 2, Alembic, and psycopg dependencies, plus pytest and ruff config.
-- `apps/api/app/main.py` — FastAPI entrypoint with CORS for `localhost:3000`, `/health`, catalogue, and drafts routers.
+- `apps/api/app/main.py` — FastAPI entrypoint with CORS for `localhost:3000`, `/health`, catalogue, drafts, and execution routers.
 - `apps/api/app/catalogue/drafts.py` — Dev-gated `get_current_user()` and `GET/PUT /api/questions/{slug}/drafts` endpoints.
 - `apps/api/app/catalogue/router.py` — Read-only `/api/questions`, `/api/questions/{slug}`, and `/api/topics` endpoints.
 - `apps/api/app/catalogue/schema.py` — Pydantic v2 Question JSON schema (`java`/`python`/`cpp` starter code), SHA-256 hash, and file loader.
@@ -20,6 +20,8 @@
 - `apps/api/app/execution/templates.py` — Compact single-process driver templates (`python`, `java`, `cpp`) with `TreeNode` helpers.
 - `apps/api/app/execution/harness.py` — Harness builder, canonical value serializer, delimiter output parser, and compiler line-offset mapper.
 - `apps/api/app/execution/private_tests.py` — Isolated access layer for public/private test cases and reference solutions (execution/validation only).
+- `apps/api/app/execution/verdicts.py` — Verdict mapping, output comparators (`exact`/`unordered`/`float_tolerance`), truncation, and error markers.
+- `apps/api/app/execution/router.py` — `POST /api/code/run` endpoint executing candidate code against public test cases only.
 - `apps/api/app/catalogue/importer.py` — Idempotent CLI seed importer for `content/questions/*.json` and `APP_ENV=dev`-gated dev user seeding.
 - `apps/api/app/db/models.py` — SQLAlchemy 2 declarative models for the 10 Phase 1 catalogue tables (OAuth-ready `users`, JSONB `starter_code`).
 - `apps/api/app/db/execution_models.py` — SQLAlchemy 2 models for Phase 2 `test_cases` and `reference_solutions`.
@@ -36,6 +38,7 @@
 - `apps/api/tests/test_judge0_client.py` — MockTransport unit tests for Judge0 client auth, base64 encode/decode, and error handling.
 - `apps/api/tests/test_harness.py` — Tests for harness round-trip serialization, per-run delimiter safety, line mapping, and execution.
 - `apps/api/tests/test_private_tests.py` — Tests for `test_cases`/`reference_solutions` constraints, filtering, and zero public API leakage.
+- `apps/api/tests/test_run_api.py` — Mocked Judge0 tests for `/api/code/run` verdicts, line mapping, 404/422/401, and zero private leakage.
 - `content/questions/pair-sum-indices.json` — Easy Arrays/Hashing question JSON (Java, Python, C++ starter code).
 - `content/questions/balanced-container-water.json` — Medium Two Pointers question JSON (Java, Python, C++ starter code).
 - `content/questions/longest-unique-telemetry-window.json` — Medium Sliding Window question JSON (Java, Python, C++ starter code).
@@ -60,7 +63,8 @@
 - `apps/web/src/app/layout.tsx` — Minimal Next.js root layout.
 - `apps/web/src/app/page.tsx` — Problem catalogue page with search, difficulty, and topic filters.
 - `apps/web/src/app/questions/[slug]/page.tsx` — Resizable split-pane workspace page with header, timer, and Monaco editor.
-- `apps/web/src/lib/api.ts` — Typed frontend API client for questions, topics, and draft persistence.
+- `apps/web/src/lib/api.ts` — Typed frontend API client for questions, topics, drafts, and code execution (`runCode`).
 - `apps/web/src/components/TimerControls.tsx` — Start/pause/reset interview timer component (`MM:SS`).
 - `apps/web/src/components/ProblemPane.tsx` — Left split pane displaying problem statement, examples, and constraints.
-- `apps/web/src/components/CodeEditorPane.tsx` — Right split pane with Java/Python/C++ selector, Reset, `@monaco-editor/react`, and debounced draft autosave.
+- `apps/web/src/components/ExecutionResultsPanel.tsx` — Public run verdict/diff/error panel and Monaco marker helper.
+- `apps/web/src/components/CodeEditorPane.tsx` — Right split pane with Java/Python/C++ selector, Reset, Run, Monaco markers, and debounced draft autosave.

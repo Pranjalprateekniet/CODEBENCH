@@ -2,7 +2,13 @@
 
 import dynamic from "next/dynamic";
 import { useEffect, useRef, useState } from "react";
-import { type LanguageId, fetchDrafts, saveDraft } from "@/lib/api";
+import {
+  ExecutionResultsPanel,
+  type MonacoApiRef,
+  type MonacoEditorRef,
+  applyMonacoMarkers,
+} from "@/components/ExecutionResultsPanel";
+import { type LanguageId, type RunResponse, fetchDrafts, runCode, saveDraft } from "@/lib/api";
 
 const MonacoEditor = dynamic(() => import("@monaco-editor/react"), {
   ssr: false,
@@ -20,12 +26,8 @@ const LANGUAGES: { id: LanguageId; label: string }[] = [
 ];
 
 type SaveStatus = "idle" | "saving" | "saved" | "error";
-
 const STATUS_TEXT: Record<SaveStatus, string> = {
-  idle: "",
-  saving: "Saving...",
-  saved: "Saved",
-  error: "Save failed",
+  idle: "", saving: "Saving...", saved: "Saved", error: "Save failed",
 };
 
 export function CodeEditorPane({
@@ -42,7 +44,12 @@ export function CodeEditorPane({
     cpp: starterCode.cpp ?? "",
   }));
   const [saveStatus, setSaveStatus] = useState<SaveStatus>("idle");
+  const [running, setRunning] = useState(false);
+  const [runResult, setRunResult] = useState<RunResponse | null>(null);
+  const [runError, setRunError] = useState<string | null>(null);
   const timersRef = useRef<Partial<Record<LanguageId, ReturnType<typeof setTimeout>>>>({});
+  const editorRef = useRef<MonacoEditorRef | null>(null);
+  const monacoRef = useRef<MonacoApiRef | null>(null);
 
   useEffect(() => {
     let active = true;
@@ -55,9 +62,7 @@ export function CodeEditorPane({
           cpp: drafts.cpp ?? starterCode.cpp ?? "",
         });
       })
-      .catch(() => {
-        // Keep starter code fallback if drafts fail to load.
-      });
+      .catch(() => {});
     return () => {
       active = false;
       for (const timer of Object.values(timersRef.current)) {
@@ -80,8 +85,8 @@ export function CodeEditorPane({
   function handleCodeChange(value: string | undefined) {
     const targetLang = language;
     const nextCode = value ?? "";
+    applyMonacoMarkers(editorRef.current, monacoRef.current, []);
     setBuffers((prev) => ({ ...prev, [targetLang]: nextCode }));
-
     const existing = timersRef.current[targetLang];
     if (existing) clearTimeout(existing);
     timersRef.current[targetLang] = setTimeout(() => {
@@ -98,8 +103,25 @@ export function CodeEditorPane({
       clearTimeout(existing);
       delete timersRef.current[targetLang];
     }
+    applyMonacoMarkers(editorRef.current, monacoRef.current, []);
     setBuffers((prev) => ({ ...prev, [targetLang]: starter }));
     void persistDraft(targetLang, starter);
+  }
+
+  async function handleRun() {
+    setRunning(true);
+    setRunError(null);
+    applyMonacoMarkers(editorRef.current, monacoRef.current, []);
+    try {
+      const res = await runCode(slug, language, buffers[language] ?? "");
+      setRunResult(res);
+      applyMonacoMarkers(editorRef.current, monacoRef.current, res.markers ?? []);
+    } catch (err) {
+      setRunResult(null);
+      setRunError(err instanceof Error ? err.message : "Run request failed");
+    } finally {
+      setRunning(false);
+    }
   }
 
   return (
@@ -109,13 +131,14 @@ export function CodeEditorPane({
           <select
             aria-label="Language"
             value={language}
-            onChange={(e) => setLanguage(e.target.value as LanguageId)}
+            onChange={(e) => {
+              applyMonacoMarkers(editorRef.current, monacoRef.current, []);
+              setLanguage(e.target.value as LanguageId);
+            }}
             className="rounded-md border border-neutral-700 bg-neutral-900 px-2.5 py-1 text-xs font-medium text-neutral-100 focus:border-neutral-500 focus:outline-none"
           >
             {LANGUAGES.map((lang) => (
-              <option key={lang.id} value={lang.id}>
-                {lang.label}
-              </option>
+              <option key={lang.id} value={lang.id}>{lang.label}</option>
             ))}
           </select>
           <button
@@ -126,36 +149,30 @@ export function CodeEditorPane({
             Reset
           </button>
           {saveStatus !== "idle" && (
-            <span
-              className={`text-xs ${
-                saveStatus === "error" ? "text-rose-400" : "text-neutral-400"
-              }`}
-            >
+            <span className={`text-xs ${saveStatus === "error" ? "text-rose-400" : "text-neutral-400"}`}>
               {STATUS_TEXT[saveStatus]}
             </span>
           )}
         </div>
-
         <div className="flex items-center gap-2">
           <button
             type="button"
-            disabled
-            title="Code execution unlocks in Phase 2"
-            className="cursor-not-allowed rounded-md border border-neutral-800 bg-neutral-900 px-3 py-1 text-xs text-neutral-500"
+            onClick={() => void handleRun()}
+            disabled={running}
+            className="rounded-md border border-emerald-500/40 bg-emerald-600/20 px-3 py-1 text-xs font-medium text-emerald-200 transition hover:bg-emerald-600/30 disabled:opacity-50"
           >
-            Run
+            {running ? "Running..." : "Run"}
           </button>
           <button
             type="button"
             disabled
-            title="Code submission unlocks in Phase 2"
+            title="Submit unlocks in P2-06"
             className="cursor-not-allowed rounded-md border border-neutral-800 bg-neutral-900 px-3 py-1 text-xs text-neutral-500"
           >
             Submit
           </button>
         </div>
       </div>
-
       <div className="min-h-0 flex-1">
         <MonacoEditor
           height="100%"
@@ -163,15 +180,14 @@ export function CodeEditorPane({
           language={language}
           value={buffers[language] ?? ""}
           onChange={handleCodeChange}
-          options={{
-            fontSize: 14,
-            minimap: { enabled: false },
-            scrollBeyondLastLine: false,
-            automaticLayout: true,
-            tabSize: 4,
+          onMount={(editor, monaco) => {
+            editorRef.current = editor as MonacoEditorRef;
+            monacoRef.current = monaco as unknown as MonacoApiRef;
           }}
+          options={{ fontSize: 14, minimap: { enabled: false }, scrollBeyondLastLine: false, automaticLayout: true, tabSize: 4 }}
         />
       </div>
+      <ExecutionResultsPanel result={runResult} error={runError} running={running} />
     </div>
   );
 }
