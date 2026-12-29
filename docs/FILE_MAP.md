@@ -37,7 +37,9 @@
 - `content/questions/coin-step-minimum.json` — Medium 1D Dynamic Programming question JSON (Java, Python, C++ starter code).
 - `content/questions/edit-distance-cost.json` — Hard 2D Dynamic Programming question JSON (Java, Python, C++ starter code).
 - `apps/web/Dockerfile` — Node 20 slim container running the Next.js dev server.
-- `apps/web/package.json` — Next.js 15, React 19, TypeScript, Tailwind v4, and `@monaco-editor/react` dependencies.
+- `apps/web/package.json` — Next.js 15, React 19, TypeScript, Tailwind v4, `@monaco-editor/react`, and `@playwright/test` dependencies.
+- `apps/web/playwright.config.ts` — Playwright configuration targeting `http://localhost:3000` for `e2e/` specs.
+- `apps/web/e2e/phase1.spec.ts` — Phase 1 E2E gate verifying catalogue filters, Monaco editing, draft autosave, reload, and reset.
 - `apps/web/tsconfig.json` — Strict TypeScript configuration for Next.js.
 - `apps/web/next.config.ts` — Minimal Next.js configuration.
 - `apps/web/postcss.config.mjs` — PostCSS config enabling `@tailwindcss/postcss` for Tailwind v4.
