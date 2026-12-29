@@ -17,6 +17,8 @@
 - `apps/api/app/catalogue/schema.py` — Pydantic v2 Question JSON schema (`java`/`python`/`cpp` starter code), SHA-256 hash, and file loader.
 - `apps/api/app/execution/languages.py` — Judge0 language registry (`java`, `python`, `cpp`) and default Section 7 execution limits.
 - `apps/api/app/execution/judge0_client.py` — Thin async httpx client for Judge0 CE 1.13.1 with base64 encoding and `X-Auth-Token` auth.
+- `apps/api/app/execution/templates.py` — Compact single-process driver templates (`python`, `java`, `cpp`) with `TreeNode` helpers.
+- `apps/api/app/execution/harness.py` — Harness builder, canonical value serializer, delimiter output parser, and compiler line-offset mapper.
 - `apps/api/app/catalogue/importer.py` — Idempotent CLI seed importer for `content/questions/*.json` and `APP_ENV=dev`-gated dev user seeding.
 - `apps/api/app/db/models.py` — SQLAlchemy 2 declarative models for the 10 Phase 1 catalogue tables (OAuth-ready `users`, JSONB `starter_code`).
 - `apps/api/app/db/session.py` — Minimal SQLAlchemy 2 engine, `SessionLocal`, `get_db()`, and psycopg URL normalizer.
@@ -29,6 +31,7 @@
 - `apps/api/tests/test_catalogue_api.py` — API tests for catalogue list, difficulty/topic/search filters, detail 200/404, and topics.
 - `apps/api/tests/test_drafts_api.py` — API tests for dev-gated auth, draft retrieval, upsert, language isolation, and 404/422 errors.
 - `apps/api/tests/test_judge0_client.py` — MockTransport unit tests for Judge0 client auth, base64 encode/decode, and error handling.
+- `apps/api/tests/test_harness.py` — Tests for harness round-trip serialization, per-run delimiter safety, line mapping, and execution.
 - `content/questions/pair-sum-indices.json` — Easy Arrays/Hashing question JSON (Java, Python, C++ starter code).
 - `content/questions/balanced-container-water.json` — Medium Two Pointers question JSON (Java, Python, C++ starter code).
 - `content/questions/longest-unique-telemetry-window.json` — Medium Sliding Window question JSON (Java, Python, C++ starter code).
