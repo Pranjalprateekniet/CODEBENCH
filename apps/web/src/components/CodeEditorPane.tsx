@@ -1,14 +1,15 @@
 "use client";
 
 import dynamic from "next/dynamic";
-import { useEffect, useRef, useState } from "react";
+import { useRef, useState } from "react";
 import {
   ExecutionResultsPanel,
   type MonacoApiRef,
   type MonacoEditorRef,
   applyMonacoMarkers,
 } from "@/components/ExecutionResultsPanel";
-import { type LanguageId, type RunResponse, fetchDrafts, runCode, saveDraft } from "@/lib/api";
+import { type LanguageId, type RunResponse, type SubmitResponse, runCode, submitCode } from "@/lib/api";
+import { type SaveStatus, useDraftAutosave } from "@/lib/useDraftAutosave";
 
 const MonacoEditor = dynamic(() => import("@monaco-editor/react"), {
   ssr: false,
@@ -25,7 +26,6 @@ const LANGUAGES: { id: LanguageId; label: string }[] = [
   { id: "cpp", label: "C++" },
 ];
 
-type SaveStatus = "idle" | "saving" | "saved" | "error";
 const STATUS_TEXT: Record<SaveStatus, string> = {
   idle: "", saving: "Saving...", saved: "Saved", error: "Save failed",
 };
@@ -38,89 +38,55 @@ export function CodeEditorPane({
   starterCode: Record<LanguageId, string>;
 }) {
   const [language, setLanguage] = useState<LanguageId>("java");
-  const [buffers, setBuffers] = useState<Record<LanguageId, string>>(() => ({
-    java: starterCode.java ?? "",
-    python: starterCode.python ?? "",
-    cpp: starterCode.cpp ?? "",
-  }));
-  const [saveStatus, setSaveStatus] = useState<SaveStatus>("idle");
-  const [running, setRunning] = useState(false);
+  const { buffers, saveStatus, updateCode, resetLanguage } = useDraftAutosave(slug, starterCode);
+  const [busyLabel, setBusyLabel] = useState<string | null>(null);
   const [runResult, setRunResult] = useState<RunResponse | null>(null);
-  const [runError, setRunError] = useState<string | null>(null);
-  const timersRef = useRef<Partial<Record<LanguageId, ReturnType<typeof setTimeout>>>>({});
+  const [submitResult, setSubmitResult] = useState<SubmitResponse | null>(null);
+  const [execError, setExecError] = useState<string | null>(null);
   const editorRef = useRef<MonacoEditorRef | null>(null);
   const monacoRef = useRef<MonacoApiRef | null>(null);
 
-  useEffect(() => {
-    let active = true;
-    fetchDrafts(slug)
-      .then((drafts) => {
-        if (!active) return;
-        setBuffers({
-          java: drafts.java ?? starterCode.java ?? "",
-          python: drafts.python ?? starterCode.python ?? "",
-          cpp: drafts.cpp ?? starterCode.cpp ?? "",
-        });
-      })
-      .catch(() => {});
-    return () => {
-      active = false;
-      for (const timer of Object.values(timersRef.current)) {
-        if (timer) clearTimeout(timer);
-      }
-      timersRef.current = {};
-    };
-  }, [slug, starterCode]);
-
-  async function persistDraft(targetLang: LanguageId, code: string) {
-    setSaveStatus("saving");
-    try {
-      await saveDraft(slug, targetLang, code);
-      setSaveStatus("saved");
-    } catch {
-      setSaveStatus("error");
-    }
-  }
-
   function handleCodeChange(value: string | undefined) {
-    const targetLang = language;
-    const nextCode = value ?? "";
     applyMonacoMarkers(editorRef.current, monacoRef.current, []);
-    setBuffers((prev) => ({ ...prev, [targetLang]: nextCode }));
-    const existing = timersRef.current[targetLang];
-    if (existing) clearTimeout(existing);
-    timersRef.current[targetLang] = setTimeout(() => {
-      delete timersRef.current[targetLang];
-      void persistDraft(targetLang, nextCode);
-    }, 800);
+    updateCode(language, value ?? "");
   }
 
   function handleReset() {
-    const targetLang = language;
-    const starter = starterCode[targetLang] ?? "";
-    const existing = timersRef.current[targetLang];
-    if (existing) {
-      clearTimeout(existing);
-      delete timersRef.current[targetLang];
-    }
     applyMonacoMarkers(editorRef.current, monacoRef.current, []);
-    setBuffers((prev) => ({ ...prev, [targetLang]: starter }));
-    void persistDraft(targetLang, starter);
+    resetLanguage(language);
   }
 
   async function handleRun() {
-    setRunning(true);
-    setRunError(null);
+    setBusyLabel("Running against public test cases...");
+    setRunResult(null);
+    setSubmitResult(null);
+    setExecError(null);
     applyMonacoMarkers(editorRef.current, monacoRef.current, []);
     try {
       const res = await runCode(slug, language, buffers[language] ?? "");
       setRunResult(res);
       applyMonacoMarkers(editorRef.current, monacoRef.current, res.markers ?? []);
     } catch (err) {
-      setRunResult(null);
-      setRunError(err instanceof Error ? err.message : "Run request failed");
+      setExecError(err instanceof Error ? err.message : "Run request failed");
     } finally {
-      setRunning(false);
+      setBusyLabel(null);
+    }
+  }
+
+  async function handleSubmit() {
+    setBusyLabel("Submitting against private test suite...");
+    setRunResult(null);
+    setSubmitResult(null);
+    setExecError(null);
+    applyMonacoMarkers(editorRef.current, monacoRef.current, []);
+    try {
+      const res = await submitCode(slug, language, buffers[language] ?? "");
+      setSubmitResult(res);
+      applyMonacoMarkers(editorRef.current, monacoRef.current, res.error_markers ?? []);
+    } catch (err) {
+      setExecError(err instanceof Error ? err.message : "Submit request failed");
+    } finally {
+      setBusyLabel(null);
     }
   }
 
@@ -158,16 +124,16 @@ export function CodeEditorPane({
           <button
             type="button"
             onClick={() => void handleRun()}
-            disabled={running}
-            className="rounded-md border border-emerald-500/40 bg-emerald-600/20 px-3 py-1 text-xs font-medium text-emerald-200 transition hover:bg-emerald-600/30 disabled:opacity-50"
+            disabled={busyLabel !== null}
+            className="rounded-md border border-neutral-700 bg-neutral-800 px-3 py-1 text-xs font-medium text-neutral-100 transition hover:bg-neutral-700 disabled:opacity-50"
           >
-            {running ? "Running..." : "Run"}
+            Run
           </button>
           <button
             type="button"
-            disabled
-            title="Submit unlocks in P2-06"
-            className="cursor-not-allowed rounded-md border border-neutral-800 bg-neutral-900 px-3 py-1 text-xs text-neutral-500"
+            onClick={() => void handleSubmit()}
+            disabled={busyLabel !== null}
+            className="rounded-md border border-emerald-500/40 bg-emerald-600/20 px-3 py-1 text-xs font-medium text-emerald-200 transition hover:bg-emerald-600/30 disabled:opacity-50"
           >
             Submit
           </button>
@@ -187,7 +153,12 @@ export function CodeEditorPane({
           options={{ fontSize: 14, minimap: { enabled: false }, scrollBeyondLastLine: false, automaticLayout: true, tabSize: 4 }}
         />
       </div>
-      <ExecutionResultsPanel result={runResult} error={runError} running={running} />
+      <ExecutionResultsPanel
+        result={runResult}
+        submitResult={submitResult}
+        error={execError}
+        busyLabel={busyLabel}
+      />
     </div>
   );
 }

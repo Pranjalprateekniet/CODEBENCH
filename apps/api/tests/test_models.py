@@ -25,11 +25,11 @@ REGISTERED_TABLES = {
     "drafts",
     "test_cases",
     "reference_solutions",
+    "code_snapshots",
+    "execution_results",
 }
 
 FORBIDDEN_FUTURE_TABLES = {
-    "code_snapshots",
-    "execution_results",
     "interviews",
     "interview_events",
     "interview_messages",
@@ -83,7 +83,11 @@ def test_alembic_revision_has_upgrade_and_downgrade() -> None:
     cfg.set_main_option("script_location", str(API_DIR / "migrations"))
     script = ScriptDirectory.from_config(cfg)
     revs = list(script.walk_revisions())
-    assert len(revs) == 2
-    assert {r.revision for r in revs} == {"0001_phase1_catalogue", "0002_phase2_test_cases"}
+    assert len(revs) == 3
+    assert {r.revision for r in revs} == {
+        "0001_phase1_catalogue",
+        "0002_phase2_test_cases",
+        "0003_phase2_execution_results",
+    }
     assert all(callable(r.module.upgrade) and callable(r.module.downgrade) for r in revs)
 

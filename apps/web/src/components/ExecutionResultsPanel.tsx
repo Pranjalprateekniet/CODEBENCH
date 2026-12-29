@@ -1,6 +1,6 @@
 "use client";
 
-import type { ErrorMarker, RunResponse, RunVerdict } from "@/lib/api";
+import type { ErrorMarker, RunResponse, SubmitResponse, SubmitVerdict } from "@/lib/api";
 
 export interface MonacoEditorRef {
   getModel: () => unknown;
@@ -34,12 +34,13 @@ export function applyMonacoMarkers(
   );
 }
 
-const VERDICT_STYLE: Record<RunVerdict, string> = {
+const VERDICT_STYLE: Record<SubmitVerdict, string> = {
   Accepted: "text-emerald-300",
   "Wrong Answer": "text-rose-300",
   "Compilation Error": "text-amber-300",
   "Runtime Error": "text-rose-300",
   "Time Limit Exceeded": "text-amber-300",
+  "Memory Limit Exceeded": "text-amber-300",
   "Internal Error": "text-neutral-300",
 };
 
@@ -49,43 +50,49 @@ function fmt(val: unknown): string {
 
 export function ExecutionResultsPanel({
   result,
+  submitResult,
   error,
-  running,
+  busyLabel,
 }: {
   result: RunResponse | null;
+  submitResult: SubmitResponse | null;
   error: string | null;
-  running: boolean;
+  busyLabel: string | null;
 }) {
-  if (!running && !error && !result) return null;
+  if (!busyLabel && !error && !result && !submitResult) return null;
+
+  const active = submitResult ?? result;
+  const isSubmit = submitResult !== null;
 
   return (
     <div className="max-h-64 overflow-y-auto border-t border-neutral-800 bg-neutral-900/70 px-4 py-3 text-xs">
-      {running && <p className="text-neutral-400">Running against public test cases...</p>}
-      {!running && error && <p className="text-rose-400">{error}</p>}
-      {!running && result && (
+      {busyLabel && <p className="text-neutral-400">{busyLabel}</p>}
+      {!busyLabel && error && <p className="text-rose-400">{error}</p>}
+      {!busyLabel && active && (
         <div className="space-y-3">
           <div className="flex flex-wrap items-center justify-between gap-2">
-            <span className={`font-semibold ${VERDICT_STYLE[result.verdict]}`}>
-              {result.verdict}
+            <span className={`font-semibold ${VERDICT_STYLE[active.verdict]}`}>
+              {isSubmit ? `Submit: ${active.verdict}` : active.verdict}
             </span>
             <span className="text-neutral-400">
-              {result.passed}/{result.total} public passed
-              {result.time_ms != null ? ` · ${result.time_ms} ms` : ""}
-              {result.memory_kb != null ? ` · ${Math.round(result.memory_kb / 1024)} MB` : ""}
+              {active.passed}/{active.total} {isSubmit ? "private" : "public"} passed
+              {active.time_ms != null ? ` · ${active.time_ms} ms` : ""}
+              {active.memory_kb != null ? ` · ${Math.round(active.memory_kb / 1024)} MB` : ""}
             </span>
           </div>
 
-          {result.compile_error && (
+          {active.compile_error && (
             <pre className="whitespace-pre-wrap rounded border border-amber-500/30 bg-neutral-950 p-2 font-mono text-amber-200">
-              {result.compile_error}
+              {active.compile_error}
             </pre>
           )}
-          {result.stderr && (
+
+          {!isSubmit && result?.stderr && (
             <pre className="whitespace-pre-wrap rounded border border-rose-500/30 bg-neutral-950 p-2 font-mono text-rose-200">
               {result.stderr}
             </pre>
           )}
-          {result.cases.length > 0 && (
+          {!isSubmit && result && result.cases.length > 0 && (
             <div className="space-y-2">
               {result.cases.map((c) => (
                 <div
@@ -102,7 +109,7 @@ export function ExecutionResultsPanel({
               ))}
             </div>
           )}
-          {result.stdout && (
+          {!isSubmit && result?.stdout && (
             <div>
               <p className="mb-1 text-neutral-400">Stdout</p>
               <pre className="whitespace-pre-wrap rounded border border-neutral-800 bg-neutral-950 p-2 font-mono text-neutral-300">
@@ -115,4 +122,3 @@ export function ExecutionResultsPanel({
     </div>
   );
 }
-

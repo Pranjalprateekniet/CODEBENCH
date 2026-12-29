@@ -148,3 +148,35 @@ export async function runCode(
   return (await res.json()) as RunResponse;
 }
 
+export type SubmitVerdict = RunVerdict | "Memory Limit Exceeded";
+
+export interface SubmitResponse {
+  snapshot_id: number;
+  verdict: SubmitVerdict;
+  passed: number;
+  total: number;
+  time_ms?: number | null;
+  memory_kb?: number | null;
+  compile_error?: string | null;
+  error_markers: ErrorMarker[];
+}
+
+export async function submitCode(
+  slug: string,
+  language: LanguageId,
+  sourceCode: string,
+): Promise<SubmitResponse> {
+  const res = await fetch(`${API_BASE}/api/code/submit`, {
+    method: "POST",
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify({ slug, language, source_code: sourceCode }),
+  });
+  if (!res.ok) {
+    const errBody = await res.json().catch(() => null);
+    const detail =
+      errBody && typeof errBody.detail === "string" ? errBody.detail : res.statusText;
+    throw new Error(`API ${res.status}: ${detail}`);
+  }
+  return (await res.json()) as SubmitResponse;
+}
+

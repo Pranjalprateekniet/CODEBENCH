@@ -21,15 +21,17 @@
 - `apps/api/app/execution/harness.py` — Harness builder, canonical value serializer, delimiter output parser, and compiler line-offset mapper.
 - `apps/api/app/execution/private_tests.py` — Isolated access layer for public/private test cases and reference solutions (execution/validation only).
 - `apps/api/app/execution/verdicts.py` — Verdict mapping, output comparators (`exact`/`unordered`/`float_tolerance`), truncation, and error markers.
-- `apps/api/app/execution/router.py` — `POST /api/code/run` endpoint executing candidate code against public test cases only.
+- `apps/api/app/execution/submit.py` — Submit pipeline, `CodeSnapshot`/`ExecutionResult` persistence, MLE inference, and sanitized summaries.
+- `apps/api/app/execution/router.py` — `POST /api/code/run` (public) and `POST /api/code/submit` (private) execution endpoints.
 - `apps/api/app/catalogue/importer.py` — Idempotent CLI seed importer for `content/questions/*.json` and `APP_ENV=dev`-gated dev user seeding.
 - `apps/api/app/db/models.py` — SQLAlchemy 2 declarative models for the 10 Phase 1 catalogue tables (OAuth-ready `users`, JSONB `starter_code`).
-- `apps/api/app/db/execution_models.py` — SQLAlchemy 2 models for Phase 2 `test_cases` and `reference_solutions`.
+- `apps/api/app/db/execution_models.py` — SQLAlchemy 2 models for Phase 2 `test_cases`, `reference_solutions`, `code_snapshots`, and `execution_results`.
 - `apps/api/app/db/session.py` — Minimal SQLAlchemy 2 engine, `SessionLocal`, `get_db()`, and psycopg URL normalizer.
 - `apps/api/alembic.ini` — Alembic configuration pointing to `migrations/`.
 - `apps/api/migrations/env.py` — Alembic runtime environment loading `Base.metadata` and `settings.database_url`.
 - `apps/api/migrations/versions/0001_phase1_catalogue.py` — Initial upgrade/downgrade migration for the 10 Phase 1 catalogue tables.
 - `apps/api/migrations/versions/0002_phase2_test_cases.py` — Phase 2 migration for `test_cases`, `reference_solutions`, and `public_test_cases` view.
+- `apps/api/migrations/versions/0003_phase2_execution_results.py` — Phase 2 migration for `code_snapshots` and `execution_results`.
 - `apps/api/tests/test_health.py` — Smoke test verifying `GET /health` returns 200 OK.
 - `apps/api/tests/test_models.py` — Schema tests for Phase 1 table scope, OAuth-ready `users`, `starter_code` JSONB, `drafts` uniqueness, and Alembic revision.
 - `apps/api/tests/test_importer.py` — Tests for Question JSON validation (valid + invalid) and idempotent re-import behavior.
@@ -39,6 +41,7 @@
 - `apps/api/tests/test_harness.py` — Tests for harness round-trip serialization, per-run delimiter safety, line mapping, and execution.
 - `apps/api/tests/test_private_tests.py` — Tests for `test_cases`/`reference_solutions` constraints, filtering, and zero public API leakage.
 - `apps/api/tests/test_run_api.py` — Mocked Judge0 tests for `/api/code/run` verdicts, line mapping, 404/422/401, and zero private leakage.
+- `apps/api/tests/test_submit_api.py` — Mocked Judge0 tests for `/api/code/submit` (all 7 verdicts incl. MLE, persistence, and zero private leakage).
 - `content/questions/pair-sum-indices.json` — Easy Arrays/Hashing question JSON (Java, Python, C++ starter code).
 - `content/questions/balanced-container-water.json` — Medium Two Pointers question JSON (Java, Python, C++ starter code).
 - `content/questions/longest-unique-telemetry-window.json` — Medium Sliding Window question JSON (Java, Python, C++ starter code).
@@ -63,8 +66,9 @@
 - `apps/web/src/app/layout.tsx` — Minimal Next.js root layout.
 - `apps/web/src/app/page.tsx` — Problem catalogue page with search, difficulty, and topic filters.
 - `apps/web/src/app/questions/[slug]/page.tsx` — Resizable split-pane workspace page with header, timer, and Monaco editor.
-- `apps/web/src/lib/api.ts` — Typed frontend API client for questions, topics, drafts, and code execution (`runCode`).
+- `apps/web/src/lib/api.ts` — Typed frontend API client for questions, topics, drafts, `runCode`, and `submitCode`.
+- `apps/web/src/lib/useDraftAutosave.ts` — React hook for per-language draft loading, 800ms debounced autosave, and reset persistence.
 - `apps/web/src/components/TimerControls.tsx` — Start/pause/reset interview timer component (`MM:SS`).
 - `apps/web/src/components/ProblemPane.tsx` — Left split pane displaying problem statement, examples, and constraints.
-- `apps/web/src/components/ExecutionResultsPanel.tsx` — Public run verdict/diff/error panel and Monaco marker helper.
-- `apps/web/src/components/CodeEditorPane.tsx` — Right split pane with Java/Python/C++ selector, Reset, Run, Monaco markers, and debounced draft autosave.
+- `apps/web/src/components/ExecutionResultsPanel.tsx` — Run/Submit verdict, diff (Run only), and compile-error panel + Monaco marker helper.
+- `apps/web/src/components/CodeEditorPane.tsx` — Right split pane with Java/Python/C++ selector, Reset, Run, Submit, Monaco markers, and `useDraftAutosave`.

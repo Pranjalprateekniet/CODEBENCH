@@ -19,7 +19,8 @@ from app.execution.judge0_client import (
     Judge0UnavailableError,
 )
 from app.execution.languages import DEFAULT_EXECUTION_LIMITS, LanguageId, get_language_spec
-from app.execution.private_tests import get_public_test_cases
+from app.execution.private_tests import get_private_test_cases, get_public_test_cases
+from app.execution.submit import SubmitResponse, execute_submit
 from app.execution.verdicts import (
     MAX_SOURCE_BYTES,
     CaseResult,
@@ -98,14 +99,21 @@ def _evaluate_cases(
         )
     verdict: RunVerdict = "Accepted" if passed == len(public_cases) else "Wrong Answer"
     return RunResponse(
-        verdict=verdict,
-        passed=passed,
-        total=len(public_cases),
-        time_ms=to_time_ms(result.time),
-        memory_kb=result.memory,
-        cases=case_results,
-        stdout=stdout,
+        verdict=verdict, passed=passed, total=len(public_cases),
+        time_ms=to_time_ms(result.time), memory_kb=result.memory,
+        cases=case_results, stdout=stdout,
     )
+
+
+def _resolve_version(db: Session, slug: str) -> QuestionVersion:
+    row = db.execute(
+        select(Question, QuestionVersion)
+        .join(QuestionVersion, Question.current_version_id == QuestionVersion.id)
+        .where(Question.slug == slug)
+    ).first()
+    if row is None:
+        raise HTTPException(status_code=status.HTTP_404_NOT_FOUND, detail="Question not found")
+    return row[1]
 
 
 @router.post("/run", response_model=RunResponse)
@@ -117,14 +125,7 @@ async def run_code(
     sleep_fn: Callable[[float], Awaitable[None]] = Depends(get_poll_sleep),
 ) -> RunResponse:
     """Compile and run candidate code against public test cases only."""
-    row = db.execute(
-        select(Question, QuestionVersion)
-        .join(QuestionVersion, Question.current_version_id == QuestionVersion.id)
-        .where(Question.slug == body.slug)
-    ).first()
-    if row is None:
-        raise HTTPException(status_code=status.HTTP_404_NOT_FOUND, detail="Question not found")
-    _question, version = row
+    version = _resolve_version(db, body.slug)
 
     public_cases = get_public_test_cases(db, version.id)
     if not public_cases:
@@ -172,3 +173,24 @@ async def run_code(
     except HarnessOutputError:
         return _internal_error(total, "Execution produced invalid output framing. Please retry.")
     return _evaluate_cases(public_cases, outputs, raw_stdout, result)
+
+
+@router.post("/submit", response_model=SubmitResponse)
+async def submit_code(
+    body: RunRequest,
+    user: User = Depends(get_current_user),
+    db: Session = Depends(get_db),
+    client: Judge0Client = Depends(get_judge0_client),
+    sleep_fn: Callable[[float], Awaitable[None]] = Depends(get_poll_sleep),
+) -> SubmitResponse:
+    """Persist snapshot and evaluate candidate code against private test cases."""
+    version = _resolve_version(db, body.slug)
+    if not get_private_test_cases(db, version.id):
+        raise HTTPException(
+            status_code=status.HTTP_422_UNPROCESSABLE_CONTENT,
+            detail="Question has no private test cases configured",
+        )
+    return await execute_submit(
+        db, user, version, language=body.language, source_code=body.source_code,
+        client=client, poll_fn=_poll_submission, sleep_fn=sleep_fn,
+    )
