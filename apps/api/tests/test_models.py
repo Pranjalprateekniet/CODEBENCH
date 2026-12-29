@@ -6,12 +6,13 @@ from alembic.config import Config
 from alembic.script import ScriptDirectory
 from sqlalchemy.dialects.postgresql import JSONB
 
+from app.db import execution_models as _execution_models  # noqa: F401
 from app.db.models import Base, Draft, QuestionVersion, User
 from app.db.session import normalize_database_url
 
 API_DIR = Path(__file__).resolve().parent.parent
 
-PHASE1_TABLES = {
+REGISTERED_TABLES = {
     "users",
     "companies",
     "roles",
@@ -22,11 +23,11 @@ PHASE1_TABLES = {
     "company_questions",
     "question_sources",
     "drafts",
+    "test_cases",
+    "reference_solutions",
 }
 
 FORBIDDEN_FUTURE_TABLES = {
-    "test_cases",
-    "reference_solutions",
     "code_snapshots",
     "execution_results",
     "interviews",
@@ -42,7 +43,7 @@ FORBIDDEN_FUTURE_TABLES = {
 
 def test_only_phase1_tables_registered() -> None:
     registered = set(Base.metadata.tables.keys())
-    assert registered == PHASE1_TABLES
+    assert registered == REGISTERED_TABLES
     assert registered.isdisjoint(FORBIDDEN_FUTURE_TABLES)
 
 
@@ -82,9 +83,7 @@ def test_alembic_revision_has_upgrade_and_downgrade() -> None:
     cfg.set_main_option("script_location", str(API_DIR / "migrations"))
     script = ScriptDirectory.from_config(cfg)
     revs = list(script.walk_revisions())
-    assert len(revs) == 1
-    rev = revs[0]
-    assert rev.revision == "0001_phase1_catalogue"
-    assert callable(rev.module.upgrade)
-    assert callable(rev.module.downgrade)
+    assert len(revs) == 2
+    assert {r.revision for r in revs} == {"0001_phase1_catalogue", "0002_phase2_test_cases"}
+    assert all(callable(r.module.upgrade) and callable(r.module.downgrade) for r in revs)
 

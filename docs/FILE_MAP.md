@@ -19,12 +19,15 @@
 - `apps/api/app/execution/judge0_client.py` — Thin async httpx client for Judge0 CE 1.13.1 with base64 encoding and `X-Auth-Token` auth.
 - `apps/api/app/execution/templates.py` — Compact single-process driver templates (`python`, `java`, `cpp`) with `TreeNode` helpers.
 - `apps/api/app/execution/harness.py` — Harness builder, canonical value serializer, delimiter output parser, and compiler line-offset mapper.
+- `apps/api/app/execution/private_tests.py` — Isolated access layer for public/private test cases and reference solutions (execution/validation only).
 - `apps/api/app/catalogue/importer.py` — Idempotent CLI seed importer for `content/questions/*.json` and `APP_ENV=dev`-gated dev user seeding.
 - `apps/api/app/db/models.py` — SQLAlchemy 2 declarative models for the 10 Phase 1 catalogue tables (OAuth-ready `users`, JSONB `starter_code`).
+- `apps/api/app/db/execution_models.py` — SQLAlchemy 2 models for Phase 2 `test_cases` and `reference_solutions`.
 - `apps/api/app/db/session.py` — Minimal SQLAlchemy 2 engine, `SessionLocal`, `get_db()`, and psycopg URL normalizer.
 - `apps/api/alembic.ini` — Alembic configuration pointing to `migrations/`.
 - `apps/api/migrations/env.py` — Alembic runtime environment loading `Base.metadata` and `settings.database_url`.
 - `apps/api/migrations/versions/0001_phase1_catalogue.py` — Initial upgrade/downgrade migration for the 10 Phase 1 catalogue tables.
+- `apps/api/migrations/versions/0002_phase2_test_cases.py` — Phase 2 migration for `test_cases`, `reference_solutions`, and `public_test_cases` view.
 - `apps/api/tests/test_health.py` — Smoke test verifying `GET /health` returns 200 OK.
 - `apps/api/tests/test_models.py` — Schema tests for Phase 1 table scope, OAuth-ready `users`, `starter_code` JSONB, `drafts` uniqueness, and Alembic revision.
 - `apps/api/tests/test_importer.py` — Tests for Question JSON validation (valid + invalid) and idempotent re-import behavior.
@@ -32,6 +35,7 @@
 - `apps/api/tests/test_drafts_api.py` — API tests for dev-gated auth, draft retrieval, upsert, language isolation, and 404/422 errors.
 - `apps/api/tests/test_judge0_client.py` — MockTransport unit tests for Judge0 client auth, base64 encode/decode, and error handling.
 - `apps/api/tests/test_harness.py` — Tests for harness round-trip serialization, per-run delimiter safety, line mapping, and execution.
+- `apps/api/tests/test_private_tests.py` — Tests for `test_cases`/`reference_solutions` constraints, filtering, and zero public API leakage.
 - `content/questions/pair-sum-indices.json` — Easy Arrays/Hashing question JSON (Java, Python, C++ starter code).
 - `content/questions/balanced-container-water.json` — Medium Two Pointers question JSON (Java, Python, C++ starter code).
 - `content/questions/longest-unique-telemetry-window.json` — Medium Sliding Window question JSON (Java, Python, C++ starter code).
