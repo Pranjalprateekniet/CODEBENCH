@@ -26,6 +26,9 @@
 - `apps/api/app/execution/rate_limit.py` — Per-user sliding-window rate limiter (`10/min` run, `3/min` submit).
 - `apps/api/app/execution/jobs.py` — Bounded in-memory `JobStore` with `Idempotency-Key` deduplication and server-side deadline.
 - `apps/api/app/execution/router.py` — `202 Accepted` `/api/code/run`, `/api/code/submit`, and `GET /api/code/jobs/{job_id}` polling endpoint.
+- `apps/api/app/execution/suite_schema.py` — Pydantic v2 test-suite bundle schema, canonical input key, and JSON round-trip loader.
+- `apps/api/app/execution/local_runner.py` — Pluggable execution backends (bounded local Python subprocess runner and `Judge0Client` adapter).
+- `apps/api/app/execution/validator.py` — Differential test-suite publish-gate validator and `python -m app.execution.validator` CLI.
 - `apps/api/app/catalogue/importer.py` — Idempotent CLI seed importer for `content/questions/*.json` and `APP_ENV=dev`-gated dev user seeding.
 - `apps/api/app/db/models.py` — SQLAlchemy 2 declarative models for the 10 Phase 1 catalogue tables (OAuth-ready `users`, JSONB `starter_code`).
 - `apps/api/app/db/execution_models.py` — SQLAlchemy 2 models for Phase 2 `test_cases`, `reference_solutions`, `code_snapshots`, and `execution_results`.
@@ -46,6 +49,7 @@
 - `apps/api/tests/test_run_api.py` — Mocked Judge0 tests for `/api/code/run` verdicts, line mapping, 404/422/401, and zero private leakage.
 - `apps/api/tests/test_submit_api.py` — Mocked Judge0 tests for `/api/code/submit` (all 7 verdicts incl. MLE, persistence, and zero private leakage).
 - `apps/api/tests/test_jobs_api.py` — Tests for `Idempotency-Key` replay, job ownership 404, 429 rate limits, and deadline/crash handling.
+- `apps/api/tests/test_validator.py` — Offline end-to-end tests for differential validator publish-gate checks and CLI.
 - `content/questions/pair-sum-indices.json` — Easy Arrays/Hashing question JSON (Java, Python, C++ starter code).
 - `content/questions/balanced-container-water.json` — Medium Two Pointers question JSON (Java, Python, C++ starter code).
 - `content/questions/longest-unique-telemetry-window.json` — Medium Sliding Window question JSON (Java, Python, C++ starter code).
