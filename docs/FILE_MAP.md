@@ -30,6 +30,7 @@
 - `apps/api/app/execution/local_runner.py` — Pluggable execution backends (bounded local Python subprocess runner and `Judge0Client` adapter).
 - `apps/api/app/execution/validator.py` — Differential test-suite publish-gate validator and `python -m app.execution.validator` CLI.
 - `apps/api/app/execution/seeder.py` — Idempotent CLI seeder for validated `content/test_suites/*.json` bundles (`test_cases` and `reference_solutions`).
+- `apps/api/app/execution/containment.py` — 6-probe Judge0 malicious-code containment suite and live validation CLI (`python -m app.execution.containment`).
 - `apps/api/app/catalogue/importer.py` — Idempotent CLI seed importer for `content/questions/*.json` and `APP_ENV=dev`-gated dev user seeding.
 - `apps/api/app/db/models.py` — SQLAlchemy 2 declarative models for the 10 Phase 1 catalogue tables (OAuth-ready `users`, JSONB `starter_code`).
 - `apps/api/app/db/execution_models.py` — SQLAlchemy 2 models for Phase 2 `test_cases`, `reference_solutions`, `code_snapshots`, and `execution_results`.
@@ -54,6 +55,7 @@
 - `apps/api/tests/test_seeder.py` — Tests verifying all 10 suites pass publish gate, idempotent seeding, API isolation, and run/submit resolution.
 - `apps/api/tests/test_security_gate.py` — Phase 2 security gate tests for private canary isolation, `caplog`, exfiltration, and delimiter spoofing.
 - `apps/api/tests/test_security_boundaries.py` — Phase 2 security gate tests for cross-user 404, 64 KB bounds, SQL view isolation, and Judge0 infra invariants.
+- `apps/api/tests/test_containment.py` — Offline CI tests for Judge0 containment probes and `init_conf.sh` secret rotation.
 - `content/questions/pair-sum-indices.json` — Easy Arrays/Hashing question JSON (Java, Python, C++ starter code).
 - `content/questions/balanced-container-water.json` — Medium Two Pointers question JSON (Java, Python, C++ starter code).
 - `content/questions/longest-unique-telemetry-window.json` — Medium Sliding Window question JSON (Java, Python, C++ starter code).
@@ -71,6 +73,7 @@
 - `apps/web/e2e/phase1.spec.ts` — Phase 1 E2E gate verifying catalogue filters, Monaco editing, draft autosave, reload, and reset.
 - `infra/judge0/docker-compose.yml` — Isolated Judge0 CE 1.13.1 Compose stack binding port 2358 to `127.0.0.1` only.
 - `infra/judge0/judge0.conf.example` — Hardened Judge0 config template (no network, `X-Auth-Token`, Section 7 limits).
+- `infra/judge0/init_conf.sh` — Executable bootstrap script generating `chmod 600` `judge0.conf` with rotated `openssl` hex secrets.
 - `infra/judge0/README.md` — Ubuntu 22.04 cgroup v1 setup instructions and Java hello-world smoke test.
 - `apps/web/tsconfig.json` — Strict TypeScript configuration for Next.js.
 - `apps/web/next.config.ts` — Minimal Next.js configuration.
