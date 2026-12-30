@@ -52,6 +52,8 @@
 - `apps/api/tests/test_jobs_api.py` — Tests for `Idempotency-Key` replay, job ownership 404, 429 rate limits, and deadline/crash handling.
 - `apps/api/tests/test_validator.py` — Offline end-to-end tests for differential validator publish-gate checks and CLI.
 - `apps/api/tests/test_seeder.py` — Tests verifying all 10 suites pass publish gate, idempotent seeding, API isolation, and run/submit resolution.
+- `apps/api/tests/test_security_gate.py` — Phase 2 security gate tests for private canary isolation, `caplog`, exfiltration, and delimiter spoofing.
+- `apps/api/tests/test_security_boundaries.py` — Phase 2 security gate tests for cross-user 404, 64 KB bounds, SQL view isolation, and Judge0 infra invariants.
 - `content/questions/pair-sum-indices.json` — Easy Arrays/Hashing question JSON (Java, Python, C++ starter code).
 - `content/questions/balanced-container-water.json` — Medium Two Pointers question JSON (Java, Python, C++ starter code).
 - `content/questions/longest-unique-telemetry-window.json` — Medium Sliding Window question JSON (Java, Python, C++ starter code).
