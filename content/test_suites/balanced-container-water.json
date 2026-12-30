@@ -1,0 +1,52 @@
+{
+  "slug": "balanced-container-water",
+  "signature": {
+    "name": "maxContainerVolume",
+    "params": [{"name": "heights", "type": "int[]"}],
+    "returns": "int"
+  },
+  "comparator": "exact",
+  "public_cases": [
+    {"input": [[1, 8, 6, 2, 5, 4, 8, 3, 7]], "expected": 49, "category": "example", "small": true},
+    {"input": [[1, 1]], "expected": 1, "category": "example", "small": true},
+    {"input": [[4, 3, 2, 1, 4]], "expected": 16, "category": "symmetric", "small": true}
+  ],
+  "private_cases": [
+    {"input": [[0, 0]], "expected": 0, "category": "zeros", "small": true},
+    {"input": [[0, 10]], "expected": 0, "category": "zero_wall", "small": true},
+    {"input": [[1, 2, 1]], "expected": 2, "category": "peak_middle", "small": true},
+    {"input": [[1, 2, 3, 4, 5]], "expected": 6, "category": "ascending", "small": true},
+    {"input": [[5, 4, 3, 2, 1]], "expected": 6, "category": "descending", "small": true},
+    {"input": [[10000, 1, 10000]], "expected": 20000, "category": "bounds", "small": true},
+    {"input": [[2, 3, 10, 5, 7, 8, 9]], "expected": 36, "category": "anti_hardcode", "small": true},
+    {"input": [[1, 8, 100, 2, 100, 4, 8, 3, 7]], "expected": 200, "category": "tall_inner"},
+    {"input": [[9, 1, 2, 3, 4, 5, 6, 7, 8]], "expected": 64, "category": "outer_walls"},
+    {"input": [[3, 9, 3, 4, 7, 2, 12, 6]], "expected": 45, "category": "anti_hardcode"},
+    {"input": [[1, 2, 4, 3]], "expected": 4, "category": "small_unsorted"}
+  ],
+  "reference_solutions": {
+    "python": "class Solution:\n    def max_container_volume(self, heights: list[int]) -> int:\n        l, r, best = 0, len(heights) - 1, 0\n        while l < r:\n            h = min(heights[l], heights[r])\n            best = max(best, h * (r - l))\n            if heights[l] < heights[r]:\n                l += 1\n            else:\n                r -= 1\n        return best",
+    "java": "class Solution {\n    public int maxContainerVolume(int[] heights) {\n        int l = 0, r = heights.length - 1, best = 0;\n        while (l < r) {\n            int h = Math.min(heights[l], heights[r]);\n            best = Math.max(best, h * (r - l));\n            if (heights[l] < heights[r]) l++;\n            else r--;\n        }\n        return best;\n    }\n}",
+    "cpp": "#include <algorithm>\n#include <vector>\nclass Solution {\npublic:\n    int maxContainerVolume(std::vector<int>& heights) {\n        int l = 0, r = (int)heights.size() - 1, best = 0;\n        while (l < r) {\n            int h = std::min(heights[l], heights[r]);\n            best = std::max(best, h * (r - l));\n            if (heights[l] < heights[r]) ++l;\n            else --r;\n        }\n        return best;\n    }\n};"
+  },
+  "brute_force": {
+    "language": "python",
+    "source": "class Solution:\n    def max_container_volume(self, heights):\n        best = 0\n        for i in range(len(heights)):\n            for j in range(i + 1, len(heights)):\n                best = max(best, (j - i) * min(heights[i], heights[j]))\n        return best",
+    "generated_inputs": [[[3, 1, 5, 2, 6]], [[10, 1, 1, 10]]]
+  },
+  "wrong_solutions": [
+    {
+      "label": "uses-outer-walls-only",
+      "source": "class Solution:\n    def max_container_volume(self, heights):\n        return (len(heights) - 1) * min(heights[0], heights[-1])"
+    },
+    {
+      "label": "moves-taller-pointer-instead",
+      "source": "class Solution:\n    def max_container_volume(self, heights):\n        l, r, best = 0, len(heights) - 1, 0\n        while l < r:\n            best = max(best, (r - l) * min(heights[l], heights[r]))\n            if heights[l] > heights[r]:\n                l += 1\n            else:\n                r -= 1\n        return best"
+    },
+    {
+      "label": "public-only-hardcode",
+      "source": "class Solution:\n    def max_container_volume(self, heights):\n        return 49 if len(heights) == 9 else 1"
+    }
+  ]
+}
+

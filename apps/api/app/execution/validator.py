@@ -80,6 +80,8 @@ def _check_references(
     python_outputs: list[Any] | None = None
 
     for lang, source in bundle.reference_solutions.items():
+        if lang != "python" and backend is run_python_subprocess:
+            continue
         outcome = backend(lang, source, bundle.signature, inputs, timeout_sec)
         if outcome.verdict != "Accepted" or outcome.outputs is None:
             errors.append(f"Reference ({lang}) failed with {outcome.verdict}: {outcome.error}")

@@ -80,15 +80,19 @@ def build_harness(
 
     params = signature.get("params", [])
     tree_indices = {i for i, p in enumerate(params) if p.get("type") == "TreeNode"}
+    list_indices = {i for i, p in enumerate(params) if p.get("type") == "ListNode"}
     returns_tree = signature.get("returns") == "TreeNode"
+    returns_list = signature.get("returns") == "ListNode"
     method_name = str(signature.get("name", "solve"))
 
     if spec.id == "python":
         rendered = PYTHON_DRIVER.format(
             candidate_code=candidate_code.rstrip(),
             tree_param_indices=sorted(tree_indices),
+            list_param_indices=sorted(list_indices),
             method_name=method_name,
             returns_tree=returns_tree,
+            returns_list=returns_list,
             delimiter=delimiter,
         )
     elif spec.id == "java":

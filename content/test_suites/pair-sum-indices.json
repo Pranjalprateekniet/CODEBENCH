@@ -1,0 +1,52 @@
+{
+  "slug": "pair-sum-indices",
+  "signature": {
+    "name": "pairSumIndices",
+    "params": [{"name": "nums", "type": "int[]"}, {"name": "target", "type": "int"}],
+    "returns": "int[]"
+  },
+  "comparator": "unordered",
+  "public_cases": [
+    {"input": [[2, 7, 11, 15], 9], "expected": [0, 1], "category": "example", "small": true},
+    {"input": [[3, 2, 4], 6], "expected": [1, 2], "category": "example", "small": true},
+    {"input": [[3, 3], 6], "expected": [0, 1], "category": "duplicates", "small": true}
+  ],
+  "private_cases": [
+    {"input": [[0, 4, 3, 0], 0], "expected": [0, 3], "category": "zeros", "small": true},
+    {"input": [[-3, 4, 3, 90], 0], "expected": [0, 2], "category": "negatives", "small": true},
+    {"input": [[-10, -3, -1, 5, 8], -4], "expected": [1, 2], "category": "negatives", "small": true},
+    {"input": [[1, 5, 9, 13], 22], "expected": [2, 3], "category": "trailing_pair", "small": true},
+    {"input": [[1000000000, -1000000000, 7], 0], "expected": [0, 1], "category": "bounds", "small": true},
+    {"input": [[5, 75, 25], 100], "expected": [1, 2], "category": "sanity", "small": true},
+    {"input": [[1, 2, 3, 4, 5, 6], 11], "expected": [4, 5], "category": "increasing"},
+    {"input": [[10, 20, 30, 40, 50], 50], "expected": [1, 2], "category": "middle_pair"},
+    {"input": [[-1000000000, 1, 2, 1000000000], 0], "expected": [0, 3], "category": "large_values"},
+    {"input": [[7, 1, 9, 3, 5, 11], 14], "expected": [2, 4], "category": "anti_hardcode"},
+    {"input": [[4, 8, 15, 16, 23, 42, 100], 116], "expected": [3, 6], "category": "anti_hardcode"}
+  ],
+  "reference_solutions": {
+    "python": "class Solution:\n    def pair_sum_indices(self, nums: list[int], target: int) -> list[int]:\n        seen = {}\n        for i, x in enumerate(nums):\n            need = target - x\n            if need in seen:\n                return [seen[need], i]\n            seen[x] = i\n        return []",
+    "java": "import java.util.*;\nclass Solution {\n    public int[] pairSumIndices(int[] nums, int target) {\n        Map<Integer, Integer> seen = new HashMap<>();\n        for (int i = 0; i < nums.length; i++) {\n            int need = target - nums[i];\n            if (seen.containsKey(need)) return new int[]{seen.get(need), i};\n            seen.put(nums[i], i);\n        }\n        return new int[0];\n    }\n}",
+    "cpp": "#include <unordered_map>\n#include <vector>\nclass Solution {\npublic:\n    std::vector<int> pairSumIndices(std::vector<int>& nums, int target) {\n        std::unordered_map<int, int> seen;\n        for (int i = 0; i < (int)nums.size(); ++i) {\n            int need = target - nums[i];\n            if (seen.count(need)) return {seen[need], i};\n            seen[nums[i]] = i;\n        }\n        return {};\n    }\n};"
+  },
+  "brute_force": {
+    "language": "python",
+    "source": "class Solution:\n    def pair_sum_indices(self, nums, target):\n        for i in range(len(nums)):\n            for j in range(i + 1, len(nums)):\n                if nums[i] + nums[j] == target:\n                    return [i, j]\n        return []",
+    "generated_inputs": [[[1, 4, 9, 2], 6], [[-5, 8, 3, 1], -2]]
+  },
+  "wrong_solutions": [
+    {
+      "label": "reuses-same-index-twice",
+      "source": "class Solution:\n    def pair_sum_indices(self, nums, target):\n        idx = {x: i for i, x in enumerate(nums)}\n        for i, x in enumerate(nums):\n            if target - x in idx:\n                return [i, idx[target - x]]\n        return []"
+    },
+    {
+      "label": "off-by-one-skips-last",
+      "source": "class Solution:\n    def pair_sum_indices(self, nums, target):\n        seen = {}\n        for i in range(len(nums) - 1):\n            if target - nums[i] in seen:\n                return [seen[target - nums[i]], i]\n            seen[nums[i]] = i\n        return []"
+    },
+    {
+      "label": "public-only-hardcode",
+      "source": "class Solution:\n    def pair_sum_indices(self, nums, target):\n        if target == 9:\n            return [0, 1]\n        return [1, 2]"
+    }
+  ]
+}
+

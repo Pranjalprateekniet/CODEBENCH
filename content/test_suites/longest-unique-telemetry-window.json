@@ -1,0 +1,51 @@
+{
+  "slug": "longest-unique-telemetry-window",
+  "signature": {
+    "name": "longestUniqueWindow",
+    "params": [{"name": "events", "type": "String"}],
+    "returns": "int"
+  },
+  "comparator": "exact",
+  "public_cases": [
+    {"input": ["abcaefgh"], "expected": 7, "category": "example", "small": true},
+    {"input": ["zzzz"], "expected": 1, "category": "example", "small": true},
+    {"input": ["pwwkew"], "expected": 3, "category": "sanity", "small": true}
+  ],
+  "private_cases": [
+    {"input": [""], "expected": 0, "category": "empty", "small": true},
+    {"input": ["a"], "expected": 1, "category": "single_char", "small": true},
+    {"input": ["au"], "expected": 2, "category": "two_distinct", "small": true},
+    {"input": ["dvdf"], "expected": 3, "category": "backtrack_window", "small": true},
+    {"input": ["abba"], "expected": 2, "category": "stale_left_index", "small": true},
+    {"input": ["tmmzuxt"], "expected": 5, "category": "stale_left_index", "small": true},
+    {"input": ["abcdefg"], "expected": 7, "category": "all_unique", "small": true},
+    {"input": ["a b!c@a#b$"], "expected": 7, "category": "printable_ascii"},
+    {"input": ["abcabcbb"], "expected": 3, "category": "repeating_pattern"},
+    {"input": ["anviaj"], "expected": 5, "category": "trailing_unique"},
+    {"input": ["01234567890123456789"], "expected": 10, "category": "digits_cycle"}
+  ],
+  "reference_solutions": {
+    "python": "class Solution:\n    def longest_unique_window(self, events: str) -> int:\n        last, left, best = {}, 0, 0\n        for right, ch in enumerate(events):\n            if ch in last and last[ch] >= left:\n                left = last[ch] + 1\n            last[ch] = right\n            best = max(best, right - left + 1)\n        return best",
+    "java": "import java.util.*;\nclass Solution {\n    public int longestUniqueWindow(String events) {\n        Map<Character, Integer> last = new HashMap<>();\n        int left = 0, best = 0;\n        for (int r = 0; r < events.length(); r++) {\n            char c = events.charAt(r);\n            if (last.containsKey(c) && last.get(c) >= left) left = last.get(c) + 1;\n            last.put(c, r);\n            best = Math.max(best, r - left + 1);\n        }\n        return best;\n    }\n}",
+    "cpp": "#include <algorithm>\n#include <string>\n#include <unordered_map>\nclass Solution {\npublic:\n    int longestUniqueWindow(std::string events) {\n        std::unordered_map<char, int> last;\n        int left = 0, best = 0;\n        for (int r = 0; r < (int)events.size(); ++r) {\n            char c = events[r];\n            if (last.count(c) && last[c] >= left) left = last[c] + 1;\n            last[c] = r;\n            best = std::max(best, r - left + 1);\n        }\n        return best;\n    }\n};"
+  },
+  "brute_force": {
+    "language": "python",
+    "source": "class Solution:\n    def longest_unique_window(self, events):\n        best = 0\n        for i in range(len(events)):\n            seen = set()\n            for j in range(i, len(events)):\n                if events[j] in seen:\n                    break\n                seen.add(events[j])\n                best = max(best, j - i + 1)\n        return best",
+    "generated_inputs": [["xyxabcde"], ["aabbcc"]]
+  },
+  "wrong_solutions": [
+    {
+      "label": "resets-left-without-max-guard",
+      "source": "class Solution:\n    def longest_unique_window(self, events):\n        last, left, best = {}, 0, 0\n        for r, ch in enumerate(events):\n            if ch in last:\n                left = last[ch] + 1\n            last[ch] = r\n            best = max(best, r - left + 1)\n        return best"
+    },
+    {
+      "label": "returns-total-unique-chars",
+      "source": "class Solution:\n    def longest_unique_window(self, events):\n        return len(set(events))"
+    },
+    {
+      "label": "public-only-hardcode",
+      "source": "class Solution:\n    def longest_unique_window(self, events):\n        return 7 if events == 'abcaefgh' else 1"
+    }
+  ]
+}

@@ -1,0 +1,51 @@
+{
+  "slug": "reverse-linked-batches",
+  "signature": {
+    "name": "reverseBatches",
+    "params": [{"name": "head", "type": "ListNode"}, {"name": "k", "type": "int"}],
+    "returns": "ListNode"
+  },
+  "comparator": "exact",
+  "public_cases": [
+    {"input": [[1, 2, 3, 4, 5], 2], "expected": [2, 1, 4, 3, 5], "category": "example", "small": true},
+    {"input": [[1, 2, 3, 4, 5], 3], "expected": [3, 2, 1, 4, 5], "category": "example", "small": true},
+    {"input": [[1, 2, 3], 1], "expected": [1, 2, 3], "category": "k_equals_1", "small": true}
+  ],
+  "private_cases": [
+    {"input": [[7], 1], "expected": [7], "category": "single_node", "small": true},
+    {"input": [[1, 2], 2], "expected": [2, 1], "category": "exact_batch", "small": true},
+    {"input": [[1, 2, 3, 4], 2], "expected": [2, 1, 4, 3], "category": "even_batches", "small": true},
+    {"input": [[1, 2, 3, 4], 4], "expected": [4, 3, 2, 1], "category": "full_reverse", "small": true},
+    {"input": [[1, 2, 3, 4, 5, 6], 3], "expected": [3, 2, 1, 6, 5, 4], "category": "two_batches", "small": true},
+    {"input": [[10, 20, 30, 40, 50, 60, 70], 3], "expected": [30, 20, 10, 60, 50, 40, 70], "category": "trailing_one", "small": true},
+    {"input": [[1, 2, 3, 4, 5, 6, 7], 4], "expected": [4, 3, 2, 1, 5, 6, 7], "category": "trailing_three"},
+    {"input": [[9, 8, 7, 6], 3], "expected": [7, 8, 9, 6], "category": "trailing_one"},
+    {"input": [[0, 0, 1, 1], 2], "expected": [0, 0, 1, 1], "category": "duplicate_vals"},
+    {"input": [[5, 4, 3, 2, 1, 0], 5], "expected": [1, 2, 3, 4, 5, 0], "category": "large_k"}
+  ],
+  "reference_solutions": {
+    "python": "class Solution:\n    def reverse_batches(self, head: \"ListNode | None\", k: int) -> \"ListNode | None\":\n        dummy = ListNode(0, head)\n        group_prev = dummy\n        while True:\n            kth = group_prev\n            for _ in range(k):\n                kth = kth.next\n                if kth is None:\n                    return dummy.next\n            group_next = kth.next\n            prev, cur = group_next, group_prev.next\n            while cur is not group_next:\n                nxt = cur.next\n                cur.next = prev\n                prev = cur\n                cur = nxt\n            tmp = group_prev.next\n            group_prev.next = kth\n            group_prev = tmp",
+    "java": "class Solution {\n    public ListNode reverseBatches(ListNode head, int k) {\n        ListNode dummy = new ListNode(0, head);\n        ListNode groupPrev = dummy;\n        while (true) {\n            ListNode kth = groupPrev;\n            for (int i = 0; i < k && kth != null; i++) kth = kth.next;\n            if (kth == null) return dummy.next;\n            ListNode groupNext = kth.next;\n            ListNode prev = groupNext, cur = groupPrev.next;\n            while (cur != groupNext) {\n                ListNode nxt = cur.next;\n                cur.next = prev;\n                prev = cur;\n                cur = nxt;\n            }\n            ListNode tmp = groupPrev.next;\n            groupPrev.next = kth;\n            groupPrev = tmp;\n        }\n    }\n}",
+    "cpp": "class Solution {\npublic:\n    ListNode* reverseBatches(ListNode* head, int k) {\n        ListNode dummy(0, head);\n        ListNode* groupPrev = &dummy;\n        while (true) {\n            ListNode* kth = groupPrev;\n            for (int i = 0; i < k && kth != nullptr; ++i) kth = kth->next;\n            if (kth == nullptr) return dummy.next;\n            ListNode* groupNext = kth->next;\n            ListNode* prev = groupNext;\n            ListNode* cur = groupPrev->next;\n            while (cur != groupNext) {\n                ListNode* nxt = cur->next;\n                cur->next = prev;\n                prev = cur;\n                cur = nxt;\n            }\n            ListNode* tmp = groupPrev->next;\n            groupPrev->next = kth;\n            groupPrev = tmp;\n        }\n    }\n};"
+  },
+  "brute_force": {
+    "language": "python",
+    "source": "class Solution:\n    def reverse_batches(self, head, k):\n        vals = []\n        cur = head\n        while cur is not None:\n            vals.append(cur.val)\n            cur = cur.next\n        for i in range(0, len(vals), k):\n            if i + k <= len(vals):\n                vals[i:i+k] = reversed(vals[i:i+k])\n        dummy = cur = ListNode(0)\n        for v in vals:\n            cur.next = ListNode(v)\n            cur = cur.next\n        return dummy.next",
+    "generated_inputs": [[[1, 2, 3, 4, 5, 6], 2], [[1, 2, 3, 4, 5], 4]]
+  },
+  "wrong_solutions": [
+    {
+      "label": "reverses-trailing-incomplete-batch",
+      "source": "class Solution:\n    def reverse_batches(self, head, k):\n        vals = []\n        cur = head\n        while cur is not None:\n            vals.append(cur.val)\n            cur = cur.next\n        for i in range(0, len(vals), k):\n            vals[i:i+k] = reversed(vals[i:i+k])\n        dummy = cur = ListNode(0)\n        for v in vals:\n            cur.next = ListNode(v)\n            cur = cur.next\n        return dummy.next"
+    },
+    {
+      "label": "creates-cycle-on-relink",
+      "source": "class Solution:\n    def reverse_batches(self, head, k):\n        if head and head.next:\n            head.next.next = head\n        return head"
+    },
+    {
+      "label": "public-only-hardcode",
+      "source": "class Solution:\n    def reverse_batches(self, head, k):\n        return head"
+    }
+  ]
+}
+

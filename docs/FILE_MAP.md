@@ -29,6 +29,7 @@
 - `apps/api/app/execution/suite_schema.py` — Pydantic v2 test-suite bundle schema, canonical input key, and JSON round-trip loader.
 - `apps/api/app/execution/local_runner.py` — Pluggable execution backends (bounded local Python subprocess runner and `Judge0Client` adapter).
 - `apps/api/app/execution/validator.py` — Differential test-suite publish-gate validator and `python -m app.execution.validator` CLI.
+- `apps/api/app/execution/seeder.py` — Idempotent CLI seeder for validated `content/test_suites/*.json` bundles (`test_cases` and `reference_solutions`).
 - `apps/api/app/catalogue/importer.py` — Idempotent CLI seed importer for `content/questions/*.json` and `APP_ENV=dev`-gated dev user seeding.
 - `apps/api/app/db/models.py` — SQLAlchemy 2 declarative models for the 10 Phase 1 catalogue tables (OAuth-ready `users`, JSONB `starter_code`).
 - `apps/api/app/db/execution_models.py` — SQLAlchemy 2 models for Phase 2 `test_cases`, `reference_solutions`, `code_snapshots`, and `execution_results`.
@@ -50,6 +51,7 @@
 - `apps/api/tests/test_submit_api.py` — Mocked Judge0 tests for `/api/code/submit` (all 7 verdicts incl. MLE, persistence, and zero private leakage).
 - `apps/api/tests/test_jobs_api.py` — Tests for `Idempotency-Key` replay, job ownership 404, 429 rate limits, and deadline/crash handling.
 - `apps/api/tests/test_validator.py` — Offline end-to-end tests for differential validator publish-gate checks and CLI.
+- `apps/api/tests/test_seeder.py` — Tests verifying all 10 suites pass publish gate, idempotent seeding, API isolation, and run/submit resolution.
 - `content/questions/pair-sum-indices.json` — Easy Arrays/Hashing question JSON (Java, Python, C++ starter code).
 - `content/questions/balanced-container-water.json` — Medium Two Pointers question JSON (Java, Python, C++ starter code).
 - `content/questions/longest-unique-telemetry-window.json` — Medium Sliding Window question JSON (Java, Python, C++ starter code).
@@ -60,6 +62,7 @@
 - `content/questions/course-prereq-schedule.json` — Medium Graphs (Topological Sort) question JSON (Java, Python, C++ starter code).
 - `content/questions/coin-step-minimum.json` — Medium 1D Dynamic Programming question JSON (Java, Python, C++ starter code).
 - `content/questions/edit-distance-cost.json` — Hard 2D Dynamic Programming question JSON (Java, Python, C++ starter code).
+- `content/test_suites/<slug>.json` — 10 differentially validated test-suite bundles (public/private cases, Python/Java/C++ references, brute-force oracles, and wrong solutions).
 - `apps/web/Dockerfile` — Node 20 slim container running the Next.js dev server.
 - `apps/web/package.json` — Next.js 15, React 19, TypeScript, Tailwind v4, `@monaco-editor/react`, and `@playwright/test` dependencies.
 - `apps/web/playwright.config.ts` — Playwright configuration targeting `http://localhost:3000` for `e2e/` specs.
