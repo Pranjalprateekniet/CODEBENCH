@@ -17,7 +17,9 @@ from app.catalogue.importer import import_directory
 from app.db.execution_models import TestCase
 from app.db.models import Base, Question
 from app.db.session import get_db
+from app.execution.jobs import JobStore, get_job_store, get_session_factory
 from app.execution.judge0_client import Judge0SubmissionResult, Judge0UnavailableError
+from app.execution.rate_limit import SlidingWindowLimiter, get_rate_limiter
 from app.execution.router import get_judge0_client, get_poll_sleep
 from app.execution.verdicts import compare_outputs
 from app.main import app
@@ -95,13 +97,31 @@ def env() -> Generator[tuple[TestClient, dict[str, FakeJudge0]], None, None]:
         with sf() as s:
             yield s
 
-    app.dependency_overrides[get_db] = _override_db
-    app.dependency_overrides[get_judge0_client] = lambda: holder["client"]
-    app.dependency_overrides[get_poll_sleep] = lambda: _no_sleep
+    store, limiter = JobStore(), SlidingWindowLimiter({"run": (100, 60.0), "submit": (100, 60.0)})
+    app.dependency_overrides.update({
+        get_db: _override_db, get_judge0_client: lambda: holder["client"],
+        get_poll_sleep: lambda: _no_sleep, get_job_store: lambda: store,
+        get_rate_limiter: lambda: limiter, get_session_factory: lambda: sf,
+    })
     try:
-        yield TestClient(app), holder
+        with TestClient(app) as client:
+            yield client, holder
     finally:
         app.dependency_overrides.clear()
+
+def _run_and_poll(client: TestClient, lang: str, src: str) -> dict[str, Any]:
+    acc = client.post(
+        "/api/code/run", json={"slug": "pair-sum-indices", "language": lang, "source_code": src}
+    )
+    assert acc.status_code == 202
+    job_id = acc.json()["job_id"]
+    job = client.get(f"/api/code/jobs/{job_id}").json()
+    for _ in range(20):
+        if job["status"] in ("completed", "failed"):
+            break
+        job = client.get(f"/api/code/jobs/{job_id}").json()
+    assert job["status"] == "completed"
+    return job["result"]
 
 
 def test_comparators() -> None:
@@ -109,10 +129,8 @@ def test_comparators() -> None:
     assert compare_outputs([1.0000001], [1.0], "float_tolerance") is True
     assert compare_outputs(True, 1, "exact") is False
 
-
 def test_run_accepted_and_no_private_leak(env: tuple[TestClient, dict[str, FakeJudge0]]) -> None:
     client, holder = env
-
     class AcceptedFake(FakeJudge0):
         async def get_submission(self, token: str) -> Judge0SubmissionResult:
             d = _extract_delim(self.last_source)
@@ -120,23 +138,16 @@ def test_run_accepted_and_no_private_leak(env: tuple[TestClient, dict[str, FakeJ
                 token=token, status_id=3, status_description="Accepted",
                 stdout=f"debug\n{d}:0:[0, 1]\n{d}:1:[1, 2]\n", time="0.02", memory=1024,
             )
-
     fake = AcceptedFake()
     holder["client"] = fake
-    resp = client.post(
-        "/api/code/run",
-        json={"slug": "pair-sum-indices", "language": "python", "source_code": PY_SRC},
-    )
-    body = resp.json()
-    assert resp.status_code == 200 and body["verdict"] == "Accepted"
+    body = _run_and_poll(client, "python", PY_SRC)
+    assert body["verdict"] == "Accepted"
     assert body["passed"] == 2 and body["total"] == 2 and body["stdout"] == "debug"
     assert "__CB_" not in json.dumps(body)
     assert "999999" not in fake.last_stdin and "999999" not in json.dumps(body)
 
-
 def test_run_wrong_answer_and_errors(env: tuple[TestClient, dict[str, FakeJudge0]]) -> None:
     client, holder = env
-
     class WrongFake(FakeJudge0):
         async def get_submission(self, token: str) -> Judge0SubmissionResult:
             d = _extract_delim(self.last_source)
@@ -144,11 +155,8 @@ def test_run_wrong_answer_and_errors(env: tuple[TestClient, dict[str, FakeJudge0
                 token=token, status_id=3, status_description="Accepted",
                 stdout=f"{d}:0:[0, 1]\n{d}:1:[0, 0]\n",
             )
-
     def _run(lang: str = "python", src: str = PY_SRC) -> dict[str, Any]:
-        return client.post(
-            "/api/code/run", json={"slug": "pair-sum-indices", "language": lang, "source_code": src}
-        ).json()
+        return _run_and_poll(client, lang, src)
 
     holder["client"] = WrongFake()
     wa = _run()
@@ -160,19 +168,16 @@ def test_run_wrong_answer_and_errors(env: tuple[TestClient, dict[str, FakeJudge0
     )])
     ce = _run("java", JAVA_SRC)
     assert ce["verdict"] == "Compilation Error" and ce["markers"][0]["line"] >= 1
-
     holder["client"] = FakeJudge0([Judge0SubmissionResult(
         token="t", status_id=11, status_description="RE",
         stderr='File "main.py", line 48\nZeroDivisionError: division by zero',
     )])
     re_b = _run()
     assert re_b["verdict"] == "Runtime Error" and "ZeroDivisionError" in re_b["stderr"]
-
     holder["client"] = FakeJudge0([Judge0SubmissionResult(
         token="t", status_id=5, status_description="TLE",
     )])
     assert _run()["verdict"] == "Time Limit Exceeded"
-
     holder["client"] = FakeJudge0(error=Judge0UnavailableError("down"))
     ie = _run()
     assert ie["verdict"] == "Internal Error" and "temporarily unavailable" in ie["stderr"]
@@ -186,7 +191,6 @@ def test_run_validation_and_zero_public_cases(
         return client.post(
             "/api/code/run", json={"slug": slug, "language": lang, "source_code": src}
         ).status_code
-
     assert post("none") == 404
     assert post("pair-sum-indices", lang="rust") == 422
     assert post("pair-sum-indices", src="a" * 65_537) == 422

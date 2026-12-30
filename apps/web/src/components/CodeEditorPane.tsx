@@ -43,6 +43,7 @@ export function CodeEditorPane({
   const [runResult, setRunResult] = useState<RunResponse | null>(null);
   const [submitResult, setSubmitResult] = useState<SubmitResponse | null>(null);
   const [execError, setExecError] = useState<string | null>(null);
+  const inFlightRef = useRef(false);
   const editorRef = useRef<MonacoEditorRef | null>(null);
   const monacoRef = useRef<MonacoApiRef | null>(null);
 
@@ -57,7 +58,9 @@ export function CodeEditorPane({
   }
 
   async function handleRun() {
-    setBusyLabel("Running against public test cases...");
+    if (inFlightRef.current) return;
+    inFlightRef.current = true;
+    setBusyLabel("Queued / Running...");
     setRunResult(null);
     setSubmitResult(null);
     setExecError(null);
@@ -69,12 +72,15 @@ export function CodeEditorPane({
     } catch (err) {
       setExecError(err instanceof Error ? err.message : "Run request failed");
     } finally {
+      inFlightRef.current = false;
       setBusyLabel(null);
     }
   }
 
   async function handleSubmit() {
-    setBusyLabel("Submitting against private test suite...");
+    if (inFlightRef.current) return;
+    inFlightRef.current = true;
+    setBusyLabel("Queued / Submitting...");
     setRunResult(null);
     setSubmitResult(null);
     setExecError(null);
@@ -86,6 +92,7 @@ export function CodeEditorPane({
     } catch (err) {
       setExecError(err instanceof Error ? err.message : "Submit request failed");
     } finally {
+      inFlightRef.current = false;
       setBusyLabel(null);
     }
   }

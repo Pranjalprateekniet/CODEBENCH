@@ -22,7 +22,10 @@
 - `apps/api/app/execution/private_tests.py` — Isolated access layer for public/private test cases and reference solutions (execution/validation only).
 - `apps/api/app/execution/verdicts.py` — Verdict mapping, output comparators (`exact`/`unordered`/`float_tolerance`), truncation, and error markers.
 - `apps/api/app/execution/submit.py` — Submit pipeline, `CodeSnapshot`/`ExecutionResult` persistence, MLE inference, and sanitized summaries.
-- `apps/api/app/execution/router.py` — `POST /api/code/run` (public) and `POST /api/code/submit` (private) execution endpoints.
+- `apps/api/app/execution/run.py` — Public test-case execution helper for async run jobs.
+- `apps/api/app/execution/rate_limit.py` — Per-user sliding-window rate limiter (`10/min` run, `3/min` submit).
+- `apps/api/app/execution/jobs.py` — Bounded in-memory `JobStore` with `Idempotency-Key` deduplication and server-side deadline.
+- `apps/api/app/execution/router.py` — `202 Accepted` `/api/code/run`, `/api/code/submit`, and `GET /api/code/jobs/{job_id}` polling endpoint.
 - `apps/api/app/catalogue/importer.py` — Idempotent CLI seed importer for `content/questions/*.json` and `APP_ENV=dev`-gated dev user seeding.
 - `apps/api/app/db/models.py` — SQLAlchemy 2 declarative models for the 10 Phase 1 catalogue tables (OAuth-ready `users`, JSONB `starter_code`).
 - `apps/api/app/db/execution_models.py` — SQLAlchemy 2 models for Phase 2 `test_cases`, `reference_solutions`, `code_snapshots`, and `execution_results`.
@@ -42,6 +45,7 @@
 - `apps/api/tests/test_private_tests.py` — Tests for `test_cases`/`reference_solutions` constraints, filtering, and zero public API leakage.
 - `apps/api/tests/test_run_api.py` — Mocked Judge0 tests for `/api/code/run` verdicts, line mapping, 404/422/401, and zero private leakage.
 - `apps/api/tests/test_submit_api.py` — Mocked Judge0 tests for `/api/code/submit` (all 7 verdicts incl. MLE, persistence, and zero private leakage).
+- `apps/api/tests/test_jobs_api.py` — Tests for `Idempotency-Key` replay, job ownership 404, 429 rate limits, and deadline/crash handling.
 - `content/questions/pair-sum-indices.json` — Easy Arrays/Hashing question JSON (Java, Python, C++ starter code).
 - `content/questions/balanced-container-water.json` — Medium Two Pointers question JSON (Java, Python, C++ starter code).
 - `content/questions/longest-unique-telemetry-window.json` — Medium Sliding Window question JSON (Java, Python, C++ starter code).
@@ -67,7 +71,7 @@
 - `apps/web/src/app/layout.tsx` — Minimal Next.js root layout.
 - `apps/web/src/app/page.tsx` — Problem catalogue page with search, difficulty, and topic filters.
 - `apps/web/src/app/questions/[slug]/page.tsx` — Resizable split-pane workspace page with header, timer, and Monaco editor.
-- `apps/web/src/lib/api.ts` — Typed frontend API client for questions, topics, drafts, `runCode`, and `submitCode`.
+- `apps/web/src/lib/api.ts` — Typed frontend API client for questions, topics, drafts, and async `runCode`/`submitCode` polling.
 - `apps/web/src/lib/useDraftAutosave.ts` — React hook for per-language draft loading, 800ms debounced autosave, and reset persistence.
 - `apps/web/src/components/TimerControls.tsx` — Start/pause/reset interview timer component (`MM:SS`).
 - `apps/web/src/components/ProblemPane.tsx` — Left split pane displaying problem statement, examples, and constraints.

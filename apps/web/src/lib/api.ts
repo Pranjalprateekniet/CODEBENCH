@@ -61,9 +61,7 @@ export function fetchTopics(): Promise<TopicItem[]> {
   return getJson<TopicItem[]>("/api/topics");
 }
 
-export async function fetchDrafts(
-  slug: string,
-): Promise<Partial<Record<LanguageId, string>>> {
+export async function fetchDrafts(slug: string): Promise<Partial<Record<LanguageId, string>>> {
   const data = await getJson<{ drafts: Partial<Record<LanguageId, string>> }>(
     `/api/questions/${encodeURIComponent(slug)}/drafts`,
   );
@@ -83,92 +81,71 @@ export async function saveDraft(
       body: JSON.stringify({ code }),
     },
   );
-  if (!res.ok) {
-    throw new Error(`API ${res.status}: ${res.statusText}`);
-  }
-  return (await res.json()) as {
-    language: LanguageId;
-    code: string;
-    updated_at: string;
-  };
+  if (!res.ok) throw new Error(`API ${res.status}: ${res.statusText}`);
+  return (await res.json()) as { language: LanguageId; code: string; updated_at: string };
 }
 
 export type RunVerdict =
-  | "Accepted"
-  | "Wrong Answer"
-  | "Compilation Error"
-  | "Runtime Error"
-  | "Time Limit Exceeded"
-  | "Internal Error";
+  | "Accepted" | "Wrong Answer" | "Compilation Error"
+  | "Runtime Error" | "Time Limit Exceeded" | "Internal Error";
 
-export interface ErrorMarker {
-  line: number;
-  message: string;
-}
+export interface ErrorMarker { line: number; message: string }
 
 export interface CaseResult {
-  ordinal: number;
-  input: unknown;
-  expected: unknown;
-  actual: unknown;
-  passed: boolean;
-  stdout?: string | null;
-  error?: string | null;
+  ordinal: number; input: unknown; expected: unknown; actual: unknown;
+  passed: boolean; stdout?: string | null; error?: string | null;
 }
 
 export interface RunResponse {
-  verdict: RunVerdict;
-  passed: number;
-  total: number;
-  time_ms?: number | null;
-  memory_kb?: number | null;
-  cases: CaseResult[];
-  compile_error?: string | null;
-  stderr?: string | null;
-  stdout?: string | null;
+  verdict: RunVerdict; passed: number; total: number;
+  time_ms?: number | null; memory_kb?: number | null; cases: CaseResult[];
+  compile_error?: string | null; stderr?: string | null; stdout?: string | null;
   markers: ErrorMarker[];
-}
-
-export async function runCode(
-  slug: string,
-  language: LanguageId,
-  sourceCode: string,
-): Promise<RunResponse> {
-  const res = await fetch(`${API_BASE}/api/code/run`, {
-    method: "POST",
-    headers: { "Content-Type": "application/json" },
-    body: JSON.stringify({ slug, language, source_code: sourceCode }),
-  });
-  if (!res.ok) {
-    const errBody = await res.json().catch(() => null);
-    const detail =
-      errBody && typeof errBody.detail === "string" ? errBody.detail : res.statusText;
-    throw new Error(`API ${res.status}: ${detail}`);
-  }
-  return (await res.json()) as RunResponse;
 }
 
 export type SubmitVerdict = RunVerdict | "Memory Limit Exceeded";
 
 export interface SubmitResponse {
-  snapshot_id: number;
-  verdict: SubmitVerdict;
-  passed: number;
-  total: number;
-  time_ms?: number | null;
-  memory_kb?: number | null;
-  compile_error?: string | null;
-  error_markers: ErrorMarker[];
+  snapshot_id: number; verdict: SubmitVerdict; passed: number; total: number;
+  time_ms?: number | null; memory_kb?: number | null;
+  compile_error?: string | null; error_markers: ErrorMarker[];
 }
 
-export async function submitCode(
+export const runCode = (slug: string, language: LanguageId, sourceCode: string) =>
+  executeAndPoll<RunResponse>("/api/code/run", slug, language, sourceCode);
+
+export const submitCode = (slug: string, language: LanguageId, sourceCode: string) =>
+  executeAndPoll<SubmitResponse>("/api/code/submit", slug, language, sourceCode);
+
+type JobStatus = "queued" | "running" | "completed" | "failed";
+interface JobAcceptedResponse { job_id: string; status: JobStatus; mode: "run" | "submit" }
+interface JobStatusResponse<T> {
+  job_id: string; status: JobStatus; mode: "run" | "submit";
+  result?: T | null; error?: string | null;
+}
+
+async function pollExecutionJob<T>(jobId: string): Promise<T> {
+  for (let i = 0; i < 120; i += 1) {
+    const job = await getJson<JobStatusResponse<T>>(`/api/code/jobs/${encodeURIComponent(jobId)}`);
+    if (job.status === "completed" && job.result) return job.result;
+    if (job.status === "failed") throw new Error(job.error || "Execution failed");
+    await new Promise((resolve) => setTimeout(resolve, 250));
+  }
+  throw new Error("Execution polling timed out");
+}
+
+async function executeAndPoll<T>(
+  path: string,
   slug: string,
   language: LanguageId,
   sourceCode: string,
-): Promise<SubmitResponse> {
-  const res = await fetch(`${API_BASE}/api/code/submit`, {
+): Promise<T> {
+  const res = await fetch(`${API_BASE}${path}`, {
     method: "POST",
-    headers: { "Content-Type": "application/json" },
+    headers: {
+      "Content-Type": "application/json",
+      "Idempotency-Key": crypto.randomUUID(),
+    },
     body: JSON.stringify({ slug, language, source_code: sourceCode }),
   });
   if (!res.ok) {
@@ -177,6 +154,7 @@ export async function submitCode(
       errBody && typeof errBody.detail === "string" ? errBody.detail : res.statusText;
     throw new Error(`API ${res.status}: ${detail}`);
   }
-  return (await res.json()) as SubmitResponse;
+  const accepted = (await res.json()) as JobAcceptedResponse;
+  return pollExecutionJob<T>(accepted.job_id);
 }
 

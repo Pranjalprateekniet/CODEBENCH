@@ -17,7 +17,9 @@ from app.catalogue.importer import import_directory
 from app.db.execution_models import CodeSnapshot, ExecutionResult, TestCase
 from app.db.models import Base, Question
 from app.db.session import get_db
+from app.execution.jobs import JobStore, get_job_store, get_session_factory
 from app.execution.judge0_client import Judge0SubmissionResult, Judge0UnavailableError
+from app.execution.rate_limit import SlidingWindowLimiter, get_rate_limiter
 from app.execution.router import get_judge0_client, get_poll_sleep
 from app.execution.submit import is_memory_limit_exceeded
 from app.main import app
@@ -33,13 +35,9 @@ def _compile_jsonb_sqlite(_type: JSONB, _compiler: object, **_kw: object) -> str
 
 
 class FakeJudge0:
-    def __init__(
-        self, results: list[Judge0SubmissionResult] | None = None, error: Exception | None = None
-    ) -> None:
-        self.results = list(results or [])
-        self.error = error
-        self.last_source = ""
-        self.last_stdin = ""
+    def __init__(self, results: Any = None, error: Exception | None = None) -> None:
+        self.results, self.error = list(results or []), error
+        self.last_source, self.last_stdin = "", ""
 
     async def create_submission(
         self, *, language_id: int, source_code: str, stdin: str = "",
@@ -86,19 +84,21 @@ def env() -> Generator[tuple[TestClient, sessionmaker[Session], dict[str, FakeJu
         db.commit()
 
     holder: dict[str, FakeJudge0] = {"client": FakeJudge0()}
-
     async def _no_sleep(_sec: float) -> None:
         return None
 
     def _override_db() -> Generator[Session, None, None]:
         with sf() as s:
             yield s
-
-    app.dependency_overrides[get_db] = _override_db
-    app.dependency_overrides[get_judge0_client] = lambda: holder["client"]
-    app.dependency_overrides[get_poll_sleep] = lambda: _no_sleep
+    store, limiter = JobStore(), SlidingWindowLimiter({"run": (100, 60.0), "submit": (100, 60.0)})
+    app.dependency_overrides.update({
+        get_db: _override_db, get_judge0_client: lambda: holder["client"],
+        get_poll_sleep: lambda: _no_sleep, get_job_store: lambda: store,
+        get_rate_limiter: lambda: limiter, get_session_factory: lambda: sf,
+    })
     try:
-        yield TestClient(app), sf, holder
+        with TestClient(app) as client:
+            yield client, sf, holder
     finally:
         app.dependency_overrides.clear()
 
@@ -111,12 +111,10 @@ def test_mle_helper_never_flags_passing_run() -> None:
     assert is_memory_limit_exceeded(11, 1024, "MemoryError") is True
     assert is_memory_limit_exceeded(11, 1024, "terminate: std::bad_alloc") is True
 
-
 def test_submit_all_verdicts_persistence_and_secrecy(
     env: tuple[TestClient, sessionmaker[Session], dict[str, FakeJudge0]],
 ) -> None:
     client, sf, holder = env
-
     class AcceptedFake(FakeJudge0):
         async def get_submission(self, token: str) -> Judge0SubmissionResult:
             d = _extract_delim(self.last_source)
@@ -125,7 +123,6 @@ def test_submit_all_verdicts_persistence_and_secrecy(
                 stdout=f"SECRET_CANDIDATE_STDOUT\n{d}:0:[0, 1]\n{d}:1:[0, 1]\n",
                 time="0.03", memory=2048,
             )
-
     class WrongFake(FakeJudge0):
         async def get_submission(self, token: str) -> Judge0SubmissionResult:
             d = _extract_delim(self.last_source)
@@ -135,12 +132,19 @@ def test_submit_all_verdicts_persistence_and_secrecy(
             )
 
     def _submit(lang: str = "python", src: str = PY_SRC) -> dict[str, Any]:
-        resp = client.post(
+        acc = client.post(
             "/api/code/submit",
             json={"slug": "pair-sum-indices", "language": lang, "source_code": src},
         )
-        assert resp.status_code == 200
-        body = resp.json()
+        assert acc.status_code == 202
+        job_id = acc.json()["job_id"]
+        job = client.get(f"/api/code/jobs/{job_id}").json()
+        for _ in range(20):
+            if job["status"] in ("completed", "failed"):
+                break
+            job = client.get(f"/api/code/jobs/{job_id}").json()
+        assert job["status"] == "completed"
+        body = job["result"]
         raw = json.dumps(body)
         assert "888881" not in raw and "777771" not in raw
         assert "SECRET_CANDIDATE_STDOUT" not in raw and "SECRET_RUNTIME_STDERR" not in raw
@@ -150,11 +154,9 @@ def test_submit_all_verdicts_persistence_and_secrecy(
     holder["client"] = AcceptedFake()
     acc = _submit()
     assert acc["verdict"] == "Accepted" and acc["passed"] == 2 and acc["total"] == 2
-
     holder["client"] = WrongFake()
     wa = _submit()
     assert wa["verdict"] == "Wrong Answer" and wa["passed"] == 1 and wa["total"] == 2
-
     holder["client"] = FakeJudge0([Judge0SubmissionResult(
         token="t", status_id=6, status_description="CE",
         compile_output="Main.java:10: error: ';' expected",
@@ -176,14 +178,11 @@ def test_submit_all_verdicts_persistence_and_secrecy(
     assert _submit()["verdict"] == "Memory Limit Exceeded"
     holder["client"] = FakeJudge0(error=Judge0UnavailableError("down"))
     assert _submit()["verdict"] == "Internal Error"
-
     with sf() as db:
         assert db.scalar(select(func.count()).select_from(CodeSnapshot)) == 7
         assert db.scalar(select(func.count()).select_from(ExecutionResult)) == 7
         last_res = db.scalars(select(ExecutionResult).order_by(ExecutionResult.id.desc())).first()
         assert last_res is not None and last_res.judge0_token is None
-
-
 def test_submit_validation_guards(
     env: tuple[TestClient, sessionmaker[Session], dict[str, FakeJudge0]],
 ) -> None:

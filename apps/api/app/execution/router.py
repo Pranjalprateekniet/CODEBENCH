@@ -1,38 +1,31 @@
-"""Phase 2 execution router exposing POST /api/code/run (public cases only)."""
+"""Phase 2 execution router: async run/submit jobs and polling endpoint."""
 
 import asyncio
 from collections.abc import Awaitable, Callable
-from typing import Any
 
-from fastapi import APIRouter, Depends, HTTPException, status
+from fastapi import APIRouter, Depends, Header, HTTPException, status
 from pydantic import BaseModel, field_validator
 from sqlalchemy import select
-from sqlalchemy.orm import Session
+from sqlalchemy.orm import Session, sessionmaker
 
 from app.catalogue.drafts import get_current_user
 from app.db.models import Question, QuestionVersion, User
 from app.db.session import get_db
-from app.execution.harness import HarnessOutputError, build_harness, parse_harness_output
-from app.execution.judge0_client import (
-    Judge0Client,
-    Judge0SubmissionResult,
-    Judge0UnavailableError,
+from app.execution.jobs import (
+    JobAcceptedResponse,
+    JobStatusResponse,
+    JobStore,
+    enqueue_with_guards,
+    get_job_store,
+    get_session_factory,
 )
-from app.execution.languages import DEFAULT_EXECUTION_LIMITS, LanguageId, get_language_spec
+from app.execution.judge0_client import Judge0Client, Judge0SubmissionResult
+from app.execution.languages import LanguageId
 from app.execution.private_tests import get_private_test_cases, get_public_test_cases
-from app.execution.submit import SubmitResponse, execute_submit
-from app.execution.verdicts import (
-    MAX_SOURCE_BYTES,
-    CaseResult,
-    RunResponse,
-    RunVerdict,
-    build_error_response,
-    compare_outputs,
-    map_judge0_status,
-    strip_delimiter_lines,
-    to_time_ms,
-    truncate_output,
-)
+from app.execution.rate_limit import SlidingWindowLimiter, get_rate_limiter
+from app.execution.run import execute_run
+from app.execution.submit import execute_submit
+from app.execution.verdicts import MAX_SOURCE_BYTES
 
 router = APIRouter(prefix="/code", tags=["execution"])
 MAX_POLL_ATTEMPTS = 60
@@ -75,36 +68,6 @@ async def _poll_submission(
     return None
 
 
-def _internal_error(total: int, message: str) -> RunResponse:
-    return RunResponse(verdict="Internal Error", passed=0, total=total, stderr=message)
-
-
-def _evaluate_cases(
-    public_cases: list[Any], outputs: list[Any], stdout: str | None, result: Judge0SubmissionResult
-) -> RunResponse:
-    case_results: list[CaseResult] = []
-    passed = 0
-    for case, actual in zip(public_cases, outputs, strict=True):
-        ok = compare_outputs(actual, case.expected_json, case.comparator)
-        passed += int(ok)
-        case_results.append(
-            CaseResult(
-                ordinal=case.ordinal,
-                input=case.input_json,
-                expected=case.expected_json,
-                actual=actual,
-                passed=ok,
-                stdout=stdout if case.ordinal == public_cases[0].ordinal else None,
-            )
-        )
-    verdict: RunVerdict = "Accepted" if passed == len(public_cases) else "Wrong Answer"
-    return RunResponse(
-        verdict=verdict, passed=passed, total=len(public_cases),
-        time_ms=to_time_ms(result.time), memory_kb=result.memory,
-        cases=case_results, stdout=stdout,
-    )
-
-
 def _resolve_version(db: Session, slug: str) -> QuestionVersion:
     row = db.execute(
         select(Question, QuestionVersion)
@@ -116,81 +79,87 @@ def _resolve_version(db: Session, slug: str) -> QuestionVersion:
     return row[1]
 
 
-@router.post("/run", response_model=RunResponse)
+@router.post("/run", response_model=JobAcceptedResponse, status_code=status.HTTP_202_ACCEPTED)
 async def run_code(
     body: RunRequest,
-    _user: User = Depends(get_current_user),
+    idempotency_key: str | None = Header(default=None, alias="Idempotency-Key"),
+    user: User = Depends(get_current_user),
     db: Session = Depends(get_db),
     client: Judge0Client = Depends(get_judge0_client),
     sleep_fn: Callable[[float], Awaitable[None]] = Depends(get_poll_sleep),
-) -> RunResponse:
-    """Compile and run candidate code against public test cases only."""
+    store: JobStore = Depends(get_job_store),
+    limiter: SlidingWindowLimiter = Depends(get_rate_limiter),
+    session_factory: sessionmaker[Session] = Depends(get_session_factory),
+) -> JobAcceptedResponse:
+    """Enqueue an async public-case run job."""
     version = _resolve_version(db, body.slug)
-
-    public_cases = get_public_test_cases(db, version.id)
-    if not public_cases:
+    if not get_public_test_cases(db, version.id):
         raise HTTPException(
             status_code=status.HTTP_422_UNPROCESSABLE_CONTENT,
             detail="Question has no public test cases configured",
         )
 
-    total = len(public_cases)
-    try:
-        spec = get_language_spec(body.language)
-        bundle = build_harness(
-            language=body.language,
-            candidate_code=body.source_code,
-            signature=version.signature,
-            test_inputs=[c.input_json for c in public_cases],
-        )
-        token = await client.create_submission(
-            language_id=spec.judge0_id,
-            source_code=bundle.source_code,
-            stdin=bundle.stdin,
-            limits=dict(DEFAULT_EXECUTION_LIMITS),
-        )
-        result = await _poll_submission(client, token, sleep_fn)
-    except Judge0UnavailableError:
-        return _internal_error(total, "Execution service is temporarily unavailable. Please retry.")
-    except Exception:
-        return _internal_error(total, "Unexpected execution error. Please retry.")
-
-    if result is None:
-        return _internal_error(total, "Execution timed out waiting for worker. Please retry.")
-
-    raw_stdout = truncate_output(strip_delimiter_lines(result.stdout, bundle.delimiter))
-    raw_stderr = truncate_output(result.stderr)
-    mapped_verdict = map_judge0_status(result.status_id)
-    if mapped_verdict is not None:
-        return build_error_response(
-            mapped_verdict, total, body.language, bundle.candidate_line_offset,
-            bundle.candidate_line_count, raw_stdout, raw_stderr,
-            result.compile_output, to_time_ms(result.time), result.memory,
+    async def _worker(bg_db: Session) -> BaseModel:
+        bg_version = bg_db.get(QuestionVersion, version.id)
+        cases = get_public_test_cases(bg_db, version.id)
+        return await execute_run(
+            bg_version or version, cases, language=body.language,
+            source_code=body.source_code, client=client,
+            poll_fn=_poll_submission, sleep_fn=sleep_fn,
         )
 
-    try:
-        outputs = parse_harness_output(result.stdout or "", bundle.delimiter, total)
-    except HarnessOutputError:
-        return _internal_error(total, "Execution produced invalid output framing. Please retry.")
-    return _evaluate_cases(public_cases, outputs, raw_stdout, result)
+    return enqueue_with_guards(
+        mode="run", user_id=user.id, idempotency_key=idempotency_key,
+        store=store, limiter=limiter, session_factory=session_factory, worker=_worker,
+    )
 
 
-@router.post("/submit", response_model=SubmitResponse)
+@router.post("/submit", response_model=JobAcceptedResponse, status_code=status.HTTP_202_ACCEPTED)
 async def submit_code(
     body: RunRequest,
+    idempotency_key: str | None = Header(default=None, alias="Idempotency-Key"),
     user: User = Depends(get_current_user),
     db: Session = Depends(get_db),
     client: Judge0Client = Depends(get_judge0_client),
     sleep_fn: Callable[[float], Awaitable[None]] = Depends(get_poll_sleep),
-) -> SubmitResponse:
-    """Persist snapshot and evaluate candidate code against private test cases."""
+    store: JobStore = Depends(get_job_store),
+    limiter: SlidingWindowLimiter = Depends(get_rate_limiter),
+    session_factory: sessionmaker[Session] = Depends(get_session_factory),
+) -> JobAcceptedResponse:
+    """Enqueue an async private-suite submit job."""
     version = _resolve_version(db, body.slug)
     if not get_private_test_cases(db, version.id):
         raise HTTPException(
             status_code=status.HTTP_422_UNPROCESSABLE_CONTENT,
             detail="Question has no private test cases configured",
         )
-    return await execute_submit(
-        db, user, version, language=body.language, source_code=body.source_code,
-        client=client, poll_fn=_poll_submission, sleep_fn=sleep_fn,
+
+    async def _worker(bg_db: Session) -> BaseModel:
+        bg_user = bg_db.get(User, user.id) or user
+        bg_version = bg_db.get(QuestionVersion, version.id) or version
+        return await execute_submit(
+            bg_db, bg_user, bg_version, language=body.language,
+            source_code=body.source_code, client=client,
+            poll_fn=_poll_submission, sleep_fn=sleep_fn,
+        )
+
+    return enqueue_with_guards(
+        mode="submit", user_id=user.id, idempotency_key=idempotency_key,
+        store=store, limiter=limiter, session_factory=session_factory, worker=_worker,
+    )
+
+
+@router.get("/jobs/{job_id}", response_model=JobStatusResponse)
+def get_job_status(
+    job_id: str,
+    user: User = Depends(get_current_user),
+    store: JobStore = Depends(get_job_store),
+) -> JobStatusResponse:
+    """Poll job status; returns 404 if missing or owned by another user."""
+    job = store.get_for_user(job_id, user.id)
+    if job is None:
+        raise HTTPException(status_code=status.HTTP_404_NOT_FOUND, detail="Job not found")
+    return JobStatusResponse(
+        job_id=job.job_id, status=job.status, mode=job.mode,
+        result=job.result, error=job.error,
     )
