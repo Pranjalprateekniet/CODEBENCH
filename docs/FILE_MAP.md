@@ -36,6 +36,10 @@
 - `apps/api/app/execution/containment.py` — 6-probe Judge0 malicious-code containment suite and live validation CLI (`python -m app.execution.containment`).
 - `apps/api/app/interview/redaction.py` — Strict Phase 3 LLM redaction boundary (allowlisted context + secret/canary scrubbing).
 - `apps/api/app/interview/llm_client.py` — Thin async `httpx` Groq OpenAI-compatible client with config-driven models and HTTP 429 fallback.
+- `apps/api/app/interview/selector.py` — Dynamic `CompanyProfile` resolution with blended baseline and 4-tier fallback-cascade question selector.
+- `apps/api/app/interview/prompts.py` — Compact (< ~2,000 token) Phase 3 interviewer prompt builders and safe JSON output parser.
+- `apps/api/app/interview/graph.py` — LangGraph `StateGraph` managing `clarify -> approach -> code -> complexity -> twist -> completed` and fast/reasoning tier routing.
+- `apps/api/app/interview/router.py` — Authenticated REST endpoints for creating, restoring, and advancing Phase 3 interview sessions.
 - `apps/api/app/catalogue/importer.py` — Idempotent CLI seed importer for `content/questions/*.json` and `APP_ENV=dev`-gated dev user seeding.
 - `apps/api/app/db/models.py` — SQLAlchemy 2 declarative models for the 10 Phase 1 catalogue tables (OAuth-ready `users`, JSONB `starter_code`).
 - `apps/api/app/db/execution_models.py` — SQLAlchemy 2 models for Phase 2 `test_cases`, `reference_solutions`, `code_snapshots`, and `execution_results`.
@@ -64,6 +68,7 @@
 - `apps/api/tests/test_security_boundaries.py` — Phase 2 security gate tests for cross-user 404, 64 KB bounds, SQL view isolation, and Judge0 infra invariants.
 - `apps/api/tests/test_containment.py` — Offline CI tests for Judge0 containment probes and `init_conf.sh` secret rotation.
 - `apps/api/tests/test_interview_foundation.py` — Offline tests for P3-01 interview models, migration 0004, redaction boundary, and Groq 429 fallback.
+- `apps/api/tests/test_interview_api.py` — Offline tests for P3-02 selector cascade, LangGraph phase transitions, REST endpoints, 404/409 isolation, and redaction canary.
 - `content/questions/pair-sum-indices.json` — Easy Arrays/Hashing question JSON (Java, Python, C++ starter code).
 - `content/questions/balanced-container-water.json` — Medium Two Pointers question JSON (Java, Python, C++ starter code).
 - `content/questions/longest-unique-telemetry-window.json` — Medium Sliding Window question JSON (Java, Python, C++ starter code).
