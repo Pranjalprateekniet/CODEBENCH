@@ -1,0 +1,42 @@
+{
+  "slug": "cheapest-hop-limited-route",
+  "version": 1,
+  "title": "Cheapest Hop-Limited Route",
+  "difficulty": "medium",
+  "topics": ["graphs", "dynamic-programming", "shortest-path"],
+  "statement_md": "A regional airline serves `n` towns, numbered `0` to `n - 1`. Each entry `flights[i] = [from, to, price]` is a one-way flight. A traveller wants to go from `src` to `dst` changing planes at most `k` times, that is, using at most `k + 1` flights.\n\nReturn the cheapest total price of such a trip, or `-1` if no trip uses few enough flights.",
+  "constraints_md": "- `2 <= n <= 100`\n- `0 <= flights.length <= n * (n - 1) / 2`\n- `flights[i].length == 3`, `0 <= from, to < n`, `from != to`, `1 <= price <= 10^4`\n- there is at most one flight from any town to any other town\n- `0 <= src, dst, k < n` and `src != dst`",
+  "examples": [
+    {
+      "input": "n = 4, flights = [[0, 1, 100], [1, 2, 50], [2, 3, 50], [1, 3, 200]], src = 0, dst = 3, k = 1",
+      "output": "300",
+      "explanation": "0 -> 1 -> 3 costs 300 with one change; the cheaper 0 -> 1 -> 2 -> 3 needs two."
+    },
+    {
+      "input": "n = 3, flights = [[0, 1, 5], [1, 2, 5], [0, 2, 20]], src = 0, dst = 2, k = 0",
+      "output": "20"
+    },
+    {
+      "input": "n = 3, flights = [[1, 0, 7]], src = 0, dst = 2, k = 2",
+      "output": "-1"
+    }
+  ],
+  "starter_code": {
+    "java": "class Solution {\n    public int cheapestRoute(int n, int[][] flights, int src, int dst, int k) {\n        return 0;\n    }\n}\n",
+    "python": "class Solution:\n    def cheapest_route(self, n: int, flights: list[list[int]], src: int, dst: int, k: int) -> int:\n        return 0\n",
+    "cpp": "#include <vector>\n\nclass Solution {\npublic:\n    int cheapestRoute(int n, std::vector<std::vector<int>>& flights, int src, int dst, int k) {\n        return 0;\n    }\n};\n"
+  },
+  "signature": {
+    "name": "cheapestRoute",
+    "params": [
+      {"name": "n", "type": "int"},
+      {"name": "flights", "type": "int[][]"},
+      {"name": "src", "type": "int"},
+      {"name": "dst", "type": "int"},
+      {"name": "k", "type": "int"}
+    ],
+    "returns": "int"
+  },
+  "limits": {"time_ms": 2000, "memory_kb": 262144},
+  "source_metadata": {"name": "CodeBench Original", "licence": "original", "confidence": 1.0}
+}

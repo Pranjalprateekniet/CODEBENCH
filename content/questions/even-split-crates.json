@@ -1,0 +1,38 @@
+{
+  "slug": "even-split-crates",
+  "version": 1,
+  "title": "Even Split Crates",
+  "difficulty": "medium",
+  "topics": ["dynamic-programming"],
+  "statement_md": "Two trucks will share a delivery of crates with weights `crates[i]`. Every crate must go on exactly one truck, and crates cannot be split.\n\nReturn `true` if the crates can be divided so both trucks carry exactly the same total weight, otherwise `false`.",
+  "constraints_md": "- `1 <= crates.length <= 200`\n- `1 <= crates[i] <= 100`",
+  "examples": [
+    {
+      "input": "crates = [3, 7, 4]",
+      "output": "true",
+      "explanation": "7 and 3 + 4 both weigh 7."
+    },
+    {
+      "input": "crates = [100, 1, 1, 2]",
+      "output": "false",
+      "explanation": "The total weight 104 is even, but 100 alone is more than half."
+    },
+    {
+      "input": "crates = [3, 3, 2, 2, 2]",
+      "output": "true",
+      "explanation": "3 + 3 on one truck, 2 + 2 + 2 on the other."
+    }
+  ],
+  "starter_code": {
+    "java": "class Solution {\n    public boolean canSplitEvenly(int[] crates) {\n        return false;\n    }\n}\n",
+    "python": "class Solution:\n    def can_split_evenly(self, crates: list[int]) -> bool:\n        return False\n",
+    "cpp": "#include <vector>\n\nclass Solution {\npublic:\n    bool canSplitEvenly(std::vector<int>& crates) {\n        return false;\n    }\n};\n"
+  },
+  "signature": {
+    "name": "canSplitEvenly",
+    "params": [{"name": "crates", "type": "int[]"}],
+    "returns": "boolean"
+  },
+  "limits": {"time_ms": 2000, "memory_kb": 262144},
+  "source_metadata": {"name": "CodeBench Original", "licence": "original", "confidence": 1.0}
+}

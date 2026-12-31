@@ -1,0 +1,41 @@
+{
+  "slug": "drop-nth-from-tail",
+  "version": 1,
+  "title": "Drop Nth From Tail",
+  "difficulty": "medium",
+  "topics": ["linked-list", "two-pointers"],
+  "statement_md": "A print queue is a singly linked list of job numbers, front to back. A user cancels the job that is `n`-th from the back of the queue (`n = 1` is the last job).\n\nRemove that node and return the head of the shortened queue (which may be empty). Try to do it in one pass.",
+  "constraints_md": "- `1 <= number of nodes <= 2 * 10^4`\n- `0 <= node.val <= 1000`\n- `1 <= n <=` number of nodes",
+  "examples": [
+    {
+      "input": "head = [4, 7, 9, 2], n = 2",
+      "output": "[4, 7, 2]",
+      "explanation": "The 2nd job from the back is 9."
+    },
+    {
+      "input": "head = [5], n = 1",
+      "output": "[]",
+      "explanation": "Removing the only job leaves an empty queue."
+    },
+    {
+      "input": "head = [3, 8], n = 2",
+      "output": "[8]",
+      "explanation": "n equals the length, so the head goes."
+    }
+  ],
+  "starter_code": {
+    "java": "class Solution {\n    public ListNode dropFromTail(ListNode head, int n) {\n        return null;\n    }\n}\n",
+    "python": "class Solution:\n    def drop_from_tail(self, head: \"ListNode | None\", n: int) -> \"ListNode | None\":\n        return None\n",
+    "cpp": "class Solution {\npublic:\n    ListNode* dropFromTail(ListNode* head, int n) {\n        return nullptr;\n    }\n};\n"
+  },
+  "signature": {
+    "name": "dropFromTail",
+    "params": [
+      {"name": "head", "type": "ListNode"},
+      {"name": "n", "type": "int"}
+    ],
+    "returns": "ListNode"
+  },
+  "limits": {"time_ms": 2000, "memory_kb": 262144},
+  "source_metadata": {"name": "CodeBench Original", "licence": "original", "confidence": 1.0}
+}

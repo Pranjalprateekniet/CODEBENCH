@@ -1,0 +1,37 @@
+{
+  "slug": "search-tree-audit",
+  "version": 1,
+  "title": "Search Tree Audit",
+  "difficulty": "medium",
+  "topics": ["trees", "dfs"],
+  "statement_md": "A database index is supposed to be a binary search tree: for every node, every value in its left subtree is strictly smaller than the node's value, and every value in its right subtree is strictly larger. An auditor receives the tree `root`.\n\nReturn `true` if the tree satisfies this rule at every node, otherwise `false`.",
+  "constraints_md": "- `1 <= number of nodes <= 10^4`\n- `-2^31 <= node.val <= 2^31 - 1`",
+  "examples": [
+    {
+      "input": "root = [8, 3, 10, 1, 6, null, 14]",
+      "output": "true"
+    },
+    {
+      "input": "root = [6, 3, 9, null, 7]",
+      "output": "false",
+      "explanation": "7 is in the left subtree of 6 but larger than it, even though it is fine next to its parent 3."
+    },
+    {
+      "input": "root = [4, 4]",
+      "output": "false",
+      "explanation": "Equal values break the strict rule."
+    }
+  ],
+  "starter_code": {
+    "java": "class Solution {\n    public boolean isSearchTree(TreeNode root) {\n        return false;\n    }\n}\n",
+    "python": "class Solution:\n    def is_search_tree(self, root: \"TreeNode | None\") -> bool:\n        return False\n",
+    "cpp": "class Solution {\npublic:\n    bool isSearchTree(TreeNode* root) {\n        return false;\n    }\n};\n"
+  },
+  "signature": {
+    "name": "isSearchTree",
+    "params": [{"name": "root", "type": "TreeNode"}],
+    "returns": "boolean"
+  },
+  "limits": {"time_ms": 2000, "memory_kb": 262144},
+  "source_metadata": {"name": "CodeBench Original", "licence": "original", "confidence": 1.0}
+}

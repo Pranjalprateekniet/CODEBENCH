@@ -1,0 +1,36 @@
+{
+  "slug": "unpaired-sorted-token",
+  "version": 1,
+  "title": "Unpaired Sorted Token",
+  "difficulty": "medium",
+  "topics": ["binary-search", "arrays"],
+  "statement_md": "A cloakroom hands out tokens in pairs, and the returned tokens are filed in sorted order, so equal tokens sit next to each other. Exactly one token came back without its partner.\n\nGiven the sorted list `tokens`, in which every value appears exactly twice except one value that appears once, return the unpaired value. Aim for `O(log n)` time.",
+  "constraints_md": "- `1 <= tokens.length < 5 * 10^4` (always odd)\n- `0 <= tokens[i] <= 10^6`\n- `tokens` is sorted; every value appears twice except exactly one",
+  "examples": [
+    {
+      "input": "tokens = [1, 1, 4, 6, 6]",
+      "output": "4"
+    },
+    {
+      "input": "tokens = [3, 3, 5, 5, 8, 9, 9]",
+      "output": "8"
+    },
+    {
+      "input": "tokens = [2, 7, 7]",
+      "output": "2",
+      "explanation": "The unpaired token is the very first one."
+    }
+  ],
+  "starter_code": {
+    "java": "class Solution {\n    public int unpairedToken(int[] tokens) {\n        return 0;\n    }\n}\n",
+    "python": "class Solution:\n    def unpaired_token(self, tokens: list[int]) -> int:\n        return 0\n",
+    "cpp": "#include <vector>\n\nclass Solution {\npublic:\n    int unpairedToken(std::vector<int>& tokens) {\n        return 0;\n    }\n};\n"
+  },
+  "signature": {
+    "name": "unpairedToken",
+    "params": [{"name": "tokens", "type": "int[]"}],
+    "returns": "int"
+  },
+  "limits": {"time_ms": 2000, "memory_kb": 262144},
+  "source_metadata": {"name": "CodeBench Original", "licence": "original", "confidence": 1.0}
+}

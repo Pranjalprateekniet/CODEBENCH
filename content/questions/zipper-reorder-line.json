@@ -1,0 +1,35 @@
+{
+  "slug": "zipper-reorder-line",
+  "version": 1,
+  "title": "Zipper Reorder Line",
+  "difficulty": "medium",
+  "topics": ["linked-list", "two-pointers"],
+  "statement_md": "A queue of guests is a singly linked list `L0 -> L1 -> ... -> Ln`. For a photo, the host interleaves the line from both ends: first guest, last guest, second guest, second-to-last guest, and so on, giving `L0 -> Ln -> L1 -> Ln-1 -> L2 -> ...`.\n\nRelink the nodes into this order (do not change any node's value) and return the head. (A classic version of this task works in place and returns nothing; here you return the head.)",
+  "constraints_md": "- `1 <= number of nodes <= 5 * 10^4`\n- `1 <= node.val <= 1000`",
+  "examples": [
+    {
+      "input": "head = [1, 2, 3, 4, 5]",
+      "output": "[1, 5, 2, 4, 3]"
+    },
+    {
+      "input": "head = [7, 8]",
+      "output": "[7, 8]"
+    },
+    {
+      "input": "head = [4, 1, 6, 2]",
+      "output": "[4, 2, 1, 6]"
+    }
+  ],
+  "starter_code": {
+    "java": "class Solution {\n    public ListNode zipperReorder(ListNode head) {\n        return null;\n    }\n}\n",
+    "python": "class Solution:\n    def zipper_reorder(self, head: \"ListNode | None\") -> \"ListNode | None\":\n        return None\n",
+    "cpp": "class Solution {\npublic:\n    ListNode* zipperReorder(ListNode* head) {\n        return nullptr;\n    }\n};\n"
+  },
+  "signature": {
+    "name": "zipperReorder",
+    "params": [{"name": "head", "type": "ListNode"}],
+    "returns": "ListNode"
+  },
+  "limits": {"time_ms": 2000, "memory_kb": 262144},
+  "source_metadata": {"name": "CodeBench Original", "licence": "original", "confidence": 1.0}
+}
