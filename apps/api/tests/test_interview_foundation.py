@@ -1,3 +1,4 @@
+from pathlib import Path
 """Offline tests for P3-01: interview models, redaction boundary, and Groq client."""
 
 import asyncio
@@ -49,7 +50,7 @@ def _sqlite_session() -> Session:
 
 def test_interview_models_constraints_cascade_and_alembic_head() -> None:
     cfg = Config("alembic.ini") if False else Config()
-    cfg.set_main_option("script_location", "apps/api/migrations")
+    cfg.set_main_option("script_location", str(Path(__file__).resolve().parents[1] / "migrations"))
     scripts = ScriptDirectory.from_config(cfg)
     head = scripts.get_current_head()
     assert head == "0004_phase3_interviews"
