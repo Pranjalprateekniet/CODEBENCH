@@ -10,6 +10,7 @@ import argparse
 import importlib.util
 import json
 import sys
+from collections import Counter
 from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
@@ -21,6 +22,7 @@ import engine  # noqa: E402
 from app.execution.local_runner import run_python_subprocess  # noqa: E402
 from app.execution.suite_schema import VALID_COMPARATORS, TestSuiteBundle  # noqa: E402
 from app.execution.validator import validate_bundle  # noqa: E402
+from render import render  # noqa: E402
 from shapes.registry import check_shape  # noqa: E402
 
 QUESTIONS = ROOT / "content" / "questions"
@@ -127,25 +129,17 @@ def assemble(slug, signature, problem, sources):
     })
 
 
-def render(bundle):
-    """Indented JSON with one test case per line, like the hand-written suites."""
-    data = bundle.model_dump(mode="json")
-    inline = []
-
-    def hold(value):
-        inline.append(json.dumps(value, separators=(", ", ": ")))
-        return f"@@INLINE{len(inline) - 1}@@"
-
-    data["signature"]["params"] = [hold(p) for p in data["signature"]["params"]]
-    for key in ("public_cases", "private_cases"):
-        data[key] = [hold(c) for c in data[key]]
-    brute = data["brute_force"]
-    brute["generated_inputs"] = [hold(i) for i in brute["generated_inputs"]]
-    text = json.dumps(data, indent=2)
-    # The quoted placeholder cannot occur inside a JSON string: inner quotes are escaped.
-    for i, raw in enumerate(inline):
-        text = text.replace(f'"@@INLINE{i}@@"', raw, 1)
-    return text + "\n"
+def check_private_cases(cases):
+    """Exactly 14 private cases, and no single answer for more than half of them:
+    otherwise a solution that always returns that answer gets most cases right."""
+    if len(cases) != PRIVATE_COUNT:
+        raise BuildError(f"expected {PRIVATE_COUNT} private cases, got {len(cases)}")
+    counts = Counter(json.dumps(c.expected, sort_keys=True) for c in cases)
+    answer, top = counts.most_common(1)[0]
+    if top > len(cases) // 2:
+        shown = answer if len(answer) <= 40 else answer[:37] + "..."
+        raise BuildError(f"answer balance: {shown} answers {top} of {len(cases)} private cases"
+                         f" (at most {len(cases) // 2} allowed)")
 
 
 def build(slug):
@@ -154,8 +148,7 @@ def build(slug):
     problem = load_problem(slug)
     check_problem(problem, question["signature"])
     bundle = assemble(slug, question["signature"], problem, read_sources(PROBLEMS / slug))
-    if len(bundle.private_cases) != PRIVATE_COUNT:
-        raise BuildError(f"expected {PRIVATE_COUNT} private cases, got {len(bundle.private_cases)}")
+    check_private_cases(bundle.private_cases)
     text = render(bundle)
     if TestSuiteBundle.model_validate_json(text).model_dump() != bundle.model_dump():
         raise BuildError("rendered JSON does not round-trip")

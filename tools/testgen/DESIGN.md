@@ -40,6 +40,7 @@ tools/testgen/
     lists.py         LinkedList
   engine.py          builds the 17 inputs for one problem
   build.py           CLI: python build.py <slug> [--all]
+  render.py          bundle -> JSON text, one case per line (split from build.py for size)
   coverage.py        lists problems with missing or skipped categories
   ruff.toml          lint config (excludes the verbatim solution files)
   tests/             pytest suite: shapes, engine/build gates, every problem
@@ -215,6 +216,8 @@ apps/api/.venv/bin/ruff check tools/testgen
   solution the 2.5 s limit must reject (usually on `max_worst_case`). If the
   constraints make that impossible, `problem.py` says why in `NO_TOO_SLOW`
   instead; `coverage.py` reports problems with neither as MISSING.
-- **Answer balance.** When random inputs almost always give the same answer,
-  `repair` rebalances it (brackets: about half valid; coins: most amounts
+- **Answer balance gate.** The build fails if one expected value answers
+  more than half of the 14 private cases (a constant-returning solution would
+  otherwise pass most of them). When random inputs almost always give the same
+  answer, `repair` rebalances it (brackets: about half valid; coins: most amounts
   reachable). Comments in each `problem.py` say why.

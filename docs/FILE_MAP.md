@@ -99,7 +99,8 @@
 - `apps/web/src/components/SubmitSummaryCard.tsx` — Post-submit result card with `Sample | Hidden` header, progress bar, and `"Amazing work!"` Accepted banner.
 - `apps/web/src/components/CodeEditorPane.tsx` — Right split pane with Java/Python/C++ selector, Reset, Run, Submit, Monaco markers, and `useDraftAutosave`.
 - `tools/testgen/DESIGN.md` — Test-generator design (shapes vs wire types, 14 private slots, build gates, milestones), build-time decisions, and run commands.
-- `tools/testgen/build.py` — CLI building `content/test_suites/<slug>.json` through hard gates (signature, shapes, reference, validator); `--all`, `--check`.
+- `tools/testgen/build.py` — CLI building `content/test_suites/<slug>.json` through hard gates (signature, shapes, reference, answer balance, validator); `--all`, `--check`.
+- `tools/testgen/render.py` — Renders a bundle as indented JSON with one test case per line for readable diffs.
 - `tools/testgen/engine.py` — Deterministic slug+slot-seeded generation of 14 distinct private inputs, hooks (`repair`/`special`/`is_small`/`is_fair`), multi-param shapes, fillers, and brute-force inputs.
 - `tools/testgen/coverage.py` — CLI listing questions with missing problem folders/suites/refs, SKIPPED slots, and REPLACED slots (`--strict` for CI).
 - `tools/testgen/ruff.toml` — Lint config for the generator; excludes verbatim solution files and pins first-party imports.

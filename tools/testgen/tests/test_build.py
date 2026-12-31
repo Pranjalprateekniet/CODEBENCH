@@ -150,3 +150,16 @@ def test_bad_public_case_is_rejected():
     signature = {"name": "f", "params": [{"name": "s", "type": "String"}], "returns": "int"}
     with pytest.raises(build.BuildError, match="public case"):
         build.check_problem(fake_problem(PUBLIC=[["a"], ["b"], ["UPPER"]]), signature)
+
+
+def test_answer_balance_gate():
+    from app.execution.suite_schema import TestCaseEntry
+
+    def cases(answers):
+        return [TestCaseEntry(input=[i], expected=a) for i, a in enumerate(answers)]
+
+    build.check_private_cases(cases([True] * 7 + [False] * 7))  # exactly half is fine
+    with pytest.raises(build.BuildError, match="answer balance"):
+        build.check_private_cases(cases([-1] * 8 + list(range(6))))
+    with pytest.raises(build.BuildError, match="14 private cases"):
+        build.check_private_cases(cases([1, 2]))
