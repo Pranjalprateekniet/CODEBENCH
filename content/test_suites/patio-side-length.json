@@ -1,0 +1,105 @@
+{
+  "slug": "patio-side-length",
+  "signature": {
+    "name": "patioSide",
+    "params": [
+      {"name": "x", "type": "int"}
+    ],
+    "returns": "int"
+  },
+  "comparator": "exact",
+  "public_cases": [
+    {"input": [17], "expected": 4, "category": "example", "small": true},
+    {"input": [0], "expected": 0, "category": "example", "small": true},
+    {"input": [81], "expected": 9, "category": "example", "small": true}
+  ],
+  "private_cases": [
+    {"input": [2089010769], "expected": 45705, "category": "random_c", "small": true},
+    {"input": [704], "expected": 26, "category": "small_nontrivial", "small": true},
+    {"input": [1277612339], "expected": 35743, "category": "all_equal", "small": true},
+    {"input": [1144730731], "expected": 33833, "category": "sorted_asc", "small": true},
+    {"input": [2018709105], "expected": 44930, "category": "sorted_desc", "small": true},
+    {"input": [1], "expected": 1, "category": "zeros_negatives", "small": true},
+    {"input": [721927887], "expected": 26868, "category": "random_a", "small": true},
+    {"input": [156262845], "expected": 12500, "category": "random_b", "small": true},
+    {"input": [21082050], "expected": 4591, "category": "max_random", "small": true},
+    {"input": [2147483647], "expected": 46340, "category": "max_values", "small": true},
+    {"input": [258567082], "expected": 16080, "category": "random_d", "small": true},
+    {"input": [591861937], "expected": 24328, "category": "random_e", "small": true},
+    {"input": [2147395599], "expected": 46339, "category": "boundary_answer", "small": true},
+    {"input": [150467023], "expected": 12266, "category": "anti_greedy", "small": true}
+  ],
+  "reference_solutions": {
+    "python": "class Solution:\n    def patio_side(self, x: int) -> int:\n        lo, hi = 0, min(x, 46340)\n        while lo < hi:\n            mid = (lo + hi + 1) // 2\n            if mid * mid <= x:\n                lo = mid\n            else:\n                hi = mid - 1\n        return lo\n",
+    "java": "class Solution {\n    public int patioSide(int x) {\n        int lo = 0, hi = Math.min(x, 46340);\n        while (lo < hi) {\n            int mid = lo + (hi - lo + 1) / 2;\n            if (mid * mid <= x) lo = mid;\n            else hi = mid - 1;\n        }\n        return lo;\n    }\n}\n",
+    "cpp": "#include <algorithm>\nclass Solution {\npublic:\n    int patioSide(int x) {\n        int lo = 0, hi = std::min(x, 46340);\n        while (lo < hi) {\n            int mid = lo + (hi - lo + 1) / 2;\n            if (mid * mid <= x) lo = mid;\n            else hi = mid - 1;\n        }\n        return lo;\n    }\n};\n"
+  },
+  "brute_force": {
+    "language": "python",
+    "source": "class Solution:\n    def patio_side(self, x):\n        s = 0\n        while (s + 1) * (s + 1) <= x:\n            s += 1\n        return s\n",
+    "generated_inputs": [
+      [2589],
+      [5194],
+      [61],
+      [4897],
+      [2121],
+      [6742],
+      [5601],
+      [3259],
+      [8832],
+      [72],
+      [1640],
+      [7876],
+      [3911],
+      [8834],
+      [3829],
+      [4763],
+      [40],
+      [3694],
+      [4666],
+      [6311],
+      [9951],
+      [3754],
+      [555],
+      [2711],
+      [6890],
+      [1462],
+      [5215],
+      [1786],
+      [8837],
+      [9792],
+      [5384],
+      [2429],
+      [4412],
+      [2492],
+      [4477],
+      [932],
+      [1551],
+      [3194],
+      [1300],
+      [3169],
+      [6230],
+      [1823],
+      [9470],
+      [2865],
+      [167],
+      [4289],
+      [5820],
+      [4],
+      [7618],
+      [3289]
+    ]
+  },
+  "wrong_solutions": [
+    {
+      "label": "binary-search-returns-upper",
+      "language": "python",
+      "source": "class Solution:\n    def patio_side(self, x):\n        # Finds the first s with s * s >= x: one too big whenever x is not a square.\n        lo, hi = 0, min(x, 46341)\n        while lo < hi:\n            mid = (lo + hi) // 2\n            if mid * mid < x:\n                lo = mid + 1\n            else:\n                hi = mid\n        return lo\n"
+    },
+    {
+      "label": "rounds-to-nearest",
+      "language": "python",
+      "source": "class Solution:\n    def patio_side(self, x):\n        return round(x ** 0.5)\n"
+    }
+  ]
+}

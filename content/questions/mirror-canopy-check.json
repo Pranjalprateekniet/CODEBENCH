@@ -1,0 +1,38 @@
+{
+  "slug": "mirror-canopy-check",
+  "version": 1,
+  "title": "Mirror Canopy Check",
+  "difficulty": "easy",
+  "topics": ["trees", "bfs"],
+  "statement_md": "A topiary artist shapes a hedge whose branching is recorded as a binary tree; each node carries a leaf-type code. The artist calls the hedge balanced when it is its own mirror image: reflecting the whole tree left-to-right around the root gives back the same shape with the same codes in the same places.\n\nReturn `true` if the tree is its own mirror image, otherwise `false`.",
+  "constraints_md": "- `1 <= number of nodes <= 10^4`\n- `-100 <= node.val <= 100`",
+  "examples": [
+    {
+      "input": "root = [7, 4, 4, 1, null, null, 1]",
+      "output": "true",
+      "explanation": "The left side 4, 1 reflects exactly onto the right side 4, 1."
+    },
+    {
+      "input": "root = [6, 3, 3, 5, 2, 5, 2]",
+      "output": "false",
+      "explanation": "The shapes match, but the codes under the two 3s are in the same order instead of reversed."
+    },
+    {
+      "input": "root = [9]",
+      "output": "true",
+      "explanation": "A single node is its own mirror."
+    }
+  ],
+  "starter_code": {
+    "java": "class Solution {\n    public boolean isMirrorCanopy(TreeNode root) {\n        return false;\n    }\n}\n",
+    "python": "class Solution:\n    def is_mirror_canopy(self, root: \"TreeNode | None\") -> bool:\n        return False\n",
+    "cpp": "class Solution {\npublic:\n    bool isMirrorCanopy(TreeNode* root) {\n        return false;\n    }\n};\n"
+  },
+  "signature": {
+    "name": "isMirrorCanopy",
+    "params": [{"name": "root", "type": "TreeNode"}],
+    "returns": "boolean"
+  },
+  "limits": {"time_ms": 2000, "memory_kb": 262144},
+  "source_metadata": {"name": "CodeBench Original", "licence": "original", "confidence": 1.0}
+}
