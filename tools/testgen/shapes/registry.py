@@ -9,6 +9,7 @@ from shapes.graphs import EdgeList, Grid
 from shapes.intervals import Intervals
 from shapes.lists import LinkedList
 from shapes.ordered import Rotated, SortedDistinct
+from shapes.ragged import Ragged
 from shapes.scalars import LOWERCASE, PRINTABLE_ASCII, Bool, Double, Int, Str
 from shapes.trees import BinaryTree, Bst
 
@@ -22,7 +23,7 @@ SHAPES = {
     cls.__name__: cls
     for cls in (
         Int, Bool, Double, Str, Array, Permutation, SortedDistinct, Rotated, Matrix,
-        BinaryTree, Bst, LinkedList, EdgeList, Grid, Intervals,
+        BinaryTree, Bst, LinkedList, EdgeList, Grid, Intervals, Ragged,
     )
 }
 

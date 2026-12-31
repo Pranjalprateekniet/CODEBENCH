@@ -1,0 +1,37 @@
+{
+  "slug": "east-window-view",
+  "version": 1,
+  "title": "East Window View",
+  "difficulty": "medium",
+  "topics": ["trees", "bfs"],
+  "statement_md": "A family tree is drawn as a binary tree with the root at the top. Standing to the right of the drawing and looking west, you see exactly one node on each level: the one furthest to the right on that level.\n\nReturn the values you see, from the top level to the bottom level.",
+  "constraints_md": "- `0 <= number of nodes <= 10^4`\n- `-100 <= node.val <= 100`",
+  "examples": [
+    {
+      "input": "root = [1, 2, 3, 4]",
+      "output": "[1, 3, 4]",
+      "explanation": "On the last level the rightmost node is 4, even though it hangs on the left side."
+    },
+    {
+      "input": "root = [5, null, 8, null, 2]",
+      "output": "[5, 8, 2]"
+    },
+    {
+      "input": "root = []",
+      "output": "[]",
+      "explanation": "An empty tree shows nothing."
+    }
+  ],
+  "starter_code": {
+    "java": "class Solution {\n    public int[] eastView(TreeNode root) {\n        return new int[0];\n    }\n}\n",
+    "python": "class Solution:\n    def east_view(self, root: \"TreeNode | None\") -> list[int]:\n        return []\n",
+    "cpp": "#include <vector>\n\nclass Solution {\npublic:\n    std::vector<int> eastView(TreeNode* root) {\n        return {};\n    }\n};\n"
+  },
+  "signature": {
+    "name": "eastView",
+    "params": [{"name": "root", "type": "TreeNode"}],
+    "returns": "int[]"
+  },
+  "limits": {"time_ms": 2000, "memory_kb": 262144},
+  "source_metadata": {"name": "CodeBench Original", "licence": "original", "confidence": 1.0}
+}

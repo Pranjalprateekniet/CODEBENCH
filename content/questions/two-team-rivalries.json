@@ -1,0 +1,38 @@
+{
+  "slug": "two-team-rivalries",
+  "version": 1,
+  "title": "Two Team Rivalries",
+  "difficulty": "medium",
+  "topics": ["graphs", "bfs"],
+  "statement_md": "A league has `n` players, numbered `0` to `n - 1`. `graph[i]` lists every player who has a rivalry with player `i`; rivalries go both ways, so if `j` is in `graph[i]` then `i` is in `graph[j]`. No player is their own rival and no rivalry is listed twice.\n\nReturn `true` if the players can be split into two teams so that every rivalry is between players on different teams, otherwise `false`. Players may have no rivals at all.",
+  "constraints_md": "- `1 <= n <= 2000`\n- the total length of all lists is at most `2 * 10^4`\n- `0 <= graph[i][j] < n`, `graph[i][j] != i`, no repeats within a list\n- `j` in `graph[i]` exactly when `i` in `graph[j]`",
+  "examples": [
+    {
+      "input": "graph = [[1, 3], [0, 2], [1, 3], [0, 2]]",
+      "output": "true",
+      "explanation": "Teams {0, 2} and {1, 3}."
+    },
+    {
+      "input": "graph = [[1, 2], [0, 2], [0, 1]]",
+      "output": "false",
+      "explanation": "Players 0, 1 and 2 are all rivals of each other."
+    },
+    {
+      "input": "graph = [[1], [0], [3], [2], []]",
+      "output": "true",
+      "explanation": "Two separate groups, both splittable."
+    }
+  ],
+  "starter_code": {
+    "java": "class Solution {\n    public boolean canSplitTeams(int[][] graph) {\n        return false;\n    }\n}\n",
+    "python": "class Solution:\n    def can_split_teams(self, graph: list[list[int]]) -> bool:\n        return False\n",
+    "cpp": "#include <vector>\n\nclass Solution {\npublic:\n    bool canSplitTeams(std::vector<std::vector<int>>& graph) {\n        return false;\n    }\n};\n"
+  },
+  "signature": {
+    "name": "canSplitTeams",
+    "params": [{"name": "graph", "type": "int[][]"}],
+    "returns": "boolean"
+  },
+  "limits": {"time_ms": 2000, "memory_kb": 262144},
+  "source_metadata": {"name": "CodeBench Original", "licence": "original", "confidence": 1.0}
+}

@@ -1,0 +1,39 @@
+{
+  "slug": "kth-smallest-catalogue",
+  "version": 1,
+  "title": "Kth Smallest Catalogue",
+  "difficulty": "medium",
+  "topics": ["trees", "binary-search-tree"],
+  "statement_md": "A library catalogue is stored as a binary search tree of distinct call numbers: every node's left subtree holds smaller numbers and its right subtree larger ones. Given `k`, return the `k`-th smallest call number in the tree (`k = 1` is the smallest).",
+  "constraints_md": "- `1 <= k <= number of nodes <= 10^4`\n- `-10^4 <= node.val <= 10^4`\n- the tree is a binary search tree with distinct values",
+  "examples": [
+    {
+      "input": "root = [8, 3, 10, 1, 6, null, 14], k = 4",
+      "output": "8",
+      "explanation": "In order the values are 1, 3, 6, 8, 10, 14."
+    },
+    {
+      "input": "root = [5], k = 1",
+      "output": "5"
+    },
+    {
+      "input": "root = [2, 1, 3], k = 3",
+      "output": "3"
+    }
+  ],
+  "starter_code": {
+    "java": "class Solution {\n    public int kthSmallest(TreeNode root, int k) {\n        return 0;\n    }\n}\n",
+    "python": "class Solution:\n    def kth_smallest(self, root: \"TreeNode | None\", k: int) -> int:\n        return 0\n",
+    "cpp": "class Solution {\npublic:\n    int kthSmallest(TreeNode* root, int k) {\n        return 0;\n    }\n};\n"
+  },
+  "signature": {
+    "name": "kthSmallest",
+    "params": [
+      {"name": "root", "type": "TreeNode"},
+      {"name": "k", "type": "int"}
+    ],
+    "returns": "int"
+  },
+  "limits": {"time_ms": 2000, "memory_kb": 262144},
+  "source_metadata": {"name": "CodeBench Original", "licence": "original", "confidence": 1.0}
+}
