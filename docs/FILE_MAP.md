@@ -34,15 +34,19 @@
 - `apps/api/app/execution/validator.py` — Differential test-suite publish-gate validator and `python -m app.execution.validator` CLI.
 - `apps/api/app/execution/seeder.py` — Idempotent CLI seeder for validated `content/test_suites/*.json` bundles (`test_cases` and `reference_solutions`).
 - `apps/api/app/execution/containment.py` — 6-probe Judge0 malicious-code containment suite and live validation CLI (`python -m app.execution.containment`).
+- `apps/api/app/interview/redaction.py` — Strict Phase 3 LLM redaction boundary (allowlisted context + secret/canary scrubbing).
+- `apps/api/app/interview/llm_client.py` — Thin async `httpx` Groq OpenAI-compatible client with config-driven models and HTTP 429 fallback.
 - `apps/api/app/catalogue/importer.py` — Idempotent CLI seed importer for `content/questions/*.json` and `APP_ENV=dev`-gated dev user seeding.
 - `apps/api/app/db/models.py` — SQLAlchemy 2 declarative models for the 10 Phase 1 catalogue tables (OAuth-ready `users`, JSONB `starter_code`).
 - `apps/api/app/db/execution_models.py` — SQLAlchemy 2 models for Phase 2 `test_cases`, `reference_solutions`, `code_snapshots`, and `execution_results`.
+- `apps/api/app/db/interview_models.py` — SQLAlchemy 2 models for Phase 3 `company_profiles`, `interviews`, and `interview_turns`.
 - `apps/api/app/db/session.py` — Minimal SQLAlchemy 2 engine, `SessionLocal`, `get_db()`, and psycopg URL normalizer.
 - `apps/api/alembic.ini` — Alembic configuration pointing to `migrations/`.
 - `apps/api/migrations/env.py` — Alembic runtime environment loading `Base.metadata` and `settings.database_url`.
 - `apps/api/migrations/versions/0001_phase1_catalogue.py` — Initial upgrade/downgrade migration for the 10 Phase 1 catalogue tables.
 - `apps/api/migrations/versions/0002_phase2_test_cases.py` — Phase 2 migration for `test_cases`, `reference_solutions`, and `public_test_cases` view.
 - `apps/api/migrations/versions/0003_phase2_execution_results.py` — Phase 2 migration for `code_snapshots` and `execution_results`.
+- `apps/api/migrations/versions/0004_phase3_interviews.py` — Phase 3 migration for `company_profiles`, `interviews`, and `interview_turns`.
 - `apps/api/tests/test_health.py` — Smoke test verifying `GET /health` returns 200 OK.
 - `apps/api/tests/test_models.py` — Schema tests for Phase 1 table scope, OAuth-ready `users`, `starter_code` JSONB, `drafts` uniqueness, and Alembic revision.
 - `apps/api/tests/test_importer.py` — Tests for Question JSON validation (valid + invalid) and idempotent re-import behavior.
@@ -59,6 +63,7 @@
 - `apps/api/tests/test_security_gate.py` — Phase 2 security gate tests for private canary isolation, `caplog`, exfiltration, and delimiter spoofing.
 - `apps/api/tests/test_security_boundaries.py` — Phase 2 security gate tests for cross-user 404, 64 KB bounds, SQL view isolation, and Judge0 infra invariants.
 - `apps/api/tests/test_containment.py` — Offline CI tests for Judge0 containment probes and `init_conf.sh` secret rotation.
+- `apps/api/tests/test_interview_foundation.py` — Offline tests for P3-01 interview models, migration 0004, redaction boundary, and Groq 429 fallback.
 - `content/questions/pair-sum-indices.json` — Easy Arrays/Hashing question JSON (Java, Python, C++ starter code).
 - `content/questions/balanced-container-water.json` — Medium Two Pointers question JSON (Java, Python, C++ starter code).
 - `content/questions/longest-unique-telemetry-window.json` — Medium Sliding Window question JSON (Java, Python, C++ starter code).
