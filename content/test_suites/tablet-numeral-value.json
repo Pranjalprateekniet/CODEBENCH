@@ -1,0 +1,110 @@
+{
+  "slug": "tablet-numeral-value",
+  "signature": {
+    "name": "tabletValue",
+    "params": [
+      {"name": "s", "type": "String"}
+    ],
+    "returns": "int"
+  },
+  "comparator": "exact",
+  "public_cases": [
+    {"input": ["XIV"], "expected": 14, "category": "example", "small": true},
+    {"input": ["MDCCLXXVI"], "expected": 1776, "category": "example", "small": true},
+    {"input": ["CDXLIV"], "expected": 444, "category": "example", "small": true}
+  ],
+  "private_cases": [
+    {"input": ["V"], "expected": 5, "category": "min", "small": true},
+    {"input": ["MMMCXCV"], "expected": 3195, "category": "small_nontrivial", "small": true},
+    {"input": ["DCCIII"], "expected": 703, "category": "all_equal", "small": true},
+    {"input": ["CMXLIII"], "expected": 943, "category": "sorted_asc", "small": true},
+    {"input": ["MMCCLVI"], "expected": 2256, "category": "sorted_desc", "small": true},
+    {"input": ["DXCIII"], "expected": 593, "category": "edge_chars", "small": true},
+    {"input": ["MDCVII"], "expected": 1607, "category": "random_a", "small": true},
+    {"input": ["MMMDCCCLXVIII"], "expected": 3868, "category": "random_b", "small": false},
+    {"input": ["MMMCCCLXXXVIII"], "expected": 3388, "category": "max_random", "small": false},
+    {"input": ["MMMDCCCLXXXVII"], "expected": 3887, "category": "max_edge_chars", "small": false},
+    {"input": ["MMMDCCCLXXXIII"], "expected": 3883, "category": "max_worst_case", "small": false},
+    {"input": ["DX"], "expected": 510, "category": "random_c", "small": true},
+    {"input": ["MMMCMXCIX"], "expected": 3999, "category": "boundary_answer", "small": true},
+    {"input": ["MCDXLIV"], "expected": 1444, "category": "anti_greedy", "small": true}
+  ],
+  "reference_solutions": {
+    "python": "class Solution:\n    def tablet_value(self, s: str) -> int:\n        worth = {\"I\": 1, \"V\": 5, \"X\": 10, \"L\": 50, \"C\": 100, \"D\": 500, \"M\": 1000}\n        total = 0\n        for i, ch in enumerate(s):\n            if i + 1 < len(s) and worth[ch] < worth[s[i + 1]]:\n                total -= worth[ch]\n            else:\n                total += worth[ch]\n        return total\n",
+    "java": "class Solution {\n    private static int worth(char c) {\n        switch (c) {\n            case 'I': return 1;\n            case 'V': return 5;\n            case 'X': return 10;\n            case 'L': return 50;\n            case 'C': return 100;\n            case 'D': return 500;\n            default: return 1000;\n        }\n    }\n\n    public int tabletValue(String s) {\n        int total = 0;\n        for (int i = 0; i < s.length(); i++) {\n            int w = worth(s.charAt(i));\n            if (i + 1 < s.length() && w < worth(s.charAt(i + 1))) total -= w;\n            else total += w;\n        }\n        return total;\n    }\n}\n",
+    "cpp": "#include <string>\nclass Solution {\n    static int worth(char c) {\n        switch (c) {\n            case 'I': return 1;\n            case 'V': return 5;\n            case 'X': return 10;\n            case 'L': return 50;\n            case 'C': return 100;\n            case 'D': return 500;\n            default: return 1000;\n        }\n    }\n\npublic:\n    int tabletValue(std::string s) {\n        int total = 0;\n        for (size_t i = 0; i < s.size(); ++i) {\n            int w = worth(s[i]);\n            if (i + 1 < s.size() && w < worth(s[i + 1])) total -= w;\n            else total += w;\n        }\n        return total;\n    }\n};\n"
+  },
+  "brute_force": {
+    "language": "python",
+    "source": "class Solution:\n    def tablet_value(self, s):\n        # Write out every number from 1 to 3999 and find the one that matches.\n        pairs = [(1000, \"M\"), (900, \"CM\"), (500, \"D\"), (400, \"CD\"), (100, \"C\"), (90, \"XC\"),\n                 (50, \"L\"), (40, \"XL\"), (10, \"X\"), (9, \"IX\"), (5, \"V\"), (4, \"IV\"), (1, \"I\")]\n        for value in range(1, 4000):\n            rest, text = value, \"\"\n            for worth, symbols in pairs:\n                while rest >= worth:\n                    text += symbols\n                    rest -= worth\n            if text == s:\n                return value\n        return 0\n",
+    "generated_inputs": [
+      ["MMMDVII"],
+      ["DCXI"],
+      ["C"],
+      ["D"],
+      ["CXLIII"],
+      ["IX"],
+      ["MLXII"],
+      ["MMDXXIII"],
+      ["DXLI"],
+      ["MMCVI"],
+      ["MDXLIII"],
+      ["MMDLXXIX"],
+      ["XC"],
+      ["MDCCCX"],
+      ["MMDCCCXI"],
+      ["CCV"],
+      ["DCXCIX"],
+      ["LIX"],
+      ["XXXV"],
+      ["MCMXXXIX"],
+      ["DXCII"],
+      ["I"],
+      ["MXCV"],
+      ["MDLXV"],
+      ["DVII"],
+      ["DI"],
+      ["LX"],
+      ["CCI"],
+      ["MMMCCCIV"],
+      ["ML"],
+      ["MMDLXXII"],
+      ["MMCXLII"],
+      ["LI"],
+      ["MMCIV"],
+      ["MCDL"],
+      ["MMXIX"],
+      ["CXI"],
+      ["DCCI"],
+      ["MMCLXV"],
+      ["MMCMIX"],
+      ["MMCMXXIV"],
+      ["MDXI"],
+      ["MMMCCXII"],
+      ["MCLXII"],
+      ["DCCXLVIII"],
+      ["MXXXIII"],
+      ["MMMLXIV"],
+      ["CD"],
+      ["MDXIX"],
+      ["MDC"]
+    ]
+  },
+  "wrong_solutions": [
+    {
+      "label": "adds-every-symbol",
+      "language": "python",
+      "source": "class Solution:\n    def tablet_value(self, s):\n        worth = {\"I\": 1, \"V\": 5, \"X\": 10, \"L\": 50, \"C\": 100, \"D\": 500, \"M\": 1000}\n        return sum(worth[ch] for ch in s)\n"
+    },
+    {
+      "label": "forgets-to-undo-added-symbol",
+      "language": "python",
+      "source": "class Solution:\n    def tablet_value(self, s):\n        # On a subtractive pair, subtracts the smaller symbol once but has already added it.\n        worth = {\"I\": 1, \"V\": 5, \"X\": 10, \"L\": 50, \"C\": 100, \"D\": 500, \"M\": 1000}\n        total, prev = 0, 0\n        for ch in s:\n            cur = worth[ch]\n            total += cur - prev if prev < cur else cur\n            prev = cur\n        return total\n"
+    },
+    {
+      "label": "handles-only-i-pairs",
+      "language": "python",
+      "source": "class Solution:\n    def tablet_value(self, s):\n        # Knows IV and IX, but reads XL, XC, CD and CM by adding.\n        worth = {\"I\": 1, \"V\": 5, \"X\": 10, \"L\": 50, \"C\": 100, \"D\": 500, \"M\": 1000}\n        total = sum(worth[ch] for ch in s)\n        return total - 2 * (s.count(\"IV\") + s.count(\"IX\"))\n"
+    }
+  ]
+}

@@ -1,0 +1,38 @@
+{
+  "slug": "first-solo-letter",
+  "version": 1,
+  "title": "First Solo Letter",
+  "difficulty": "easy",
+  "topics": ["hashing", "strings"],
+  "statement_md": "A radio operator logs a burst of call signs as a string of lowercase letters. A letter is *solo* if it occurs exactly once in the whole string.\n\nReturn the index (0-based) of the first solo letter in `s`. If no letter is solo, return `-1`.",
+  "constraints_md": "- `1 <= s.length <= 10^5`\n- `s` contains only lowercase English letters",
+  "examples": [
+    {
+      "input": "s = \"swiss\"",
+      "output": "1",
+      "explanation": "`s` appears three times; `w` at index 1 appears once."
+    },
+    {
+      "input": "s = \"noon\"",
+      "output": "-1",
+      "explanation": "Every letter appears twice."
+    },
+    {
+      "input": "s = \"abcab\"",
+      "output": "2",
+      "explanation": "`a` and `b` repeat; `c` at index 2 is the first letter seen only once."
+    }
+  ],
+  "starter_code": {
+    "java": "class Solution {\n    public int firstSoloIndex(String s) {\n        return 0;\n    }\n}\n",
+    "python": "class Solution:\n    def first_solo_index(self, s: str) -> int:\n        return 0\n",
+    "cpp": "#include <string>\n\nclass Solution {\npublic:\n    int firstSoloIndex(std::string s) {\n        return 0;\n    }\n};\n"
+  },
+  "signature": {
+    "name": "firstSoloIndex",
+    "params": [{"name": "s", "type": "String"}],
+    "returns": "int"
+  },
+  "limits": {"time_ms": 2000, "memory_kb": 262144},
+  "source_metadata": {"name": "CodeBench Original", "licence": "original", "confidence": 1.0}
+}

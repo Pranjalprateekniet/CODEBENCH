@@ -1,0 +1,38 @@
+{
+  "slug": "tablet-numeral-value",
+  "version": 1,
+  "title": "Tablet Numeral Value",
+  "difficulty": "easy",
+  "topics": ["strings", "hashing"],
+  "statement_md": "Old stone tablets record numbers in Roman numerals. The symbols are worth `I = 1`, `V = 5`, `X = 10`, `L = 50`, `C = 100`, `D = 500` and `M = 1000`. Symbols are usually written from largest to smallest and their values are added. Six pairs break that order and are read as a subtraction instead: `IV = 4`, `IX = 9`, `XL = 40`, `XC = 90`, `CD = 400` and `CM = 900`.\n\nEvery tablet `s` is written in the standard form for a number from 1 to 3999. Return the number it records.",
+  "constraints_md": "- `1 <= s.length <= 15`\n- `s` contains only the characters `I V X L C D M`\n- `s` is the standard numeral for some integer in `[1, 3999]`",
+  "examples": [
+    {
+      "input": "s = \"XIV\"",
+      "output": "14",
+      "explanation": "`X + IV` = 10 + 4."
+    },
+    {
+      "input": "s = \"MDCCLXXVI\"",
+      "output": "1776",
+      "explanation": "`M + D + CC + L + XX + V + I`."
+    },
+    {
+      "input": "s = \"CDXLIV\"",
+      "output": "444",
+      "explanation": "`CD + XL + IV` = 400 + 40 + 4."
+    }
+  ],
+  "starter_code": {
+    "java": "class Solution {\n    public int tabletValue(String s) {\n        return 0;\n    }\n}\n",
+    "python": "class Solution:\n    def tablet_value(self, s: str) -> int:\n        return 0\n",
+    "cpp": "#include <string>\n\nclass Solution {\npublic:\n    int tabletValue(std::string s) {\n        return 0;\n    }\n};\n"
+  },
+  "signature": {
+    "name": "tabletValue",
+    "params": [{"name": "s", "type": "String"}],
+    "returns": "int"
+  },
+  "limits": {"time_ms": 2000, "memory_kb": 262144},
+  "source_metadata": {"name": "CodeBench Original", "licence": "original", "confidence": 1.0}
+}

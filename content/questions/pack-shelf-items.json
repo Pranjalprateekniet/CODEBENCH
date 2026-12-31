@@ -1,0 +1,36 @@
+{
+  "slug": "pack-shelf-items",
+  "version": 1,
+  "title": "Pack Shelf Items",
+  "difficulty": "easy",
+  "topics": ["arrays", "two-pointers"],
+  "statement_md": "A warehouse shelf is a row of slots. `slots[i]` holds the ID of the item in slot `i`, or `0` if the slot is empty. Item IDs are never `0`.\n\nSlide every item toward the front of the shelf so that all items come first, in the same relative order as before, and all empty slots end up at the back. Return the shelf after packing. (A classic version of this task rearranges the array in place; here you return the result.)",
+  "constraints_md": "- `1 <= slots.length <= 5 * 10^4`\n- `-10^5 <= slots[i] <= 10^5`",
+  "examples": [
+    {
+      "input": "slots = [0, 5, 0, 3, 8]",
+      "output": "[5, 3, 8, 0, 0]",
+      "explanation": "Items 5, 3 and 8 keep their order; the two empty slots move to the back."
+    },
+    {
+      "input": "slots = [7]",
+      "output": "[7]"
+    },
+    {
+      "input": "slots = [0, 0, -4]",
+      "output": "[-4, 0, 0]"
+    }
+  ],
+  "starter_code": {
+    "java": "class Solution {\n    public int[] packShelf(int[] slots) {\n        return new int[0];\n    }\n}\n",
+    "python": "class Solution:\n    def pack_shelf(self, slots: list[int]) -> list[int]:\n        return []\n",
+    "cpp": "#include <vector>\n\nclass Solution {\npublic:\n    std::vector<int> packShelf(std::vector<int>& slots) {\n        return {};\n    }\n};\n"
+  },
+  "signature": {
+    "name": "packShelf",
+    "params": [{"name": "slots", "type": "int[]"}],
+    "returns": "int[]"
+  },
+  "limits": {"time_ms": 2000, "memory_kb": 262144},
+  "source_metadata": {"name": "CodeBench Original", "licence": "original", "confidence": 1.0}
+}

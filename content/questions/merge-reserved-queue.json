@@ -1,0 +1,43 @@
+{
+  "slug": "merge-reserved-queue",
+  "version": 1,
+  "title": "Merge Reserved Queue",
+  "difficulty": "easy",
+  "topics": ["two-pointers", "arrays", "sorting"],
+  "statement_md": "A box office keeps two waiting lists of ticket numbers, each sorted in non-decreasing order. The first list was allocated with room to spare: `first` has length `m + n`, its first `m` entries are real ticket numbers, and its last `n` entries are placeholder `0`s that mean nothing. The second list, `second`, holds exactly `n` ticket numbers.\n\nReturn a single list of all `m + n` real ticket numbers in non-decreasing order. (A classic version of this task fills `first` in place; here you return the result.)",
+  "constraints_md": "- `0 <= m, n <= 10^4`\n- `1 <= m + n`\n- `first.length == m + n` and `second.length == n`\n- `-10^5 <= first[i], second[j] <= 10^5`\n- `first[0..m-1]` and `second` are sorted in non-decreasing order; `first[m..]` are all `0`",
+  "examples": [
+    {
+      "input": "first = [1, 4, 7, 0, 0], m = 3, second = [2, 5], n = 2",
+      "output": "[1, 2, 4, 5, 7]",
+      "explanation": "The two placeholder zeros are dropped; 2 and 5 slot in between 1, 4 and 7."
+    },
+    {
+      "input": "first = [0], m = 0, second = [3], n = 1",
+      "output": "[3]",
+      "explanation": "`first` holds no real tickets; its one entry is a placeholder."
+    },
+    {
+      "input": "first = [-3, 5, 0, 0, 0], m = 2, second = [-4, 0, 9], n = 3",
+      "output": "[-4, -3, 0, 5, 9]",
+      "explanation": "The placeholder zeros must not be mistaken for a real ticket 0 (only one real 0 exists)."
+    }
+  ],
+  "starter_code": {
+    "java": "class Solution {\n    public int[] mergeReserved(int[] first, int m, int[] second, int n) {\n        return new int[0];\n    }\n}\n",
+    "python": "class Solution:\n    def merge_reserved(self, first: list[int], m: int, second: list[int], n: int) -> list[int]:\n        return []\n",
+    "cpp": "#include <vector>\n\nclass Solution {\npublic:\n    std::vector<int> mergeReserved(std::vector<int>& first, int m, std::vector<int>& second, int n) {\n        return {};\n    }\n};\n"
+  },
+  "signature": {
+    "name": "mergeReserved",
+    "params": [
+      {"name": "first", "type": "int[]"},
+      {"name": "m", "type": "int"},
+      {"name": "second", "type": "int[]"},
+      {"name": "n", "type": "int"}
+    ],
+    "returns": "int[]"
+  },
+  "limits": {"time_ms": 2000, "memory_kb": 262144},
+  "source_metadata": {"name": "CodeBench Original", "licence": "original", "confidence": 1.0}
+}

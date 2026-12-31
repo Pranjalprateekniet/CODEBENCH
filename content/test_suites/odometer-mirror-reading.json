@@ -1,0 +1,110 @@
+{
+  "slug": "odometer-mirror-reading",
+  "signature": {
+    "name": "isMirrorReading",
+    "params": [
+      {"name": "x", "type": "int"}
+    ],
+    "returns": "boolean"
+  },
+  "comparator": "exact",
+  "public_cases": [
+    {"input": [1331], "expected": true, "category": "example", "small": true},
+    {"input": [-7], "expected": false, "category": "example", "small": true},
+    {"input": [120], "expected": false, "category": "example", "small": true}
+  ],
+  "private_cases": [
+    {"input": [-2147483648], "expected": false, "category": "min", "small": true},
+    {"input": [75657], "expected": true, "category": "small_nontrivial", "small": true},
+    {"input": [30822803], "expected": true, "category": "all_equal", "small": true},
+    {"input": [1006666001], "expected": true, "category": "sorted_asc", "small": true},
+    {"input": [1884707263], "expected": false, "category": "sorted_desc", "small": true},
+    {"input": [-1], "expected": false, "category": "zeros_negatives", "small": true},
+    {"input": [877181778], "expected": true, "category": "random_a", "small": true},
+    {"input": [1573003751], "expected": true, "category": "random_b", "small": true},
+    {"input": [2142992412], "expected": true, "category": "max_random", "small": true},
+    {"input": [2147483647], "expected": false, "category": "max_values", "small": true},
+    {"input": [2147047412], "expected": false, "category": "max_worst_case", "small": true},
+    {"input": [976329679], "expected": false, "category": "random_c", "small": true},
+    {"input": [2131551312], "expected": true, "category": "boundary_answer", "small": true},
+    {"input": [433340], "expected": false, "category": "anti_greedy", "small": true}
+  ],
+  "reference_solutions": {
+    "python": "class Solution:\n    def is_mirror_reading(self, x: int) -> bool:\n        if x < 0 or (x % 10 == 0 and x != 0):\n            return False\n        back = 0\n        while x > back:\n            back = back * 10 + x % 10\n            x //= 10\n        return x == back or x == back // 10\n",
+    "java": "class Solution {\n    public boolean isMirrorReading(int x) {\n        if (x < 0 || (x % 10 == 0 && x != 0)) return false;\n        int back = 0;\n        while (x > back) {\n            back = back * 10 + x % 10;\n            x /= 10;\n        }\n        return x == back || x == back / 10;\n    }\n}\n",
+    "cpp": "class Solution {\npublic:\n    bool isMirrorReading(int x) {\n        if (x < 0 || (x % 10 == 0 && x != 0)) return false;\n        int back = 0;\n        while (x > back) {\n            back = back * 10 + x % 10;\n            x /= 10;\n        }\n        return x == back || x == back / 10;\n    }\n};\n"
+  },
+  "brute_force": {
+    "language": "python",
+    "source": "class Solution:\n    def is_mirror_reading(self, x):\n        return str(x) == str(x)[::-1]\n",
+    "generated_inputs": [
+      [54235],
+      [18711],
+      [76777],
+      [44444],
+      [77077],
+      [63976],
+      [30903],
+      [57165],
+      [11011],
+      [42924],
+      [87678],
+      [57589],
+      [86668],
+      [79997],
+      [20242],
+      [89998],
+      [40654],
+      [67021],
+      [95754],
+      [57975],
+      [96599],
+      [36521],
+      [47924],
+      [-854],
+      [24382],
+      [28812],
+      [-675],
+      [94953],
+      [76518],
+      [45154],
+      [62882],
+      [47181],
+      [16501],
+      [38733],
+      [84057],
+      [56960],
+      [32923],
+      [92916],
+      [94149],
+      [57725],
+      [66976],
+      [62296],
+      [78547],
+      [15251],
+      [2842],
+      [92629],
+      [77977],
+      [54345],
+      [67236],
+      [59495]
+    ]
+  },
+  "wrong_solutions": [
+    {
+      "label": "checks-outer-digits-only",
+      "language": "python",
+      "source": "class Solution:\n    def is_mirror_reading(self, x):\n        digits = str(x)\n        return digits[0] == digits[-1]\n"
+    },
+    {
+      "label": "half-reverse-misses-trailing-zero",
+      "language": "python",
+      "source": "class Solution:\n    def is_mirror_reading(self, x):\n        # The half-reversal trick without the \"ends in 0\" guard.\n        if x < 0:\n            return False\n        back = 0\n        while x > back:\n            back = back * 10 + x % 10\n            x //= 10\n        return x == back or x == back // 10\n"
+    },
+    {
+      "label": "ignores-minus-sign",
+      "language": "python",
+      "source": "class Solution:\n    def is_mirror_reading(self, x):\n        digits = str(abs(x))\n        return digits == digits[::-1]\n"
+    }
+  ]
+}

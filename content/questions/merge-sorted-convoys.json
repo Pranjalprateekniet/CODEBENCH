@@ -1,0 +1,40 @@
+{
+  "slug": "merge-sorted-convoys",
+  "version": 1,
+  "title": "Merge Sorted Convoys",
+  "difficulty": "easy",
+  "topics": ["linked-list", "two-pointers"],
+  "statement_md": "Two convoys of trucks wait at a junction. Each convoy is a singly linked list of truck weights, already in non-decreasing order from front to back. Either convoy may be empty.\n\nInterleave the two convoys into one convoy whose weights are still in non-decreasing order, reusing the existing nodes, and return its head.",
+  "constraints_md": "- `0 <= number of nodes in each list <= 2 * 10^4`\n- `-10^4 <= node.val <= 10^4`\n- both lists are sorted in non-decreasing order",
+  "examples": [
+    {
+      "input": "first = [1, 4, 6], second = [2, 3, 9]",
+      "output": "[1, 2, 3, 4, 6, 9]"
+    },
+    {
+      "input": "first = [], second = [5]",
+      "output": "[5]",
+      "explanation": "One convoy is empty, so the other passes through unchanged."
+    },
+    {
+      "input": "first = [2, 2], second = [-1, 2]",
+      "output": "[-1, 2, 2, 2]",
+      "explanation": "Equal weights may appear in both convoys; all of them are kept."
+    }
+  ],
+  "starter_code": {
+    "java": "class Solution {\n    public ListNode mergeConvoys(ListNode first, ListNode second) {\n        return null;\n    }\n}\n",
+    "python": "class Solution:\n    def merge_convoys(self, first: \"ListNode | None\", second: \"ListNode | None\") -> \"ListNode | None\":\n        return None\n",
+    "cpp": "class Solution {\npublic:\n    ListNode* mergeConvoys(ListNode* first, ListNode* second) {\n        return nullptr;\n    }\n};\n"
+  },
+  "signature": {
+    "name": "mergeConvoys",
+    "params": [
+      {"name": "first", "type": "ListNode"},
+      {"name": "second", "type": "ListNode"}
+    ],
+    "returns": "ListNode"
+  },
+  "limits": {"time_ms": 2000, "memory_kb": 262144},
+  "source_metadata": {"name": "CodeBench Original", "licence": "original", "confidence": 1.0}
+}
