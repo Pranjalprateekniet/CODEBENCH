@@ -192,8 +192,9 @@ apps/api/.venv/bin/ruff check tools/testgen
   `special()` output); `special(category, rng)` builds a whole input for an
   unskipped problem slot; `is_small(args)` overrides the small rule;
   `is_fair(args)` rejects generated (not public) inputs whose correct answer
-  is not unique under the comparator (course-prereq: `exact` on a topological
-  order, so generated graphs are cyclic or have a unique order).
+  is not unique under the comparator (for an `exact` problem that accepts
+  several answers). No current problem needs it: course-prereq now asks for
+  the lexicographically smallest order, which is unique.
 - **Multi-param shapes.** A shape may feed several adjacent params when their
   values depend on each other: `PARAMS = {("numCourses", "prerequisites"):
   EdgeList(...)}`, `PRIMARY = ("numCourses", "prerequisites")`. Its

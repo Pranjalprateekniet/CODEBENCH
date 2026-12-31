@@ -44,11 +44,14 @@ def test_rotated_anti_greedy_defeats_plain_binary_search():
     assert problem.plain_binary_search(ids, target) != ids.index(target)
 
 
-def test_course_is_fair_accepts_only_cycles_or_unique_orders():
+def test_course_answer_is_the_lexicographically_smallest_order():
     problem = build.load_problem("course-prereq-schedule")
-    assert problem.is_fair([3, [[1, 0], [2, 1]]])  # chain: unique order
-    assert problem.is_fair([2, [[0, 1], [1, 0]]])  # cycle: answer []
-    assert not problem.is_fair([3, [[1, 0], [2, 0]]])  # 0,1,2 and 0,2,1 both valid
+    assert problem.topo_order(4, [[1, 0], [2, 0], [3, 1], [3, 2]]) == [0, 1, 2, 3]
+    assert problem.topo_order(2, [[0, 1], [1, 0]]) is None
+    n, edges = problem.special("anti_greedy", random.Random(0))
+    assert problem.topo_order(n, edges, smallest_first=False) != problem.topo_order(n, edges)
+    n, edges = problem.special("no_answer", random.Random(1))
+    assert problem.topo_order(n, edges) is None
 
 
 def test_bracket_helpers_build_valid_strings():

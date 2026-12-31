@@ -14,8 +14,9 @@ DENSE_N = 60  # the "dense" slot: 60 nodes allow 1770 forward edges
 
 class EdgeList:
     """A simple directed graph whose edges all point forward in a hidden random order,
-    so it is acyclic. chain=True also links consecutive nodes of that order, which
-    makes the topological order unique. order="to_from" writes [after, before]."""
+    so it is acyclic; with chain=False nodes branch freely and many topological orders
+    exist. chain=True also links consecutive nodes of that order, which makes the
+    order unique. order="to_from" writes [after, before]."""
 
     wire_type = ("int", "int[][]")
     NAMES = {
@@ -58,6 +59,8 @@ class EdgeList:
 
     def _edge_count(self, slot, n, rng):
         lo, hi = self._min_edges(n), self._max_edges(n)
+        if slot in ("all_equal", "max_values") and not self.chain:
+            return max(lo, min(hi, n // 2))  # sparse but branching, not edgeless
         if slot in ("min", "all_equal", "max_values"):
             return lo
         if slot in ("zeros_negatives", "max_worst_case"):
@@ -97,6 +100,8 @@ class EdgeList:
         return len(seen) == len(edges)  # no repeated pair
 
     def category_name(self, slot):
+        if not self.chain and slot == "all_equal":
+            return "sparse"  # without a chain these slots get n/2 edges, see _edge_count
         return self.NAMES.get(slot, slot)
 
 
