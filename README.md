@@ -113,6 +113,15 @@ npm --prefix apps/web run lint && npm --prefix apps/web run typecheck && npm --p
 python3 scripts/check_loc.py
 ```
 
+### 6. Adding a Question
+Write `content/questions/<slug>.json`, then a problem folder `tools/testgen/problems/<slug>/` (`problem.py`, `ref.py`/`ref.java`/`ref.cpp`, `brute.py`, `wrong_*.py` including `wrong_too_slow.py`). See [`tools/testgen/DESIGN.md`](tools/testgen/DESIGN.md) for the format. Then:
+
+```bash
+apps/api/.venv/bin/python tools/testgen/build.py <slug>        # generate content/test_suites/<slug>.json
+apps/api/.venv/bin/python tools/testgen/coverage.py --strict   # nothing missing, skips explained
+(cd apps/api && .venv/bin/python -m app.execution.validator ../../content/test_suites)
+```
+
 ---
 
 ## Optional: Isolated Judge0 VM Setup
