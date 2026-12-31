@@ -1,0 +1,12 @@
+class Solution:
+    def largest_square(self, grid):
+        cols = len(grid[0])
+        prev, best = [0] * (cols + 1), 0
+        for row in grid:
+            cur = [0] * (cols + 1)
+            for j, v in enumerate(row):
+                if v:
+                    cur[j + 1] = 1 + min(prev[j], prev[j + 1], cur[j])
+                    best = max(best, cur[j + 1])
+            prev = cur
+        return best  # the side, not the area

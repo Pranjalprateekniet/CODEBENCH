@@ -1,0 +1,110 @@
+{
+  "slug": "digit-message-readings",
+  "signature": {
+    "name": "countReadings",
+    "params": [
+      {"name": "s", "type": "String"}
+    ],
+    "returns": "int"
+  },
+  "comparator": "exact",
+  "public_cases": [
+    {"input": ["113"], "expected": 3, "category": "example", "small": true},
+    {"input": ["2101"], "expected": 1, "category": "example", "small": true},
+    {"input": ["40"], "expected": 0, "category": "example", "small": true}
+  ],
+  "private_cases": [
+    {"input": ["6"], "expected": 1, "category": "min", "small": true},
+    {"input": ["11021020"], "expected": 1, "category": "small_nontrivial", "small": true},
+    {"input": ["1111111111111111111111111111111111111111"], "expected": 165580141, "category": "all_equal", "small": false},
+    {"input": ["0011111222233334444555555666777777778899"], "expected": 0, "category": "sorted_asc", "small": false},
+    {"input": ["9988888777766655555444444333332222111110"], "expected": 34, "category": "sorted_desc", "small": false},
+    {"input": ["1198988210201208999811112101811088881019"], "expected": 96, "category": "edge_chars", "small": false},
+    {"input": ["513772006710525591857228413"], "expected": 0, "category": "random_a", "small": false},
+    {"input": ["79991527210254677646989461610677134536957134738734614210443620536810329628108"], "expected": 64, "category": "random_b", "small": false},
+    {"input": ["1038431531511031579995885548143986203364757729788996631622932268366357828729379919892062818686432209"], "expected": 768, "category": "max_random", "small": false},
+    {"input": ["4920220920991092099999102022099101092109999911101091021109110201010920102092209122012011011022020109"], "expected": 8, "category": "max_edge_chars", "small": false},
+    {"input": ["6387915220638791522063879152106387915210638791522063879152106387915210638791521063879152106387915220"], "expected": 1024, "category": "max_worst_case", "small": false},
+    {"input": ["1076678258159073481860161428353958879247"], "expected": 0, "category": "random_c", "small": false},
+    {"input": ["111111111111111111111111111111111111111111111"], "expected": 1836311903, "category": "boundary_answer", "small": false},
+    {"input": ["281110101210202126112712201028311261128102121113272728113"], "expected": 113400, "category": "anti_greedy", "small": false}
+  ],
+  "reference_solutions": {
+    "python": "class Solution:\n    def count_readings(self, s: str) -> int:\n        prev, cur = 1, 1 if s[0] != \"0\" else 0\n        for i in range(1, len(s)):\n            nxt = cur if s[i] != \"0\" else 0\n            two = int(s[i - 1:i + 1])\n            if s[i - 1] != \"0\" and two <= 26:\n                nxt += prev\n            prev, cur = cur, nxt\n        return cur\n",
+    "java": "class Solution {\n    public int countReadings(String s) {\n        int prev = 1, cur = s.charAt(0) != '0' ? 1 : 0;\n        for (int i = 1; i < s.length(); i++) {\n            int nxt = s.charAt(i) != '0' ? cur : 0;\n            int two = (s.charAt(i - 1) - '0') * 10 + (s.charAt(i) - '0');\n            if (s.charAt(i - 1) != '0' && two <= 26) nxt += prev;\n            prev = cur;\n            cur = nxt;\n        }\n        return cur;\n    }\n}\n",
+    "cpp": "#include <string>\nclass Solution {\npublic:\n    int countReadings(std::string s) {\n        long long prev = 1, cur = s[0] != '0' ? 1 : 0;\n        for (size_t i = 1; i < s.size(); ++i) {\n            long long nxt = s[i] != '0' ? cur : 0;\n            int two = (s[i - 1] - '0') * 10 + (s[i] - '0');\n            if (s[i - 1] != '0' && two <= 26) nxt += prev;\n            prev = cur;\n            cur = nxt;\n        }\n        return (int)cur;\n    }\n};\n"
+  },
+  "brute_force": {
+    "language": "python",
+    "source": "class Solution:\n    def count_readings(self, s):\n        # Enumerate every split into pieces of one or two digits.\n        count, stack = 0, [0]\n        while stack:\n            i = stack.pop()\n            if i == len(s):\n                count += 1\n                continue\n            if s[i] != \"0\":\n                stack.append(i + 1)\n                if i + 1 < len(s) and 10 <= int(s[i:i + 2]) <= 26:\n                    stack.append(i + 2)\n        return count\n",
+    "generated_inputs": [
+      ["12021"],
+      ["212"],
+      ["2"],
+      ["1"],
+      ["1022"],
+      ["1210"],
+      ["11121"],
+      ["20122"],
+      ["2202212"],
+      ["112202122"],
+      ["22"],
+      ["81122121"],
+      ["1120"],
+      ["0"],
+      ["20"],
+      ["1212110"],
+      ["110"],
+      ["220020"],
+      ["1001"],
+      ["1121021"],
+      ["101210"],
+      ["2220"],
+      ["102"],
+      ["20121"],
+      ["21220121"],
+      ["2222212"],
+      ["2201212"],
+      ["01220001"],
+      ["21110"],
+      ["2111"],
+      ["120"],
+      ["101121201"],
+      ["210000002"],
+      ["211"],
+      ["20101"],
+      ["011212"],
+      ["102202212"],
+      ["521211101"],
+      ["121"],
+      ["10111220"],
+      ["10101"],
+      ["221101220"],
+      ["0222212"],
+      ["210"],
+      ["101"],
+      ["722"],
+      ["322102"],
+      ["91122121"],
+      ["121120"],
+      ["2222102"]
+    ]
+  },
+  "wrong_solutions": [
+    {
+      "label": "codes-up-to-99",
+      "language": "python",
+      "source": "class Solution:\n    def count_readings(self, s):\n        # Accepts any two-digit code without a leading zero, not just 10..26.\n        prev, cur = 1, 1 if s[0] != \"0\" else 0\n        for i in range(1, len(s)):\n            nxt = cur if s[i] != \"0\" else 0\n            if s[i - 1] != \"0\":\n                nxt += prev\n            prev, cur = cur, nxt\n        return cur\n"
+    },
+    {
+      "label": "too-slow",
+      "language": "python",
+      "source": "class Solution:\n    def count_readings(self, s):\n        # Naive: plain recursion with no memo, one call per reading (exponential).\n        def ways(i):\n            if i == len(s):\n                return 1\n            if s[i] == \"0\":\n                return 0\n            total = ways(i + 1)\n            if i + 1 < len(s) and int(s[i:i + 2]) <= 26:\n                total += ways(i + 2)\n            return total\n        return ways(0)\n"
+    },
+    {
+      "label": "zero-is-a-letter",
+      "language": "python",
+      "source": "class Solution:\n    def count_readings(self, s):\n        # Treats \"0\" as readable on its own and ignores leading-zero codes.\n        prev, cur = 1, 1\n        for i in range(1, len(s)):\n            nxt = cur\n            if int(s[i - 1:i + 1]) <= 26:\n                nxt += prev\n            prev, cur = cur, nxt\n        return cur\n"
+    }
+  ]
+}
