@@ -16,7 +16,7 @@ DEFAULT_EXECUTION_LIMITS: dict[str, float | int | bool] = {
     "cpu_time_limit": 2.0,
     "wall_time_limit": 15.0,
     "memory_limit_kb": 256_000,
-    "max_file_size_kb": 64,
+    "max_file_size_kb": 4096,
     "max_processes_and_or_threads": 60,
     "enable_network": False,
 }

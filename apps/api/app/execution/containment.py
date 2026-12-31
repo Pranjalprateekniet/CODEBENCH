@@ -66,7 +66,7 @@ PROBES: tuple[ProbeSpec, ...] = (
         name="file_flood",
         source_code=(
             "with open('flood.bin', 'wb') as f:\n"
-            "    f.write(b'x' * 200000)\nprint('WROTE_ALL')"
+            "    f.write(b'x' * 5000000)\nprint('WROTE_ALL')"
         ),
         forbidden_marker="WROTE_ALL",
     ),

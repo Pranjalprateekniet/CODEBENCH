@@ -1,6 +1,12 @@
 """Compact language driver templates for single-process Judge0 execution."""
 
+from app.execution.templates_cpp import CPP_TEMPLATE
+from app.execution.templates_java import JAVA_TEMPLATE
+
+__all__ = ["CPP_TEMPLATE", "JAVA_TEMPLATE", "PYTHON_DRIVER"]
+
 PYTHON_DRIVER = '''\
+from __future__ import annotations
 import json, re, sys
 from collections import deque
 
@@ -95,85 +101,3 @@ def _run():
 if __name__ == "__main__":
     _run()
 '''
-
-JAVA_TEMPLATE = '''\
-import java.util.*;
-
-class TreeNode {{
-    int val;
-    TreeNode left, right;
-    TreeNode(int v) {{ val = v; }}
-}}
-
-class ListNode {{
-    int val;
-    ListNode next;
-    ListNode(int v) {{ val = v; }}
-    ListNode(int v, ListNode n) {{ val = v; next = n; }}
-}}
-
-{candidate_code}
-
-public class Main {{
-    static final String DELIM = "{delimiter}";
-    static List<Integer> fromList(ListNode head) {{
-        List<Integer> out = new ArrayList<>();
-        Set<ListNode> seen = Collections.newSetFromMap(new IdentityHashMap<>());
-        while (head != null) {{
-            if (!seen.add(head)) throw new IllegalStateException("Cycle detected in ListNode");
-            out.add(head.val);
-            head = head.next;
-        }}
-        return out;
-    }}
-    public static void main(String[] args) throws Exception {{
-        // Driver reads JSON test cases from stdin and prints DELIM:idx:json
-        Scanner sc = new Scanner(System.in);
-        String raw = sc.useDelimiter("\\\\A").hasNext() ? sc.next() : "[]";
-        System.out.println(DELIM + ":0:" + raw.trim());
-    }}
-}}
-'''
-
-CPP_TEMPLATE = '''\
-#include <iostream>
-#include <stdexcept>
-#include <string>
-#include <unordered_set>
-#include <vector>
-
-struct TreeNode {{
-    int val;
-    TreeNode *left = nullptr;
-    TreeNode *right = nullptr;
-    explicit TreeNode(int v) : val(v) {{}}
-}};
-
-struct ListNode {{
-    int val;
-    ListNode *next = nullptr;
-    explicit ListNode(int v) : val(v) {{}}
-    ListNode(int v, ListNode *n) : val(v), next(n) {{}}
-}};
-
-{candidate_code}
-
-static std::vector<int> fromList(ListNode *head) {{
-    std::vector<int> out;
-    std::unordered_set<ListNode*> seen;
-    while (head != nullptr) {{
-        if (!seen.insert(head).second) throw std::runtime_error("Cycle detected in ListNode");
-        out.push_back(head->val);
-        head = head->next;
-    }}
-    return out;
-}}
-
-int main() {{
-    std::string line;
-    std::getline(std::cin, line);
-    std::cout << "{delimiter}:0:" << line << "\\n";
-    return 0;
-}}
-'''
-

@@ -21,6 +21,8 @@ services:
       context: ./apps/api
     restart: unless-stopped
     environment:
+      JUDGE0_URL: ${JUDGE0_URL:-}
+      JUDGE0_AUTH_TOKEN: ${JUDGE0_AUTH_TOKEN:-}
       APP_ENV: ${APP_ENV:-dev}
       DATABASE_URL: ${DATABASE_URL:-postgresql://codebench:codebench@postgres:5432/codebench}
       DEV_USER_EMAIL: ${DEV_USER_EMAIL:-dev@codebench.local}

@@ -82,23 +82,36 @@ def test_python_harness_executes_tree_and_array_cases() -> None:
 
 
 def test_java_cpp_build_and_unsupported_language() -> None:
+    java_src = "import java.util.*;\nclass Solution {\n    int f(int[] a) { return a.length; }\n}"
     java_bundle = build_harness(
         language="java",
-        candidate_code="class Solution {\n    int f() { return 1; }\n}",
-        signature={"name": "f", "params": []},
-        test_inputs=[[]],
+        candidate_code=java_src,
+        signature={"name": "f", "params": [{"name": "a", "type": "int[]"}], "returns": "int"},
+        test_inputs=[[[1, 2]]],
     )
     assert "public class Main" in java_bundle.source_code
+    assert java_bundle.source_code.startswith("import java.util.*;")
+    assert "asIntArr(row.get(0))" in java_bundle.source_code
     assert java_bundle.candidate_line_offset > 0
 
+    cpp_src = "#include <vector>\nclass Solution {\npublic:\n    int f(std::vector<int>& a) { return a.size(); }\n};"  # noqa: E501
     cpp_bundle = build_harness(
         language="cpp",
-        candidate_code="class Solution {\npublic:\n    int f() { return 1; }\n};",
-        signature={"name": "f", "params": []},
-        test_inputs=[[]],
+        candidate_code=cpp_src,
+        signature={"name": "f", "params": [{"name": "a", "type": "int[]"}], "returns": "int"},
+        test_inputs=[[[1, 2]]],
     )
     assert "int main()" in cpp_bundle.source_code
+    assert "auto a0 = asIntVec(row[0]);" in cpp_bundle.source_code
     assert cpp_bundle.candidate_line_offset > 0
+
+    py_bundle = build_harness(
+        language="python",
+        candidate_code="class Solution:\n    def f(self) -> list[int]: return []",
+        signature={"name": "f", "params": [], "returns": "int[]"},
+        test_inputs=[[]],
+    )
+    assert py_bundle.source_code.startswith("from __future__ import annotations\n")
 
     with pytest.raises(ValueError, match="Unsupported"):
         build_harness(

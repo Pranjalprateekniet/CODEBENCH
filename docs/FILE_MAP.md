@@ -17,7 +17,9 @@
 - `apps/api/app/catalogue/schema.py` — Pydantic v2 Question JSON schema (`java`/`python`/`cpp` starter code), SHA-256 hash, and file loader.
 - `apps/api/app/execution/languages.py` — Judge0 language registry (`java`, `python`, `cpp`) and default Section 7 execution limits.
 - `apps/api/app/execution/judge0_client.py` — Thin async httpx client for Judge0 CE 1.13.1 with base64 encoding and `X-Auth-Token` auth.
-- `apps/api/app/execution/templates.py` — Compact single-process driver templates (`python`, `java`, `cpp`) with `TreeNode` helpers.
+- `apps/api/app/execution/templates.py` — Python 3.8+ single-process driver template and re-exports for Java/C++ templates.
+- `apps/api/app/execution/templates_java.py` — Single-execution Java driver template with JSON parser and `TreeNode`/`ListNode` helpers.
+- `apps/api/app/execution/templates_cpp.py` — Single-execution C++ driver template with JSON parser and `TreeNode`/`ListNode` helpers.
 - `apps/api/app/execution/harness.py` — Harness builder, canonical value serializer, delimiter output parser, and compiler line-offset mapper.
 - `apps/api/app/execution/private_tests.py` — Isolated access layer for public/private test cases and reference solutions (execution/validation only).
 - `apps/api/app/execution/verdicts.py` — Verdict mapping, output comparators (`exact`/`unordered`/`float_tolerance`), truncation, and error markers.
@@ -87,5 +89,6 @@
 - `apps/web/src/lib/useDraftAutosave.ts` — React hook for per-language draft loading, 800ms debounced autosave, and reset persistence.
 - `apps/web/src/components/TimerControls.tsx` — Start/pause/reset interview timer component (`MM:SS`).
 - `apps/web/src/components/ProblemPane.tsx` — Left split pane displaying problem statement, examples, and constraints.
-- `apps/web/src/components/ExecutionResultsPanel.tsx` — Run/Submit verdict, diff (Run only), and compile-error panel + Monaco marker helper.
+- `apps/web/src/components/ExecutionResultsPanel.tsx` — Docked `Testcase` / `Test Result` drawer with case pills, staged progress, and P2-10 isolation.
+- `apps/web/src/components/SubmitSummaryCard.tsx` — Post-submit result card with `Sample | Hidden` header, progress bar, and `"Amazing work!"` Accepted banner.
 - `apps/web/src/components/CodeEditorPane.tsx` — Right split pane with Java/Python/C++ selector, Reset, Run, Submit, Monaco markers, and `useDraftAutosave`.

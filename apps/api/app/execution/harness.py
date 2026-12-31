@@ -51,13 +51,35 @@ def deserialize_value(raw: str) -> Any:
     return parsed
 
 
-def _find_candidate_offset(rendered: str, candidate_code: str) -> int:
-    first_line = candidate_code.splitlines()[0] if candidate_code.splitlines() else ""
-    if not first_line:
-        return 0
-    for idx, line in enumerate(rendered.splitlines()):
-        if line == first_line:
-            return idx
+_JAVA_DESER = {
+    "int": "asInt", "String": "asStr", "int[]": "asIntArr",
+    "int[][]": "asInt2D", "TreeNode": "asTree", "ListNode": "asList",
+}
+_CPP_DESER = {
+    "int": "asInt", "String": "asStr", "int[]": "asIntVec",
+    "int[][]": "asInt2D", "TreeNode": "asTree", "ListNode": "asList",
+}
+
+
+def _hoist_preamble(code: str, prefix: str) -> tuple[str, str]:
+    """Hoist import/#include lines to file top while blanking them in-place for line mapping."""
+    hoisted: list[str] = []
+    body: list[str] = []
+    for line in code.rstrip().splitlines():
+        if line.lstrip().startswith(prefix):
+            hoisted.append(line.strip())
+            body.append("")
+        else:
+            body.append(line)
+    return ("\n".join(dict.fromkeys(hoisted)) + "\n") if hoisted else "", "\n".join(body)
+
+
+def _find_candidate_offset(rendered: str, candidate_body: str) -> int:
+    for line in candidate_body.splitlines():
+        if line.strip():
+            for idx, rline in enumerate(rendered.splitlines()):
+                if rline == line:
+                    return idx
     return 0
 
 
@@ -86,31 +108,34 @@ def build_harness(
     method_name = str(signature.get("name", "solve"))
 
     if spec.id == "python":
+        body = candidate_code.rstrip()
         rendered = PYTHON_DRIVER.format(
-            candidate_code=candidate_code.rstrip(),
-            tree_param_indices=sorted(tree_indices),
-            list_param_indices=sorted(list_indices),
-            method_name=method_name,
-            returns_tree=returns_tree,
-            returns_list=returns_list,
-            delimiter=delimiter,
+            candidate_code=body, tree_param_indices=sorted(tree_indices),
+            list_param_indices=sorted(list_indices), method_name=method_name,
+            returns_tree=returns_tree, returns_list=returns_list, delimiter=delimiter,
         )
     elif spec.id == "java":
+        hoisted, body = _hoist_preamble(candidate_code, "import ")
+        args = ", ".join(f"{_JAVA_DESER.get(p.get('type', ''), 'asInt')}(row.get({i}))" for i, p in enumerate(params))  # noqa: E501
         rendered = JAVA_TEMPLATE.format(
-            candidate_code=candidate_code.rstrip(),
-            delimiter=delimiter,
+            hoisted_imports=hoisted, candidate_code=body, delimiter=delimiter,
+            call_expr=f"sol.{method_name}({args})",
         )
     else:
+        hoisted, body = _hoist_preamble(candidate_code, "#include")
+        bindings = "; ".join(f"auto a{i} = {_CPP_DESER.get(p.get('type', ''), 'asInt')}(row[{i}])" for i, p in enumerate(params))  # noqa: E501
+        arg_names = ", ".join(f"a{i}" for i in range(len(params)))
         rendered = CPP_TEMPLATE.format(
-            candidate_code=candidate_code.rstrip(),
-            delimiter=delimiter,
+            hoisted_includes=hoisted, candidate_code=body, delimiter=delimiter,
+            arg_bindings=f"{bindings};" if bindings else "", method_name=method_name,
+            arg_names=arg_names,
         )
 
     serialized_cases = [
         [v.values if isinstance(v, TreeNodeData) else v for v in case]
         for case in test_inputs
     ]
-    offset = _find_candidate_offset(rendered, candidate_code)
+    offset = _find_candidate_offset(rendered, body)
     line_count = max(1, len(candidate_code.splitlines()))
     return HarnessBundle(
         language=spec.id,

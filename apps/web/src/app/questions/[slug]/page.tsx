@@ -111,7 +111,11 @@ export default function QuestionWorkspacePage() {
           />
 
           <section className="h-full min-w-[360px] flex-1 overflow-hidden">
-            <CodeEditorPane slug={question.slug} starterCode={question.starter_code} />
+            <CodeEditorPane
+              slug={question.slug}
+              starterCode={question.starter_code}
+              examples={question.examples}
+            />
           </section>
         </div>
       )}

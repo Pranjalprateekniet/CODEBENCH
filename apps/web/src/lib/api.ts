@@ -111,22 +111,34 @@ export interface SubmitResponse {
   compile_error?: string | null; error_markers: ErrorMarker[];
 }
 
-export const runCode = (slug: string, language: LanguageId, sourceCode: string) =>
-  executeAndPoll<RunResponse>("/api/code/run", slug, language, sourceCode);
+export const runCode = (
+  slug: string,
+  language: LanguageId,
+  sourceCode: string,
+  onStatus?: (status: JobStatus) => void,
+) => executeAndPoll<RunResponse>("/api/code/run", slug, language, sourceCode, onStatus);
 
-export const submitCode = (slug: string, language: LanguageId, sourceCode: string) =>
-  executeAndPoll<SubmitResponse>("/api/code/submit", slug, language, sourceCode);
+export const submitCode = (
+  slug: string,
+  language: LanguageId,
+  sourceCode: string,
+  onStatus?: (status: JobStatus) => void,
+) => executeAndPoll<SubmitResponse>("/api/code/submit", slug, language, sourceCode, onStatus);
 
-type JobStatus = "queued" | "running" | "completed" | "failed";
+export type JobStatus = "queued" | "running" | "completed" | "failed";
 interface JobAcceptedResponse { job_id: string; status: JobStatus; mode: "run" | "submit" }
 interface JobStatusResponse<T> {
   job_id: string; status: JobStatus; mode: "run" | "submit";
   result?: T | null; error?: string | null;
 }
 
-async function pollExecutionJob<T>(jobId: string): Promise<T> {
+async function pollExecutionJob<T>(
+  jobId: string,
+  onStatus?: (status: JobStatus) => void,
+): Promise<T> {
   for (let i = 0; i < 120; i += 1) {
     const job = await getJson<JobStatusResponse<T>>(`/api/code/jobs/${encodeURIComponent(jobId)}`);
+    onStatus?.(job.status);
     if (job.status === "completed" && job.result) return job.result;
     if (job.status === "failed") throw new Error(job.error || "Execution failed");
     await new Promise((resolve) => setTimeout(resolve, 250));
@@ -139,6 +151,7 @@ async function executeAndPoll<T>(
   slug: string,
   language: LanguageId,
   sourceCode: string,
+  onStatus?: (status: JobStatus) => void,
 ): Promise<T> {
   const res = await fetch(`${API_BASE}${path}`, {
     method: "POST",
@@ -155,6 +168,7 @@ async function executeAndPoll<T>(
     throw new Error(`API ${res.status}: ${detail}`);
   }
   const accepted = (await res.json()) as JobAcceptedResponse;
-  return pollExecutionJob<T>(accepted.job_id);
+  onStatus?.(accepted.status);
+  return pollExecutionJob<T>(accepted.job_id, onStatus);
 }
 

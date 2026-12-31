@@ -102,7 +102,9 @@ def make_judge0_backend(
             test_inputs=inputs,
         )
         limits = dict(DEFAULT_EXECUTION_LIMITS)
-        limits["cpu_time_limit"] = timeout_sec
+        limits["cpu_time_limit"] = min(
+            timeout_sec, float(DEFAULT_EXECUTION_LIMITS["cpu_time_limit"])
+        )
         try:
             token = await client.create_submission(
                 language_id=spec.judge0_id,
