@@ -102,6 +102,8 @@ def test_java_cpp_build_and_unsupported_language() -> None:
         test_inputs=[[[1, 2]]],
     )
     assert "int main()" in cpp_bundle.source_code
+    assert "#include <iomanip>" in cpp_bundle.source_code
+    assert "setprecision(17)" in cpp_bundle.source_code
     assert "auto a0 = asIntVec(row[0]);" in cpp_bundle.source_code
     assert cpp_bundle.candidate_line_offset > 0
 
