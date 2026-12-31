@@ -2,8 +2,8 @@
 
 from shapes.registry import Int, LinkedList
 
-N = 5 * 10**4
-MAX_N = 5000  # input and output are both lists; max_worst_case still uses 5 * 10**4
+N = 10**5
+MAX_N = 5000  # input and output are both lists; max_worst_case still uses 10**5
 COMPARATOR = "exact"
 PRIMARY = "head"
 PARAMS = {"head": LinkedList(Int(1, 1000), length=(1, N), max_n=MAX_N)}

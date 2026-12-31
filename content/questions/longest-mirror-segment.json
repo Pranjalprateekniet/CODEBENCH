@@ -5,7 +5,7 @@
   "difficulty": "medium",
   "topics": ["strings", "two-pointers", "dynamic-programming"],
   "statement_md": "A text restorer looks for the longest unbroken stretch of a manuscript line that reads the same forwards and backwards. Given a lowercase string `s`, find its longest contiguous substring that is a palindrome.\n\nIf several palindromic substrings share the greatest length, return the one that starts earliest (smallest starting index).",
-  "constraints_md": "- `1 <= s.length <= 1000`\n- `s` contains only lowercase English letters",
+  "constraints_md": "- `1 <= s.length <= 1500`\n- `s` contains only lowercase English letters",
   "examples": [
     {
       "input": "s = \"racecars\"",

@@ -9,7 +9,6 @@ PRIMARY = "root"
 PARAMS = {"root": BinaryTree(Int(-100, 100), nodes=(1, N))}
 SKIP = {
     "no_answer": "every tree has a longest route (0 for a single node)",
-    "boundary_answer": "covered by the skewed slots: a path of n nodes gives n - 1",
 }
 
 
@@ -22,6 +21,11 @@ def is_small(args):
 
 
 def special(category, rng):
+    if category == "boundary_answer":
+        # A full 10**4-node zigzag path: the answer is n - 1, and measuring both subtree
+        # heights afresh at every node is quadratic.
+        left, right = path_structure(N, rng, "zigzag")
+        return [serialize([rng.randint(-100, 100) for _ in range(N)], left, right)]
     if category == "anti_greedy":
         # The root has one short arm; below the other arm sits a node with two long
         # branches. The longest route stays under the root, so heights at the root lie.

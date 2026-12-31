@@ -5,7 +5,7 @@
   "difficulty": "easy",
   "topics": ["greedy", "arrays"],
   "statement_md": "A nursery has a single row of plots. `plots[i]` is `1` if plot `i` already holds a sapling and `0` if it is empty. Saplings need room: no two saplings may ever stand in neighbouring plots, and the current row already obeys this rule.\n\nDecide whether `n` new saplings can be planted in empty plots without breaking the rule. Return `true` if they can, otherwise `false`.",
-  "constraints_md": "- `1 <= plots.length <= 2 * 10^4`\n- `plots[i]` is `0` or `1`\n- no two adjacent plots are both `1`\n- `0 <= n <= plots.length`",
+  "constraints_md": "- `1 <= plots.length <= 5 * 10^4`\n- `plots[i]` is `0` or `1`\n- no two adjacent plots are both `1`\n- `0 <= n <= plots.length`",
   "examples": [
     {
       "input": "plots = [1, 0, 0, 0, 0, 1], n = 1",

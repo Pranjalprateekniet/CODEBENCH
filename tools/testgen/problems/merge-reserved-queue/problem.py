@@ -4,8 +4,8 @@ engine's value patterns survive but every input meets the guarantees."""
 
 from shapes.registry import Array, Int
 
-M, V = 10**4, 10**5
-MAX_N = 3000  # input and output are both arrays; specials still use m, n = 10**4
+M, V = 25000, 10**5
+MAX_N = 3000  # input and output are both arrays; anti_greedy still uses m = n = 25000
 COMPARATOR = "exact"
 PRIMARY = "first"
 PARAMS = {
@@ -46,8 +46,8 @@ def repair(args, rng):
 
 def special(category, rng):
     if category == "boundary_answer":
-        # first holds no real tickets at all; second is at full length.
-        return layout([], [rng.randint(-V, V) for _ in range(M)])
+        # first holds no real tickets at all, only placeholders.
+        return layout([], [rng.randint(-V, V) for _ in range(M // 5)])
     if category == "anti_greedy":
         # Full size, and every ticket in second is smaller than every real ticket in
         # first: merging from the front overwrites first's tickets before they are read,

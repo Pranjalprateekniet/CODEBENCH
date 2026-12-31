@@ -2,8 +2,8 @@
 
 from shapes.registry import Array, Int
 
-N = 2 * 10**4
-MAX_N = 5000  # input and output are both arrays; max_worst_case still uses n = 2 * 10**4
+N = 5 * 10**4
+MAX_N = 5000  # input and output are both arrays; max_worst_case still uses n = 5 * 10**4
 COMPARATOR = "exact"
 PRIMARY = "dials"
 PARAMS = {"dials": Array(Int(0, 100, small=(0, 4)), length=(1, N), max_n=MAX_N)}

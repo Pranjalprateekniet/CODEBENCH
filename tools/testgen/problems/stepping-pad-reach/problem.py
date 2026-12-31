@@ -4,10 +4,10 @@ dead ends, giving a mix of reachable and blocked rows."""
 
 from shapes.registry import Array, Int
 
-N, V = 2 * 10**4, 10**5
-MAX_N = 5000  # keeps the bundle small; max_worst_case and specials still use 2 * 10**4
+N, V = 5 * 10**4, 10**5
+MAX_N = 5000  # keeps the bundle small; max_worst_case and specials still use 5 * 10**4
 # Share of inputs repair() rescales; chosen so the 14 answers split 7 true / 7 false.
-SHRINK_SHARE = 0.7
+SHRINK_SHARE = 0.5
 COMPARATOR = "exact"
 PRIMARY = "pads"
 PARAMS = {"pads": Array(Int(0, V, small=(0, 3)), length=(1, N), max_n=MAX_N)}

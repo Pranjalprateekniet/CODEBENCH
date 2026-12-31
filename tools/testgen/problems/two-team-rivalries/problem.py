@@ -4,9 +4,9 @@ keeps only edges between two random teams (always bipartite)."""
 
 from shapes.registry import Int, Ragged
 
-N, E = 2000, 10**4
+N, E = 5000, 25000  # big enough that a fresh search per player times out clearly
 # Share of inputs repair() makes bipartite; tuned so the 14 answers split 7 / 7.
-TEAM_SHARE = 0.4
+TEAM_SHARE = 0.5
 COMPARATOR = "exact"
 PRIMARY = "graph"
 PARAMS = {"graph": Ragged(Int(0, N - 1), rows=(1, N), total=(0, 2 * E))}
@@ -47,7 +47,7 @@ def repair(args, rng):
 
 def special(category, rng):
     if category == "boundary_answer":
-        # 2000 players, one connected bipartite league with many rivalries: a fresh
+        # 5000 players, one connected bipartite league with many rivalries: a fresh
         # search from every player costs n * (n + edges).
         team = list(range(N))
         rng.shuffle(team)

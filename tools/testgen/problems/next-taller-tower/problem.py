@@ -4,8 +4,8 @@ queries from them."""
 
 from shapes.registry import Array, Int
 
-N, V = 2 * 10**4, 10**5
-MAX_N = 5000  # keeps the bundle small; max_worst_case and specials still use 2 * 10**4
+N, V = 4 * 10**4, 10**5
+MAX_N = 5000  # keeps the bundle small; max_worst_case and specials still use 4 * 10**4
 COMPARATOR = "exact"
 PRIMARY = "towers"
 PARAMS = {

@@ -5,7 +5,7 @@
   "difficulty": "medium",
   "topics": ["greedy", "arrays"],
   "statement_md": "A frog stands on the first of a row of lily pads. The number on pad `i`, `pads[i]`, is the longest hop the frog can make from that pad: it may hop forward by any whole number of pads from `1` up to `pads[i]` (a pad marked `0` is a dead end).\n\nReturn `true` if the frog can reach the last pad, otherwise `false`.",
-  "constraints_md": "- `1 <= pads.length <= 2 * 10^4`\n- `0 <= pads[i] <= 10^5`",
+  "constraints_md": "- `1 <= pads.length <= 5 * 10^4`\n- `0 <= pads[i] <= 10^5`",
   "examples": [
     {
       "input": "pads = [2, 0, 3, 0, 1]",

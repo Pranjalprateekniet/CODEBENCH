@@ -3,7 +3,7 @@ so answers are not all one or two letters long."""
 
 from shapes.registry import LOWERCASE, Str
 
-N = 1000
+N = 1500  # large enough that cubic checking times out with a clear margin
 COMPARATOR = "exact"
 PRIMARY = "s"
 # Mid-size slots use length 100 so the O(n^2) reference stays well inside 2.5 s.
@@ -29,10 +29,9 @@ def repair(args, rng):
 
 def special(category, rng):
     if category == "boundary_answer":
-        # The whole full-length string is a palindrome: all "a" around one other letter,
-        # so every substring check runs long (cubic checking times out).
-        mid = rng.choice(LOWERCASE[1:])
-        return ["a" * (N // 2) + mid + "a" * (N // 2 - 1)]
+        # All "a" at full length: the whole string is the answer, and every substring is
+        # a palindrome, so checking each one in full is cubic.
+        return ["a" * N]
     if category == "anti_greedy":
         # A block and its reverse far apart: the string and its reverse share a long
         # substring that is not a palindrome. The true answer is a short one, and two

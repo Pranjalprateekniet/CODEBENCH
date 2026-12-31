@@ -5,7 +5,7 @@
   "difficulty": "easy",
   "topics": ["two-pointers", "arrays", "sorting"],
   "statement_md": "A box office keeps two waiting lists of ticket numbers, each sorted in non-decreasing order. The first list was allocated with room to spare: `first` has length `m + n`, its first `m` entries are real ticket numbers, and its last `n` entries are placeholder `0`s that mean nothing. The second list, `second`, holds exactly `n` ticket numbers.\n\nReturn a single list of all `m + n` real ticket numbers in non-decreasing order. (A classic version of this task fills `first` in place; here you return the result.)",
-  "constraints_md": "- `0 <= m, n <= 10^4`\n- `1 <= m + n`\n- `first.length == m + n` and `second.length == n`\n- `-10^5 <= first[i], second[j] <= 10^5`\n- `first[0..m-1]` and `second` are sorted in non-decreasing order; `first[m..]` are all `0`",
+  "constraints_md": "- `0 <= m, n <= 2.5 * 10^4`\n- `1 <= m + n`\n- `first.length == m + n` and `second.length == n`\n- `-10^5 <= first[i], second[j] <= 10^5`\n- `first[0..m-1]` and `second` are sorted in non-decreasing order; `first[m..]` are all `0`",
   "examples": [
     {
       "input": "first = [1, 4, 7, 0, 0], m = 3, second = [2, 5], n = 2",

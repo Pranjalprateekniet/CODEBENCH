@@ -5,7 +5,7 @@
   "difficulty": "medium",
   "topics": ["linked-list", "two-pointers"],
   "statement_md": "A queue of guests is a singly linked list `L0 -> L1 -> ... -> Ln`. For a photo, the host interleaves the line from both ends: first guest, last guest, second guest, second-to-last guest, and so on, giving `L0 -> Ln -> L1 -> Ln-1 -> L2 -> ...`.\n\nRelink the nodes into this order (do not change any node's value) and return the head. (A classic version of this task works in place and returns nothing; here you return the head.)",
-  "constraints_md": "- `1 <= number of nodes <= 5 * 10^4`\n- `1 <= node.val <= 1000`",
+  "constraints_md": "- `1 <= number of nodes <= 10^5`\n- `1 <= node.val <= 1000`",
   "examples": [
     {
       "input": "head = [1, 2, 3, 4, 5]",

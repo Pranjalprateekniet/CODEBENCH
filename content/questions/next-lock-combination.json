@@ -5,7 +5,7 @@
   "difficulty": "medium",
   "topics": ["arrays", "two-pointers"],
   "statement_md": "A puzzle lock cycles through every arrangement of its dials in dictionary order. The dials show `dials`, a list of numbers (repeats allowed). Arrangements are compared position by position from the left, so `[1, 3, 2]` comes before `[2, 1, 3]`.\n\nReturn the arrangement of the same numbers that comes right after `dials` in this order. If `dials` is already the last arrangement (non-increasing), wrap around to the first one (non-decreasing). (A classic version of this task works in place; here you return the result.)",
-  "constraints_md": "- `1 <= dials.length <= 2 * 10^4`\n- `0 <= dials[i] <= 100`",
+  "constraints_md": "- `1 <= dials.length <= 5 * 10^4`\n- `0 <= dials[i] <= 100`",
   "examples": [
     {
       "input": "dials = [1, 3, 2]",

@@ -5,7 +5,7 @@
   "difficulty": "medium",
   "topics": ["graphs", "union-find"],
   "statement_md": "A company has `n` offices, numbered `0` to `n - 1`, joined by network cables: `cables[i] = [a, b]` connects offices `a` and `b` in both directions. Offices can reach each other through chains of cables. A technician may unplug any cable and plug it in between any two offices; each such move counts as one operation.\n\nReturn the fewest operations needed so every office can reach every other, or `-1` if there are not enough cables.",
-  "constraints_md": "- `1 <= n <= 10^4`\n- `0 <= cables.length <= 2 * 10^4`\n- `cables[i].length == 2`, `0 <= a, b < n`, `a != b`\n- no pair of offices is joined by more than one cable",
+  "constraints_md": "- `1 <= n <= 2 * 10^4`\n- `0 <= cables.length <= 2 * 10^4`\n- `cables[i].length == 2`, `0 <= a, b < n`, `a != b`\n- no pair of offices is joined by more than one cable",
   "examples": [
     {
       "input": "n = 4, cables = [[0, 1], [0, 2], [1, 2]]",

@@ -4,10 +4,10 @@ the answers are true."""
 
 from shapes.registry import Array, Int
 
-N = 2 * 10**4
-MAX_N = 5000  # keeps the bundle small; max_worst_case and specials still use 2 * 10**4
+N = 5 * 10**4
+MAX_N = 5000  # keeps the bundle small; max_worst_case and specials still use 5 * 10**4
 # Share of inputs whose n fits; chosen so the 14 answers split 7 true / 7 false.
-TRUE_SHARE = 0.4
+TRUE_SHARE = 0.55
 COMPARATOR = "exact"
 PRIMARY = "plots"
 PARAMS = {"plots": Array(Int(0, 1), length=(1, N), max_n=MAX_N), "n": Int(0, N)}
