@@ -6,6 +6,7 @@ it to SHAPES and nothing else changes.
 
 from shapes.arrays import Array, Matrix, Permutation
 from shapes.graphs import EdgeList, Grid
+from shapes.intervals import Intervals
 from shapes.lists import LinkedList
 from shapes.ordered import Rotated, SortedDistinct
 from shapes.scalars import LOWERCASE, PRINTABLE_ASCII, Bool, Double, Int, Str
@@ -21,7 +22,7 @@ SHAPES = {
     cls.__name__: cls
     for cls in (
         Int, Bool, Double, Str, Array, Permutation, SortedDistinct, Rotated, Matrix,
-        BinaryTree, Bst, LinkedList, EdgeList, Grid,
+        BinaryTree, Bst, LinkedList, EdgeList, Grid, Intervals,
     )
 }
 

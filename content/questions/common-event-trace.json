@@ -1,0 +1,39 @@
+{
+  "slug": "common-event-trace",
+  "version": 1,
+  "title": "Common Event Trace",
+  "difficulty": "medium",
+  "topics": ["dynamic-programming", "strings"],
+  "statement_md": "Two servers each record their activity as a string of lowercase letters, one letter per event. To line the logs up, you want the longest trace of events that both servers went through in the same order, though not necessarily back to back.\n\nFormally, a trace of a log is what remains after deleting any number of its letters (possibly none) without reordering the rest. Return the length of the longest string that is a trace of both `first` and `second`. If they have no letter in common, return `0`.",
+  "constraints_md": "- `1 <= first.length, second.length <= 500`\n- `first` and `second` contain only lowercase English letters",
+  "examples": [
+    {
+      "input": "first = \"growth\", second = \"throw\"",
+      "output": "3",
+      "explanation": "\"row\" appears in order in both logs; no longer shared trace exists."
+    },
+    {
+      "input": "first = \"aaaa\", second = \"aa\"",
+      "output": "2"
+    },
+    {
+      "input": "first = \"xyz\", second = \"abc\"",
+      "output": "0"
+    }
+  ],
+  "starter_code": {
+    "java": "class Solution {\n    public int commonTraceLength(String first, String second) {\n        return 0;\n    }\n}\n",
+    "python": "class Solution:\n    def common_trace_length(self, first: str, second: str) -> int:\n        return 0\n",
+    "cpp": "#include <string>\n\nclass Solution {\npublic:\n    int commonTraceLength(std::string first, std::string second) {\n        return 0;\n    }\n};\n"
+  },
+  "signature": {
+    "name": "commonTraceLength",
+    "params": [
+      {"name": "first", "type": "String"},
+      {"name": "second", "type": "String"}
+    ],
+    "returns": "int"
+  },
+  "limits": {"time_ms": 2000, "memory_kb": 262144},
+  "source_metadata": {"name": "CodeBench Original", "licence": "original", "confidence": 1.0}
+}

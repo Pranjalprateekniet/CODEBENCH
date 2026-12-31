@@ -1,0 +1,116 @@
+{
+  "slug": "common-event-trace",
+  "signature": {
+    "name": "commonTraceLength",
+    "params": [
+      {"name": "first", "type": "String"},
+      {"name": "second", "type": "String"}
+    ],
+    "returns": "int"
+  },
+  "comparator": "exact",
+  "public_cases": [
+    {"input": ["growth", "throw"], "expected": 3, "category": "example", "small": true},
+    {"input": ["aaaa", "aa"], "expected": 2, "category": "example", "small": true},
+    {"input": ["xyz", "abc"], "expected": 0, "category": "example", "small": true}
+  ],
+  "private_cases": [
+    {"input": ["t", "zzqnkysntkmvqxcadhovdftvqfjjfppfywmshcyerhvcejhrdfahuaniirbltub"], "expected": 1, "category": "min", "small": false},
+    {"input": ["cbaacc", "cabbcabc"], "expected": 4, "category": "small_nontrivial", "small": true},
+    {"input": ["ssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssss", "zqzy"], "expected": 0, "category": "all_equal", "small": false},
+    {"input": ["aaaabbbbccdeeeeeefffgggggghhhhiiijjjjjjjjkllllmmmmmnnooooppppqqqqrrrrrssstttttttuuvvvwwwxxxxxxyyyyzz", "njvzbtsdnnzeqronolquwuyyibkzejiyxfibaxhtizcaewkjpvoqzjkmmvwerjidrtuntpxrlijeyttojvxdftlg"], "expected": 20, "category": "sorted_asc", "small": false},
+    {"input": ["zzzzyyyyyyxxxxwwvvvvutttssssssssrrrrrqpppooonnnnnmmmmmmlllkkjjiiihhhgggggfffffffffeeeeddddddccbbbaaa", "hfxpbfudeimnsotmht"], "expected": 6, "category": "sorted_desc", "small": false},
+    {"input": ["ayyzayaybzbyaabbybbbybybyazbyayzazaayyyzzayyzbabayazazbbayyaybzyzbzbbayzbzaazaazzybybzyayzabzaayzyyb", "vsfmbtwooywyxxqthhttbgvptwfhzqdpulbcamzfxtailhwanelnfmzyjpccqlrqbblkqypiytcrmhorsbqsztbdir"], "expected": 19, "category": "edge_chars", "small": false},
+    {"input": ["nyeziujylz", "cgoikwfzuycvkqyrezsxwnbpkzpzyhvbzmyzuwpsmxftlxlyvloqwazlxgdxqvuaqn"], "expected": 7, "category": "random_a", "small": false},
+    {"input": ["fxwaivclisjyrhlawhkgroonrxomwdmedcyeqrkksdfayqaafvydwkufosaoxyxtcnpaepwrsvodphjgivoknehqxhsftxrzrptcbmhxszmymzhivszmvvgjivlrnhzwxtaprhovhnjjwdjebeyggszhebzqryhvuzgmlrdifppckhtagpkfneauggdfxftczofhqkbayeunerdggyzjiplgcuruksefeywaqouueybqxnwskahijydpowppkzlrbzyvbcnpgyudipjnnebsflpqwhwnfbirlnewvetvywymmhwfscuvxgzzmidgtgpudelxsyrplqkqttvjvybpnbfhnmfcgyytdwuxpvxogyebsnwvsqxcfjufsszozbsxnfgzdyplnorwimyzvquzvyqfifrlkowwyuqyaooeypmknrcsokczkbfribaqfshwwongcflmgdooqhyeluwamyfdejxftzuuahlmkylygzrpv", "gxasxwdgtgowbjqhyfwubjvvvjlfkp"], "expected": 29, "category": "random_b", "small": false},
+    {"input": ["zbjnwymuwrugjwcldnhcvlvnodfjqqofbolvnustdisrabkfdiyfadeqotjnnohktrlroiqpzwkpqcrtavbfgtdyaxqeuxliqpafxgubcxwjsxcddlljthlsdthygdqegonoztvlcqsvmlztxtqdzbwafzsgzryovyqrnjdabklqinsecjcvnykhgpupeysyhsqpdoxwdrwpgclzcyqaubimizetnoevbxqkbvqgzsemyaihaasdpkfutgudbsecimzakchodipzrzkpnwewptmzcfzngwsporupczdiorsaluzomabifvvnyfnymoaeszqagekgelnzlaggwxxsfaeevxawapoaqwtdakugewmemexuzmkecvetvhwiiqqhidbkkctojuiptwkmlnzcdgomvbswsdpssyygprglxlxaiytelygjfakpviyjnwytiulcxmwktzyktgkazyqteigaacaroktvljpztoesjxsqlntqqmhs", "vhnwxmwhghikyksxqwtsomvstshmikotnhsmdrvvhoqtpydpbejuawlfzikruoxgtxpxcdxgxxqf"], "expected": 54, "category": "max_random", "small": false},
+    {"input": ["aazzzzazazazazzzzaaaaazaaazazzazaaaaazazzzaaaazzzzaaaaazzaazazaaaazzzaaaazazaaaaazaazazzaazzzzzzazzzazaaaazaazaazazaazazazazaaazzazzzazazzaazzazzzazazaaaazzzzazazaazzzzzazaaazzzzaazazzzazzzaazazzzzaazazaazazzazzzzaazzazzzzaazzzzzazaazaaazazzazzazaaaazazaaaaaazzazaaaazzaaaazazzaaazzazzzaazazzazzazaaazaazazaaaaaazaazzaazzzzzazzzazzazzzzazazazaazzzzazzaazzazzaazazaaazazazaaazzzzazaazzazazzzaaaazzaaaazazzzzzaazzazzazzazzazazazazzzzzazzazzzzazaazzazzazzazzzazazzazzzaaazaazaazzzazaaaaazzaaaazzazazazaa", "xzlnfziilrmmlfzrsbebdyviwjroiageijrvhuabtfccgmbzqnxwdnafhoajaqjpd"], "expected": 9, "category": "max_edge_chars", "small": false},
+    {"input": ["qrcenjxlsfkdwmtzpahgyvoiubqrcenjxlsfkdwmtzpahgyvoiubqrcenjxlsfkdwmtzpahgyvoiubqrcenjxlsfkdwmtzpahgyvoiubqrcenjxlsfkdwmtzpahgyvoiubqrcenjxlsfkdwmtzpahgyvoiubqrcenjxlsfkdwmtzpahgyvoiubqrcenjxlsfkdwmtzpahgyvoiubqrcenjxlsfkdwmtzpahgyvoiubqrcenjxlsfkdwmtzpahgyvoiubqrcenjxlsfkdwmtzpahgyvoiubqrcenjxlsfkdwmtzpahgyvoiubqrcenjxlsfkdwmtzpahgyvoiubqrcenjxlsfkdwmtzpahgyvoiubqrcenjxlsfkdwmtzpahgyvoiubqrcenjxlsfkdwmtzpahgyvoiubqrcenjxlsfkdwmtzpahgyvoiubqrcenjxlsfkdwmtzpahgyvoiubqrcenjxlsfkdwmtzpahgyvoiubqrcenj", "cyzptqhnngpwezbsferfulsxmryjzqdwmjdbsjnhgpnvyfhfwewibaexamwxptsecmyzj"], "expected": 51, "category": "max_worst_case", "small": false},
+    {"input": ["gecfclhfklbagcaagbedfbahegabbgfmafmdmhglahhmcgfcaigfbmfbeamieghij", "xoqnqovqzryrquqqruopnzwpoxwvnnxvnrzyxtsprqszypzryusztsrvttzzxostrzywwtuznssywuwpvxrutxvsntyypnqvqnvyqnnzzvxuwszysxzyxyvvqspvsrywsxuzrnoxzytrqzvynvwztxpooyvoryxorvswvprnysxwrwquznusntrpnwyzqvorqvpxsznxozzytvquvnnwyzotvotwunoytpuztnpovtwqnqswyxovoswvornuyyonrnzxszyyyzvzywstnxqpxzzvuorrrvxpzyxxywxyotruxsrqttrxsoyqtqysuyy"], "expected": 0, "category": "no_answer", "small": false},
+    {"input": ["imwcwhncrxkflzaeldadzctofevjfpqkfzusllngtjsnjymvcjjxkzecvmlabektbdnmtzbbvyfqhffngrqjxkzhznuhkqmofvhfmwyesxtcrcnbcwuhytgtjsarvssiicgzkwfsecrgddgjlxrxmsnendygwcdkfadmvlbfxcfaswvexdynvfnvoeghvyflrhtgrxtyvkbxgxkhykysnzkjjxbqixlqzwbjteaioevyrhrkuwwmrsnzeiyfnrfgqvnqigizeksvgqpzdrdtkkdlinlgurmlpddnxvnlnvnqjcibbsmzvziakzogvxogbnfrgzxhttzlywohcxzjifiygwcprkuuxasxuztsgaovkduxpgruejmbuqmgtlckvygwumyufkpbxitkoumygkmeuzdvlhsyzzzlvdshsuyqboocjlyfrwdvlaejumisumfrypdprmgchtvfooajfgdbhpdewlclxsnzspsiduqlxrkdpgdo", "imwcwhncrxkflzaeldadzctofevjfpqkfzusllngtjsnjymvcjjxkzecvmlabektbdnmtzbbvyfqhffngrqjxkzhznuhkqmofvhfmwyesxtcrcnbcwuhytgtjsarvssiicgzkwfsecrgddgjlxrxmsnendygwcdkfadmvlbfxcfaswvexdynvfnvoeghvyflrhtgrxtyvkbxgxkhykysnzkjjxbqixlqzwbjteaioevyrhrkuwwmrsnzeiyfnrfgqvnqigizeksvgqpzdrdtkkdlinlgurmlpddnxvnlnvnqjcibbsmzvziakzogvxogbnfrgzxhttzlywohcxzjifiygwcprkuuxasxuztsgaovkduxpgruejmbuqmgtlckvygwumyufkpbxitkoumygkmeuzdvlhsyzzzlvdshsuyqboocjlyfrwdvlaejumisumfrypdprmgchtvfooajfgdbhpdewlclxsnzspsiduqlxrkdpgdo"], "expected": 500, "category": "boundary_answer", "small": false},
+    {"input": ["augfmunggsvpgjyfqapdutogklvvvcrvamdhcjqoflnjuooaawlarawvfhktcyhgccrxfiyefwdcqbrmomdmdojkrarisbbwvcainbpxmdstykpqandruhxstdbectksnaogahz", "zaugfmunggsvpgjyfqapdutogklvvvcrvamdhcjqoflnjuooaawlarawvfhktcyhgccrxfiyefwdcqbrmomdmdojkrarisbbwvcainbpxmdstykpqandruhxstdbectksnaogah"], "expected": 134, "category": "anti_greedy", "small": false}
+  ],
+  "reference_solutions": {
+    "python": "class Solution:\n    def common_trace_length(self, first: str, second: str) -> int:\n        prev = [0] * (len(second) + 1)\n        for a in first:\n            cur = [0]\n            for j, b in enumerate(second):\n                cur.append(prev[j] + 1 if a == b else max(prev[j + 1], cur[j]))\n            prev = cur\n        return prev[-1]\n",
+    "java": "class Solution {\n    public int commonTraceLength(String first, String second) {\n        int n = second.length();\n        int[] prev = new int[n + 1], cur = new int[n + 1];\n        for (int i = 0; i < first.length(); i++) {\n            for (int j = 0; j < n; j++) {\n                cur[j + 1] = first.charAt(i) == second.charAt(j)\n                        ? prev[j] + 1 : Math.max(prev[j + 1], cur[j]);\n            }\n            int[] tmp = prev; prev = cur; cur = tmp;\n        }\n        return prev[n];\n    }\n}\n",
+    "cpp": "#include <algorithm>\n#include <string>\n#include <vector>\nclass Solution {\npublic:\n    int commonTraceLength(std::string first, std::string second) {\n        int n = second.size();\n        std::vector<int> prev(n + 1, 0), cur(n + 1, 0);\n        for (char a : first) {\n            for (int j = 0; j < n; ++j) {\n                cur[j + 1] = a == second[j] ? prev[j] + 1 : std::max(prev[j + 1], cur[j]);\n            }\n            std::swap(prev, cur);\n        }\n        return prev[n];\n    }\n};\n"
+  },
+  "brute_force": {
+    "language": "python",
+    "source": "class Solution:\n    def common_trace_length(self, first, second):\n        # Try every subset of the shorter string's positions, longest first.\n        short, long_ = sorted((first, second), key=len)\n\n        def is_trace(sub):\n            it = iter(long_)\n            return all(ch in it for ch in sub)\n\n        best = 0\n        for mask in range(1 << len(short)):\n            sub = \"\".join(short[i] for i in range(len(short)) if mask >> i & 1)\n            if len(sub) > best and is_trace(sub):\n                best = len(sub)\n        return best\n",
+    "generated_inputs": [
+      ["accbbb", "caccbbbc"],
+      ["cabcaaa", "aabcccb"],
+      ["a", "ccbcbaac"],
+      ["bbaa", "acb"],
+      ["baa", "abcca"],
+      ["c", "cabc"],
+      ["cbaaaabbc", "bba"],
+      ["baacba", "ba"],
+      ["babbbb", "cbaabacb"],
+      ["bccbbb", "ababaa"],
+      ["cbcc", "ca"],
+      ["aacbccbca", "c"],
+      ["ccbcc", "cbbc"],
+      ["bbccbc", "ba"],
+      ["bbcc", "bc"],
+      ["cbbbbaba", "bc"],
+      ["b", "abcb"],
+      ["bccaabccc", "cb"],
+      ["baabc", "cbab"],
+      ["bccaa", "cac"],
+      ["acbb", "bbacbcba"],
+      ["aaababaab", "cbab"],
+      ["aaccac", "aacacaa"],
+      ["cabcb", "bbbaca"],
+      ["aabc", "a"],
+      ["cbc", "bcbaaca"],
+      ["bbbabac", "ccc"],
+      ["bccbcbbba", "ccbc"],
+      ["caca", "caaaabaaa"],
+      ["bb", "b"],
+      ["bccaabbb", "aaa"],
+      ["ab", "cbabcca"],
+      ["aaac", "ccacc"],
+      ["bc", "cbc"],
+      ["cbaccbc", "babaac"],
+      ["cc", "cabacc"],
+      ["cacbac", "a"],
+      ["cacca", "cbaacca"],
+      ["acccabaac", "aca"],
+      ["bcccaaa", "ccabaa"],
+      ["abccbb", "bbacbca"],
+      ["baccab", "acbcbaca"],
+      ["ccbba", "b"],
+      ["bbcaabbb", "cccbcbc"],
+      ["cab", "bca"],
+      ["acbbacca", "cbcab"],
+      ["b", "bccb"],
+      ["acabaaa", "baccb"],
+      ["cac", "bcabbcbc"],
+      ["accbb", "cccbc"]
+    ]
+  },
+  "wrong_solutions": [
+    {
+      "label": "counts-shared-letters",
+      "language": "python",
+      "source": "from collections import Counter\n\n\nclass Solution:\n    def common_trace_length(self, first, second):\n        # Ignores order: counts letters the two logs have in common.\n        return sum((Counter(first) & Counter(second)).values())\n"
+    },
+    {
+      "label": "greedy-first-match",
+      "language": "python",
+      "source": "class Solution:\n    def common_trace_length(self, first, second):\n        # Greedy: match each letter of second at its earliest possible spot in first.\n        i = count = 0\n        for ch in second:\n            pos = first.find(ch, i)\n            if pos != -1:\n                count += 1\n                i = pos + 1\n        return count\n"
+    },
+    {
+      "label": "longest-common-substring",
+      "language": "python",
+      "source": "class Solution:\n    def common_trace_length(self, first, second):\n        # Longest common contiguous run instead of an in-order trace.\n        best = 0\n        prev = [0] * (len(second) + 1)\n        for a in first:\n            cur = [0]\n            for j, b in enumerate(second):\n                cur.append(prev[j] + 1 if a == b else 0)\n            best = max(best, max(cur))\n            prev = cur\n        return best\n"
+    },
+    {
+      "label": "too-slow",
+      "language": "python",
+      "source": "class Solution:\n    def common_trace_length(self, first, second):\n        # Naive: plain recursion with no memo, exponential.\n        def go(i, j):\n            if i == len(first) or j == len(second):\n                return 0\n            if first[i] == second[j]:\n                return 1 + go(i + 1, j + 1)\n            return max(go(i + 1, j), go(i, j + 1))\n        return go(0, 0)\n"
+    }
+  ]
+}
