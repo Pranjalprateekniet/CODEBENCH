@@ -2,50 +2,110 @@
   "slug": "coin-step-minimum",
   "signature": {
     "name": "minCoins",
-    "params": [{"name": "coins", "type": "int[]"}, {"name": "amount", "type": "int"}],
+    "params": [
+      {"name": "coins", "type": "int[]"},
+      {"name": "amount", "type": "int"}
+    ],
     "returns": "int"
   },
   "comparator": "exact",
   "public_cases": [
     {"input": [[1, 3, 4], 6], "expected": 2, "category": "example", "small": true},
     {"input": [[2, 5], 3], "expected": -1, "category": "example", "small": true},
-    {"input": [[1], 0], "expected": 0, "category": "zero_amount", "small": true}
+    {"input": [[1], 0], "expected": 0, "category": "example", "small": true}
   ],
   "private_cases": [
-    {"input": [[1], 1], "expected": 1, "category": "single_coin", "small": true},
-    {"input": [[2], 1], "expected": -1, "category": "impossible_small", "small": true},
-    {"input": [[1, 2, 5], 11], "expected": 3, "category": "standard", "small": true},
-    {"input": [[2, 4, 6], 7], "expected": -1, "category": "parity_impossible", "small": true},
-    {"input": [[1, 5, 6, 9], 11], "expected": 2, "category": "greedy_fails", "small": true},
-    {"input": [[3, 7], 13], "expected": 3, "category": "mixed_small", "small": true},
-    {"input": [[186, 419, 83, 408], 6249], "expected": 20, "category": "stress_dp"},
-    {"input": [[2, 5, 10, 1], 27], "expected": 4, "category": "unsorted_coins"},
-    {"input": [[5, 10], 15], "expected": 2, "category": "exact_two"},
-    {"input": [[7, 11], 25], "expected": 3, "category": "anti_hardcode"}
+    {"input": [[7455], 7455], "expected": 1, "category": "min", "small": false},
+    {"input": [[8, 12, 5, 9, 12], 19], "expected": 3, "category": "small_nontrivial", "small": true},
+    {"input": [[8092, 8092, 8092, 8092, 8092, 8092, 8092, 8092, 8092, 8092, 8092, 8092, 8092, 8092, 8092, 8092, 8092, 8092, 8092, 8092], 8092], "expected": 1, "category": "all_equal", "small": false},
+    {"input": [[58, 88, 1302, 2414, 2914, 2961, 3559, 3674, 4090, 4141, 6976, 7266, 7807, 8188, 9049, 9316, 9333, 9379, 9902, 9923], 9692], "expected": 5, "category": "sorted_asc", "small": false},
+    {"input": [[9853, 9606, 9295, 8515, 7948, 7792, 6309, 6129, 5998, 4945, 4031, 3701, 2131, 2104, 2101, 1933, 1121, 1060, 729, 453], 9767], "expected": 3, "category": "sorted_desc", "small": false},
+    {"input": [[2, 1, 1, 2, 2, 1, 2, 1, 1, 2, 1, 1, 2, 1, 1, 1, 2, 2, 1, 2], 2634], "expected": 1317, "category": "zeros_negatives", "small": false},
+    {"input": [[8828, 6423, 3222, 5634, 398, 3521, 9868, 5709, 6286, 9139, 5838, 347, 8944, 3170, 7657, 1884, 2329, 1256, 2949], 9688], "expected": 4, "category": "random_a", "small": false},
+    {"input": [[5570, 3469, 7823, 9530, 912, 7515, 5560, 3637, 7607, 8093, 8511, 5769, 3244, 1903, 9441, 5430, 9189, 1644, 7417, 8588], 8329], "expected": 2, "category": "random_b", "small": false},
+    {"input": [[3476, 8226, 4228, 2, 6677, 1361, 5897, 1687, 9742, 1195, 7790, 9901, 1613, 7981, 1227, 1237, 4102, 6496, 2001, 2842], 874], "expected": 437, "category": "max_random", "small": false},
+    {"input": [[10000, 10000, 10000, 10000, 1, 10000, 1, 10000, 10000, 10000, 1, 10000, 10000, 1, 1, 10000, 10000, 1, 1, 10000], 10000], "expected": 1, "category": "max_values", "small": false},
+    {"input": [[675, 8148, 286, 5284, 4277, 5743, 6089, 1008, 7524, 6323, 4403, 2918, 9421, 272, 3799, 7580, 7588, 9344, 4707, 176], 4104], "expected": 15, "category": "max_worst_case", "small": false},
+    {"input": [[5720, 6670, 5670, 9400, 9110, 1900, 8480, 6020, 5160, 1050, 6490, 9190, 270, 9390, 50], 5313], "expected": -1, "category": "no_answer", "small": false},
+    {"input": [[1], 10000], "expected": 10000, "category": "boundary_answer", "small": false},
+    {"input": [[740, 5203, 6019, 4477, 74, 1897, 4437, 814], 1480], "expected": 2, "category": "anti_greedy", "small": false}
   ],
   "reference_solutions": {
-    "python": "class Solution:\n    def min_coins(self, coins: list[int], amount: int) -> int:\n        inf = amount + 1\n        dp = [inf] * (amount + 1)\n        dp[0] = 0\n        for c in coins:\n            for a in range(c, amount + 1):\n                if dp[a - c] + 1 < dp[a]:\n                    dp[a] = dp[a - c] + 1\n        return dp[amount] if dp[amount] <= amount else -1",
-    "java": "import java.util.*;\nclass Solution {\n    public int minCoins(int[] coins, int amount) {\n        int inf = amount + 1;\n        int[] dp = new int[amount + 1];\n        Arrays.fill(dp, inf);\n        dp[0] = 0;\n        for (int c : coins) {\n            for (int a = c; a <= amount; a++) {\n                dp[a] = Math.min(dp[a], dp[a - c] + 1);\n            }\n        }\n        return dp[amount] > amount ? -1 : dp[amount];\n    }\n}",
-    "cpp": "#include <algorithm>\n#include <vector>\nclass Solution {\npublic:\n    int minCoins(std::vector<int>& coins, int amount) {\n        int inf = amount + 1;\n        std::vector<int> dp(amount + 1, inf);\n        dp[0] = 0;\n        for (int c : coins) {\n            for (int a = c; a <= amount; ++a) {\n                dp[a] = std::min(dp[a], dp[a - c] + 1);\n            }\n        }\n        return dp[amount] > amount ? -1 : dp[amount];\n    }\n};"
+    "python": "class Solution:\n    def min_coins(self, coins: list[int], amount: int) -> int:\n        inf = amount + 1\n        dp = [inf] * (amount + 1)\n        dp[0] = 0\n        for c in coins:\n            for a in range(c, amount + 1):\n                if dp[a - c] + 1 < dp[a]:\n                    dp[a] = dp[a - c] + 1\n        return dp[amount] if dp[amount] <= amount else -1\n",
+    "java": "import java.util.*;\nclass Solution {\n    public int minCoins(int[] coins, int amount) {\n        int inf = amount + 1;\n        int[] dp = new int[amount + 1];\n        Arrays.fill(dp, inf);\n        dp[0] = 0;\n        for (int c : coins) {\n            for (int a = c; a <= amount; a++) {\n                dp[a] = Math.min(dp[a], dp[a - c] + 1);\n            }\n        }\n        return dp[amount] > amount ? -1 : dp[amount];\n    }\n}\n",
+    "cpp": "#include <algorithm>\n#include <vector>\nclass Solution {\npublic:\n    int minCoins(std::vector<int>& coins, int amount) {\n        int inf = amount + 1;\n        std::vector<int> dp(amount + 1, inf);\n        dp[0] = 0;\n        for (int c : coins) {\n            for (int a = c; a <= amount; ++a) {\n                dp[a] = std::min(dp[a], dp[a - c] + 1);\n            }\n        }\n        return dp[amount] > amount ? -1 : dp[amount];\n    }\n};\n"
   },
   "brute_force": {
     "language": "python",
-    "source": "from functools import lru_cache\nclass Solution:\n    def min_coins(self, coins, amount):\n        @lru_cache(None)\n        def dfs(rem):\n            if rem == 0:\n                return 0\n            if rem < 0:\n                return 10**9\n            return 1 + min((dfs(rem - c) for c in coins), default=10**9)\n        ans = dfs(amount)\n        return ans if ans < 10**9 else -1",
-    "generated_inputs": [[[1, 4, 5], 8], [[3, 5], 7]]
+    "source": "from functools import lru_cache\nclass Solution:\n    def min_coins(self, coins, amount):\n        @lru_cache(None)\n        def dfs(rem):\n            if rem == 0:\n                return 0\n            if rem < 0:\n                return 10**9\n            return 1 + min((dfs(rem - c) for c in coins), default=10**9)\n        ans = dfs(amount)\n        return ans if ans < 10**9 else -1\n",
+    "generated_inputs": [
+      [[6], 33],
+      [[5, 4, 6, 3, 3, 3], 6],
+      [[5, 9, 5], 12],
+      [[3, 4, 9, 8, 7, 2, 1, 1], 0],
+      [[12, 9, 7, 9, 11, 6, 2], 11],
+      [[12, 8, 8, 11, 2, 4, 4, 10], 22],
+      [[4, 5, 6, 9, 4, 6], 22],
+      [[12, 3, 1, 3, 10], 31],
+      [[7, 11, 4, 12], 33],
+      [[5, 2, 8], 29],
+      [[3, 4, 7, 12], 33],
+      [[9, 9, 7, 8], 11],
+      [[6, 11, 8, 7, 8], 36],
+      [[6, 7, 3, 11, 8, 12, 5], 14],
+      [[10, 4, 7, 5, 11, 10, 12, 3, 10], 38],
+      [[6, 5, 9], 25],
+      [[3], 9],
+      [[7, 1], 36],
+      [[8, 9, 6, 11], 33],
+      [[12], 26],
+      [[2, 9, 4, 8], 23],
+      [[12, 2], 5],
+      [[11, 10, 8], 31],
+      [[12, 6, 2, 9, 9, 6, 8, 7, 4], 40],
+      [[3, 1, 5, 5, 5, 7, 3, 11], 29],
+      [[9, 12, 1, 3, 6, 2, 6, 6, 3], 3],
+      [[8, 3], 2],
+      [[1, 5], 13],
+      [[4, 4, 4], 2],
+      [[10, 2, 8, 7, 8], 29],
+      [[2], 4],
+      [[6, 5, 4, 8, 12, 7, 1, 8, 1], 27],
+      [[2], 27],
+      [[11, 2], 11],
+      [[7, 8], 12],
+      [[10, 12, 8, 7, 6, 1, 11, 4, 3], 37],
+      [[2, 11, 11, 3, 7, 11, 11, 10, 4], 32],
+      [[6, 2, 9, 2], 37],
+      [[4, 7, 2, 6, 10, 3, 11, 10, 11], 39],
+      [[7, 4, 11, 7], 14],
+      [[12, 9, 10, 8, 11], 5],
+      [[7, 1, 1, 9], 6],
+      [[5, 9, 3, 12, 9], 18],
+      [[2, 11, 10, 1], 19],
+      [[1, 10, 1, 3, 7], 12],
+      [[7, 10, 1, 9, 8, 4, 5, 9], 20],
+      [[4, 6, 5, 4], 17],
+      [[10, 2, 11, 12, 10], 25],
+      [[12, 8, 5, 3, 4, 12, 4, 11], 11],
+      [[2, 9, 10, 5, 4, 2, 12, 1, 4], 37]
+    ]
   },
   "wrong_solutions": [
     {
       "label": "greedy-largest-coin-first",
-      "source": "class Solution:\n    def min_coins(self, coins, amount):\n        count = 0\n        for c in sorted(coins, reverse=True):\n            take = amount // c\n            count += take\n            amount -= take * c\n        return count if amount == 0 else -1"
-    },
-    {
-      "label": "returns-zero-instead-of-minus-one",
-      "source": "class Solution:\n    def min_coins(self, coins, amount):\n        dp = [amount + 1] * (amount + 1)\n        dp[0] = 0\n        for c in coins:\n            for a in range(c, amount + 1):\n                dp[a] = min(dp[a], dp[a - c] + 1)\n        return dp[amount] if dp[amount] <= amount else 0"
+      "language": "python",
+      "source": "class Solution:\n    def min_coins(self, coins, amount):\n        count = 0\n        for c in sorted(coins, reverse=True):\n            take = amount // c\n            count += take\n            amount -= take * c\n        return count if amount == 0 else -1\n"
     },
     {
       "label": "public-only-hardcode",
-      "source": "class Solution:\n    def min_coins(self, coins, amount):\n        return 2 if amount == 6 else (0 if amount == 0 else -1)"
+      "language": "python",
+      "source": "class Solution:\n    def min_coins(self, coins, amount):\n        return 2 if amount == 6 else (0 if amount == 0 else -1)\n"
+    },
+    {
+      "label": "returns-zero-instead-of-minus-one",
+      "language": "python",
+      "source": "class Solution:\n    def min_coins(self, coins, amount):\n        dp = [amount + 1] * (amount + 1)\n        dp[0] = 0\n        for c in coins:\n            for a in range(c, amount + 1):\n                dp[a] = min(dp[a], dp[a - c] + 1)\n        return dp[amount] if dp[amount] <= amount else 0\n"
     }
   ]
 }
-

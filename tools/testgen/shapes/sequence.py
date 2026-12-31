@@ -9,15 +9,22 @@ MEDIUM_N = 1000  # length of the "medium" slots; big enough to matter, cheap to 
 SMALL_N = 8      # max extra length for brute-force inputs
 
 
-def slot_length(slot, lo, hi, rng, medium=MEDIUM_N):
-    """Pick the length for one engine slot, always inside [lo, hi]."""
+def slot_length(slot, lo, hi, rng, medium=MEDIUM_N, max_n=None):
+    """Pick the length for one engine slot, always inside [lo, hi].
+
+    max_n (a problem's MAX_N) caps the max_* slots to keep bundles small, except
+    max_worst_case: every suite keeps one case at the full constraint so slow
+    (e.g. quadratic) solutions still time out.
+    """
     mid = min(max(medium, lo), hi)
     if slot == "min":
         return lo
     if slot == "small_nontrivial":
         return min(max(rng.randint(5, SMALL_N), lo), hi)
-    if slot.startswith("max_"):
+    if slot == "max_worst_case" or (slot.startswith("max_") and max_n is None):
         return hi
+    if slot.startswith("max_"):
+        return max(lo, min(hi, max_n))
     if slot == "random_a":
         return rng.randint(lo, mid)
     if slot == "random_b":

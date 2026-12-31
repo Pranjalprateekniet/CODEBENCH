@@ -2,50 +2,110 @@
   "slug": "edit-distance-cost",
   "signature": {
     "name": "minEditDistance",
-    "params": [{"name": "source", "type": "String"}, {"name": "target", "type": "String"}],
+    "params": [
+      {"name": "source", "type": "String"},
+      {"name": "target", "type": "String"}
+    ],
     "returns": "int"
   },
   "comparator": "exact",
   "public_cases": [
     {"input": ["plan", "play"], "expected": 1, "category": "example", "small": true},
     {"input": ["kitten", "sitting"], "expected": 3, "category": "example", "small": true},
-    {"input": ["", ""], "expected": 0, "category": "both_empty", "small": true}
+    {"input": ["", ""], "expected": 0, "category": "example", "small": true}
   ],
   "private_cases": [
-    {"input": ["", "abc"], "expected": 3, "category": "empty_source", "small": true},
-    {"input": ["abcd", ""], "expected": 4, "category": "empty_target", "small": true},
-    {"input": ["same", "same"], "expected": 0, "category": "identical", "small": true},
-    {"input": ["a", "b"], "expected": 1, "category": "single_replace", "small": true},
-    {"input": ["ab", "ba"], "expected": 2, "category": "swap_chars", "small": true},
-    {"input": ["horse", "ros"], "expected": 3, "category": "delete_and_replace", "small": true},
-    {"input": ["intention", "execution"], "expected": 5, "category": "classic_dp", "small": true},
-    {"input": ["abcdef", "azced"], "expected": 3, "category": "mixed_ops"},
-    {"input": ["pneumonoultramicroscopicsilicovolcanoconiosis", "stereomicroscopically"], "expected": 30, "category": "longer_strings"},
-    {"input": ["algorithm", "altruistic"], "expected": 6, "category": "anti_hardcode"}
+    {"input": ["", "sfbbtbmsyvpamfxahbcbm"], "expected": 21, "category": "min", "small": false},
+    {"input": ["ccbaacb", "bbcacaca"], "expected": 5, "category": "small_nontrivial", "small": true},
+    {"input": ["xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx", "ihrvddlczmyuyjtrpbqormiirpksihxwecdepdkjpyoqtwkdavniirvqvtsdvtrchusciavziepxiymebsmfosrjf"], "expected": 98, "category": "all_equal", "small": false},
+    {"input": ["aaaaabbbbcdeeeeefffghhhhhhiiiiijjjkkkkkkkllllmmmmnnnnooopppqqrrrrssttttttuuuuuvvvwwwwwwwwxxxxyyyzzzz", "gaxvrsoxualtcscdtklpyppt"], "expected": 94, "category": "sorted_asc", "small": false},
+    {"input": ["zzyyyxxxxxwwuuuutttssssrrrrrqqqppppoooonnnmmmmmllllllkkkkkkjjjiiiiiihhhhhhhggggggfffffeeeeedddccbbaa", "tuzbpeyrgtgjxsdwnronqulygfdzzqkeebexkrlcgnuw"], "expected": 88, "category": "sorted_desc", "small": false},
+    {"input": ["yybzaaaayaazyabyyazzyzbyazyyazyybbaybbybzybzaayzzazyyzzyazazzybbybzbzbyababbzbaazazbbzzzbazbaayzybyy", "vjfqtfykxsckipsiowpmpwntjxwyibbbwdgzgmmtugkmqylqapznowagoshlnukvsyphjgaojvgmttedn"], "expected": 89, "category": "edge_chars", "small": false},
+    {"input": ["wppbgaomgmxx", "ryyjikhfktlgaxifqzalbqlwahvrozdkvqawzpy"], "expected": 36, "category": "random_a", "small": false},
+    {"input": ["jslqivphtsyzcjcdmhukezijmqezsabytjiajviozmkuxxfuowffxnkkbuxlutbibagrpybnjixiwiqtsfhssahdalrtezwpputetwuglrvmfvfsyfltqciocssoyzadxfmlcjcelesgagtulbcwysvhwvwphlqsxxxubcxjnpxhkdmutnkskvxsehusbwhijehmqsjdzuvgejivbdbwouaybftmjkddqionywnrqjshcxxoggwpnkisjmumcqnbvaclkeorbez", "gdsabljsmvlqgspxvjdrgvjbh"], "expected": 245, "category": "random_b", "small": false},
+    {"input": ["vgarkleqhnwzghzupstezgdxkfztxmqszihwexhtaagaifskqwbraobfqvznkrbxuupobkgiujoychzbhvoxibvihsukmkgcpwpbensidxsyqbbhsxagjhfztdjpqxreqcokvafsvcmfvcdwdkvxnfytbtmxhyujwmkjwcyslwnqiyqvfdqqfoulngdykixjfkoccargxpskvrvveegjsmrmaafkyfobgiidbnxbpptjoejosxujrmiluqlqkvtxtfzmuaynfwoxgibjctxawuivosphqwuddonlctdcsvwkxedbbbmvqjscquzlkcasdvhgzlbfgdfhgeilcqeegmjphqscbrpaoeewuhakqvdkmgajzfglfeqqjexdsiqyofriciusohrbaaoikqzydvnxppnccohvtnnnzdcrgzhefoqrbpqzswkhusxrfxjshcahdyhsigdalvqqopbqolytklrpxcgxzrdijrnyfofhjazbnmqf", "mzvgrrijmvfgvfeafgysmegywugtzmpstqswxnswrjvikoqjpafmvemuhopejrvinxqi"], "expected": 452, "category": "max_random", "small": false},
+    {"input": ["aazzzaazazzzzzaaazzzzzaazzaaazaazzzaaazzaazazazzzaazaazzzzazazzzazzzaazaazazazaazazzzzzazzzaaazazzzzzzaaaazzzzazzaaazazazzzzzzzzaaazazzzzaazazzaazzaaazzazaaazaaazazazzzzaazzazazazzzzzaaazazazzzzzazaaaazzzzzzzzzaaazzazzaaazzaazaaaazzazzzzzaaaazzzaazaaazazzaaaaazzzazzzazzaazzzzazaaaaazazzaazzzzzzzzaaazaazzazzzazzzzaazzzzaaaazazaazzaazazzzzaaaaazzaaaazzzaaaazzazzzzzzzaazazazzzaazazaaazzaaaazazzazaaaazzazaazzaazzazzaazaaaazazzzzzzaaazazzzazaaaazzaaaaaazaazzaazazaazazazazazaaazzaaaaaazzzazaazaazzazzz", "fyxzilygiqkpuhjqjanqnwmjxahrenwlmdvagqrkjfgdttzwgjuffexvhav"], "expected": 494, "category": "max_edge_chars", "small": false},
+    {"input": ["pickxyvretqownazjhgfmbduslpickxyvretqownazjhgfmbduslpickxyvretqownazjhgfmbduslpickxyvretqownazjhgfmbduslpickxyvretqownazjhgfmbduslpickxyvretqownazjhgfmbduslpickxyvretqownazjhgfmbduslpickxyvretqownazjhgfmbduslpickxyvretqownazjhgfmbduslpickxyvretqownazjhgfmbduslpickxyvretqownazjhgfmbduslpickxyvretqownazjhgfmbduslpickxyvretqownazjhgfmbduslpickxyvretqownazjhgfmbduslpickxyvretqownazjhgfmbduslpickxyvretqownazjhgfmbduslpickxyvretqownazjhgfmbduslpickxyvretqownazjhgfmbduslpickxyvretqownazjhgfmbduslpickxy", "axrofjtwjyyottgpkrgesdqjaomojpvrdglerrepugptvcawafealurzvwjnktickegjivzucgbivadwmsnsanjf"], "expected": 435, "category": "max_worst_case", "small": false},
+    {"input": ["avncsagwuvscnrjfocwebzwmhcrjneytddkqqtytydwdcqwhuuvgihnskwqayndipucqudcajaalucoqtyicws", "mndnaexkcumcrhflfiiyggqiymvmfgiihcvdeugivhgreomcxnzdvxgnmaokwwoft"], "expected": 72, "category": "random_c", "small": false},
+    {"input": ["mmikjbjhfidbjckjfhfhhakmmchilemdfhdgkfibmkhfddjdgeheabcgigidlhjmlbehklachclfdjaaiifbeaajhhclehhbldkikebagbmffekdclmegglmbjhdlkcdjfdmldhfakmibbgcgbjbiechllifhkfaigldbhlecagbeejgjfifckmhajalekddlmmkjeamcmleidhccligbgcbfckjahkjdcfdkecfgbakfkgambmdmdfeealgjhadmjcdkfgfhallhbmcbllkljcjkffaecahjhahjhakbdbekhjchgcmfhkficaekbadlaejljfhdfgmfaljjgmbcjclghmgkjgigdmcfmmgamalbfljceammilafibaljclldjgmmblehbbmflfadilibagcgkgemjmidkafgeedmjimeljfhkljgkkmgcijgaheckbgmkbieccbbeagbglgbmckjglmidkgjgdcdbjmeeljjghfilf", "sutvsuwqqynvonntzqtynssnnxyuwqvwnoorzrnpwsvxsvrwotqwursosrxsntporuzruoqzxvpruttvyxvvvonptpsrvrvsypurqqpxxpzspvuurztsozttvstpwyxxwvzyqzxwtxrusotuuuvznuqsotytvuwtqxvrryopossxqtowppsqtypstztynsruqnyrzwppnppvzstoyvrtxsxrsyuyoysyospynrvtyonppruxwonvyonszzvyzqtunzupqytswzvxxuvxzqzzynxvnwzvusrsqnutnqvuzspoxyyyvsznpxwzyvpnrvvnztsnvwvsnsqnwpqwwvtpuwqqoyppyvpszxqsotwyqsovrsutswyyzrsruuqntprnwzxvrnnvyxssowssvnrrvvxvpyopvtuoouyuwuwsourzvzqqowsqysopooupxutxztutywwrrsrpqnzvpuuxvypspusntyxtossqyouqwoonutnwszst"], "expected": 500, "category": "boundary_answer", "small": false},
+    {"input": ["rrndsvotxhqvnzharpsqyphtryitqobjvmobhpltqnapbmwuqclalzfhueourewnavuqlyzxtfjiaygsftxpzornrieimnmasltplqhjwloftapbctdcdgkbyphtwyfbejtgaslohrpfiunlzfykgmonbtpztxknujghtpnjoabsoohoehbsfucpvnybtluksceaztlgsffuuixflzgonfgrbxhncjcjxcltcsfbvrdxuwleaavicizatof", "rndsvotxhqvnzharpsqyphtryitqobjvmobhpltqnapbmwuqclalzfhueourewnavuqlyzxtfjiaygsftxpzornrieimnmasltplqhjwloftapbctdcdgkbyphtwyfbejtgaslohrpfiunlzfykgmonbtpztxknujghtpnjoabsoohoehbsfucpvnybtluksceaztlgsffuuixflzgonfgrbxhncjcjxcltcsfbvrdxuwleaavicizatof"], "expected": 1, "category": "anti_greedy", "small": false}
   ],
   "reference_solutions": {
-    "python": "class Solution:\n    def min_edit_distance(self, source: str, target: str) -> int:\n        m, n = len(source), len(target)\n        dp = list(range(n + 1))\n        for i in range(1, m + 1):\n            prev_diag = dp[0]\n            dp[0] = i\n            for j in range(1, n + 1):\n                temp = dp[j]\n                if source[i - 1] == target[j - 1]:\n                    dp[j] = prev_diag\n                else:\n                    dp[j] = 1 + min(dp[j], dp[j - 1], prev_diag)\n                prev_diag = temp\n        return dp[n]",
-    "java": "class Solution {\n    public int minEditDistance(String source, String target) {\n        int m = source.length(), n = target.length();\n        int[] dp = new int[n + 1];\n        for (int j = 0; j <= n; j++) dp[j] = j;\n        for (int i = 1; i <= m; i++) {\n            int prevDiag = dp[0];\n            dp[0] = i;\n            for (int j = 1; j <= n; j++) {\n                int temp = dp[j];\n                if (source.charAt(i - 1) == target.charAt(j - 1)) dp[j] = prevDiag;\n                else dp[j] = 1 + Math.min(prevDiag, Math.min(dp[j], dp[j - 1]));\n                prevDiag = temp;\n            }\n        }\n        return dp[n];\n    }\n}",
-    "cpp": "#include <algorithm>\n#include <string>\n#include <vector>\nclass Solution {\npublic:\n    int minEditDistance(std::string source, std::string target) {\n        int m = (int)source.size(), n = (int)target.size();\n        std::vector<int> dp(n + 1);\n        for (int j = 0; j <= n; ++j) dp[j] = j;\n        for (int i = 1; i <= m; ++i) {\n            int prevDiag = dp[0];\n            dp[0] = i;\n            for (int j = 1; j <= n; ++j) {\n                int temp = dp[j];\n                if (source[i - 1] == target[j - 1]) dp[j] = prevDiag;\n                else dp[j] = 1 + std::min({prevDiag, dp[j], dp[j - 1]});\n                prevDiag = temp;\n            }\n        }\n        return dp[n];\n    }\n};"
+    "python": "class Solution:\n    def min_edit_distance(self, source: str, target: str) -> int:\n        m, n = len(source), len(target)\n        dp = list(range(n + 1))\n        for i in range(1, m + 1):\n            prev_diag = dp[0]\n            dp[0] = i\n            for j in range(1, n + 1):\n                temp = dp[j]\n                if source[i - 1] == target[j - 1]:\n                    dp[j] = prev_diag\n                else:\n                    dp[j] = 1 + min(dp[j], dp[j - 1], prev_diag)\n                prev_diag = temp\n        return dp[n]\n",
+    "java": "class Solution {\n    public int minEditDistance(String source, String target) {\n        int m = source.length(), n = target.length();\n        int[] dp = new int[n + 1];\n        for (int j = 0; j <= n; j++) dp[j] = j;\n        for (int i = 1; i <= m; i++) {\n            int prevDiag = dp[0];\n            dp[0] = i;\n            for (int j = 1; j <= n; j++) {\n                int temp = dp[j];\n                if (source.charAt(i - 1) == target.charAt(j - 1)) dp[j] = prevDiag;\n                else dp[j] = 1 + Math.min(prevDiag, Math.min(dp[j], dp[j - 1]));\n                prevDiag = temp;\n            }\n        }\n        return dp[n];\n    }\n}\n",
+    "cpp": "#include <algorithm>\n#include <string>\n#include <vector>\nclass Solution {\npublic:\n    int minEditDistance(std::string source, std::string target) {\n        int m = (int)source.size(), n = (int)target.size();\n        std::vector<int> dp(n + 1);\n        for (int j = 0; j <= n; ++j) dp[j] = j;\n        for (int i = 1; i <= m; ++i) {\n            int prevDiag = dp[0];\n            dp[0] = i;\n            for (int j = 1; j <= n; ++j) {\n                int temp = dp[j];\n                if (source[i - 1] == target[j - 1]) dp[j] = prevDiag;\n                else dp[j] = 1 + std::min({prevDiag, dp[j], dp[j - 1]});\n                prevDiag = temp;\n            }\n        }\n        return dp[n];\n    }\n};\n"
   },
   "brute_force": {
     "language": "python",
-    "source": "from functools import lru_cache\nclass Solution:\n    def min_edit_distance(self, source, target):\n        @lru_cache(None)\n        def dfs(i, j):\n            if i == len(source):\n                return len(target) - j\n            if j == len(target):\n                return len(source) - i\n            if source[i] == target[j]:\n                return dfs(i + 1, j + 1)\n            return 1 + min(dfs(i + 1, j), dfs(i, j + 1), dfs(i + 1, j + 1))\n        return dfs(0, 0)",
-    "generated_inputs": [["cat", "cut"], ["abc", "def"]]
+    "source": "from functools import lru_cache\nclass Solution:\n    def min_edit_distance(self, source, target):\n        @lru_cache(None)\n        def dfs(i, j):\n            if i == len(source):\n                return len(target) - j\n            if j == len(target):\n                return len(source) - i\n            if source[i] == target[j]:\n                return dfs(i + 1, j + 1)\n            return 1 + min(dfs(i + 1, j), dfs(i, j + 1), dfs(i + 1, j + 1))\n        return dfs(0, 0)\n",
+    "generated_inputs": [
+      ["aabcc", "a"],
+      ["ba", "cbb"],
+      ["", "b"],
+      ["a", "c"],
+      ["acacaab", "bb"],
+      ["ccacbcaa", "acaaaabb"],
+      ["baccabaa", "cab"],
+      ["", "caac"],
+      ["caccab", "bbbbccac"],
+      ["bbcbcaac", "bcc"],
+      ["bbbaa", "ccbbacb"],
+      ["ccbabbc", ""],
+      ["cabbaa", "a"],
+      ["cc", "ccaac"],
+      ["abcbca", "b"],
+      ["cb", "bcabb"],
+      ["cbabcccb", "bcabbba"],
+      ["cbbbabc", "bcccb"],
+      ["babbcbc", "ac"],
+      ["aacaba", ""],
+      ["bb", "cabbb"],
+      ["cccbabba", "aa"],
+      ["aa", "acaca"],
+      ["ca", "b"],
+      ["acbbacab", "cbbb"],
+      ["cacb", "ccbabbc"],
+      ["ccaca", ""],
+      ["acaaaba", "cbcba"],
+      ["a", ""],
+      ["cb", "bcca"],
+      ["acc", "cacabab"],
+      ["cacbcb", "baa"],
+      ["aabab", "c"],
+      ["ccca", "acbbabca"],
+      ["bacca", "cabc"],
+      ["", "cabcaba"],
+      ["c", "baccbbcc"],
+      ["cb", "babccb"],
+      ["acbcaaa", "bca"],
+      ["bc", "aa"],
+      ["c", "acccc"],
+      ["abaa", "ba"],
+      ["b", "aa"],
+      ["bcbbaa", "aacbcbca"],
+      ["c", "bcb"],
+      ["caacbbbc", "babbccb"],
+      ["ababa", "caabbbb"],
+      ["baacab", "cb"],
+      ["", "cbcc"],
+      ["c", "abbbcbc"]
+    ]
   },
   "wrong_solutions": [
     {
       "label": "counts-hamming-length-diff-only",
-      "source": "class Solution:\n    def min_edit_distance(self, source, target):\n        m, n = len(source), len(target)\n        diff = sum(1 for a, b in zip(source, target) if a != b)\n        return diff + abs(m - n)"
+      "language": "python",
+      "source": "class Solution:\n    def min_edit_distance(self, source, target):\n        m, n = len(source), len(target)\n        diff = sum(1 for a, b in zip(source, target) if a != b)\n        return diff + abs(m - n)\n"
     },
     {
       "label": "forgets-replace-operation",
-      "source": "class Solution:\n    def min_edit_distance(self, source, target):\n        m, n = len(source), len(target)\n        dp = [[0] * (n + 1) for _ in range(m + 1)]\n        for i in range(m + 1):\n            dp[i][0] = i\n        for j in range(n + 1):\n            dp[0][j] = j\n        for i in range(1, m + 1):\n            for j in range(1, n + 1):\n                if source[i - 1] == target[j - 1]:\n                    dp[i][j] = dp[i - 1][j - 1]\n                else:\n                    dp[i][j] = 1 + min(dp[i - 1][j], dp[i][j - 1])\n        return dp[m][n]"
+      "language": "python",
+      "source": "class Solution:\n    def min_edit_distance(self, source, target):\n        m, n = len(source), len(target)\n        dp = [[0] * (n + 1) for _ in range(m + 1)]\n        for i in range(m + 1):\n            dp[i][0] = i\n        for j in range(n + 1):\n            dp[0][j] = j\n        for i in range(1, m + 1):\n            for j in range(1, n + 1):\n                if source[i - 1] == target[j - 1]:\n                    dp[i][j] = dp[i - 1][j - 1]\n                else:\n                    dp[i][j] = 1 + min(dp[i - 1][j], dp[i][j - 1])\n        return dp[m][n]\n"
     },
     {
       "label": "public-only-hardcode",
-      "source": "class Solution:\n    def min_edit_distance(self, source, target):\n        if source == 'plan': return 1\n        if source == 'kitten': return 3\n        return 0"
+      "language": "python",
+      "source": "class Solution:\n    def min_edit_distance(self, source, target):\n        if source == 'plan': return 1\n        if source == 'kitten': return 3\n        return 0\n"
     }
   ]
 }
-

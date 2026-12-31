@@ -71,6 +71,8 @@ Each question file must match `QuestionPayload` in `apps/api/app/catalogue/schem
 - `limits` (`time_ms`, `memory_kb`) and `source_metadata`
 
 ### 2. Authoring a Test-Suite Bundle (`content/test_suites/<slug>.json`)
+Suite files are **generated**, not hand-written: add `tools/testgen/problems/<slug>/` (a short `problem.py` plus `ref.py`/`ref.java`/`ref.cpp`, `brute.py` and at least two `wrong_*.py`), then run `apps/api/.venv/bin/python tools/testgen/build.py <slug>`. See [`tools/testgen/DESIGN.md`](tools/testgen/DESIGN.md). Do not edit generated suites by hand; `build.py --all --check` fails when a committed suite differs from a rebuild.
+
 Each suite file must match `TestSuiteBundle` in `apps/api/app/execution/suite_schema.py`:
 - `slug`, `signature`, `comparator` (`exact` | `unordered` | `float_tolerance`)
 - `public_cases` (3–5 cases) and `private_cases` (10+ cases, zero duplicate inputs across or within splits)

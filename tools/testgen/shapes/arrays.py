@@ -1,18 +1,21 @@
-"""Sequence shapes: Array(elem), Permutation, SortedDistinct, Matrix(elem)."""
+"""Sequence shapes: Array(elem), Permutation, Matrix(elem)."""
 
-from shapes.sequence import fill, slot_length, small_length
+from shapes.sequence import MEDIUM_N, fill, slot_length, small_length
 
 
 class Array:
     """A list of elements, e.g. Array(Int(-10**9, 10**9), length=(1, 10**5))."""
 
-    def __init__(self, elem, length):
+    def __init__(self, elem, length, medium=MEDIUM_N, max_n=None):
         self.elem = elem
         self.lo, self.hi = length
+        self.medium = medium  # length of the mid-size slots; lower it for slow solutions
+        self.max_n = max_n    # MAX_N: cap for max_* slots (see sequence.slot_length)
         self.wire_type = elem.wire_type + "[]"
 
     def generate(self, slot, rng):
-        return fill(self.elem, slot, slot_length(slot, self.lo, self.hi, rng), rng)
+        n = slot_length(slot, self.lo, self.hi, rng, self.medium, self.max_n)
+        return fill(self.elem, slot, n, rng)
 
     def generate_small(self, rng):
         return [self.elem.small(rng) for _ in range(small_length(self.lo, self.hi, rng))]
@@ -74,70 +77,6 @@ class Permutation:
             isinstance(value, list)
             and self.lo <= len(value) <= self.hi
             and sorted(value) == list(range(self.base, self.base + len(value)))
-        )
-
-    def category_name(self, slot):
-        return self.NAMES.get(slot, slot)
-
-
-class SortedDistinct:
-    """Strictly increasing integers drawn from an Int element's range."""
-
-    wire_type = "int[]"
-    NAMES = {
-        "all_equal": "consecutive",
-        "sorted_asc": "consecutive_from_min",
-        "sorted_desc": "consecutive_to_max",
-        "zeros_negatives": "around_zero",
-        "max_values": "max_with_bounds",
-    }
-
-    def __init__(self, elem, length):
-        self.elem = elem
-        self.lo, self.hi = length
-        if elem.hi - elem.lo + 1 < self.hi:
-            raise ValueError("SortedDistinct: value range is smaller than max length")
-
-    def _small_pool(self, n):
-        """A narrow value range near zero (or near the bounds) holding >= n values."""
-        width = max(40, n)
-        start = max(self.elem.lo, min(-20, self.elem.hi - width))
-        return range(start, min(self.elem.hi, start + width) + 1)
-
-    def _run(self, start, n):
-        """n consecutive values starting at start, shifted to stay in range."""
-        start = max(self.elem.lo, min(start, self.elem.hi - n + 1))
-        return list(range(start, start + n))
-
-    def generate(self, slot, rng):
-        n = slot_length(slot, self.lo, self.hi, rng)
-        lo, hi = self.elem.lo, self.elem.hi
-        name = self.category_name(slot)
-        if name == "consecutive":
-            return self._run(rng.randint(lo, hi - n + 1), n)
-        if name == "consecutive_from_min":
-            return self._run(lo, n)
-        if name == "consecutive_to_max":
-            return self._run(hi - n + 1, n)
-        if name == "around_zero":
-            return self._run(-(n // 2), n)
-        if name == "max_with_bounds" and n >= 2:
-            middle = rng.sample(range(lo + 1, hi), n - 2)
-            return [lo] + sorted(middle) + [hi]
-        if name == "small_nontrivial":
-            return sorted(rng.sample(self._small_pool(n), n))
-        return sorted(rng.sample(range(lo, hi + 1), n))
-
-    def generate_small(self, rng):
-        n = small_length(self.lo, self.hi, rng)
-        return sorted(rng.sample(self._small_pool(n), n))
-
-    def is_valid(self, value):
-        return (
-            isinstance(value, list)
-            and self.lo <= len(value) <= self.hi
-            and all(self.elem.is_valid(v) for v in value)
-            and all(a < b for a, b in zip(value, value[1:]))
         )
 
     def category_name(self, slot):

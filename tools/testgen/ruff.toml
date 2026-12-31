@@ -1,0 +1,9 @@
+# Lint config for the test generator. Run from the repo root:
+#   apps/api/.venv/bin/ruff check tools/testgen
+extend = "../../apps/api/pyproject.toml"
+# Solution files are candidate-style programs copied verbatim from the suites:
+# TreeNode/ListNode come from the harness, and wrong_*.py are wrong on purpose.
+extend-exclude = ["problems/*/ref.py", "problems/*/brute.py", "problems/*/wrong_*.py"]
+
+[lint.isort]
+known-first-party = ["app", "build", "coverage", "engine", "shapes"]

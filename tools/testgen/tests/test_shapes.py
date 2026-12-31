@@ -3,6 +3,7 @@
 import random
 
 import pytest
+
 from engine import ENGINE_SLOTS
 from shapes.registry import (
     LOWERCASE,

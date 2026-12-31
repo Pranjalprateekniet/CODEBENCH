@@ -33,13 +33,16 @@ tools/testgen/
     registry.py
     sequence.py      slot logic shared by Array, Matrix and Str (keeps files < 200 lines)
     scalars.py       Int, Bool, Double, Str
-    arrays.py        Array(elem), Permutation, SortedDistinct, Matrix(elem)
+    arrays.py        Array(elem), Permutation, Matrix(elem)
+    ordered.py       SortedDistinct, Rotated(SortedDistinct)  (split from arrays.py for size)
     graphs.py        EdgeList (n + edges on int[][]), Grid
     trees.py         BinaryTree, Bst (level-order with null)
     lists.py         LinkedList
   engine.py          builds the 17 inputs for one problem
   build.py           CLI: python build.py <slug> [--all]
   coverage.py        lists problems with missing or skipped categories
+  ruff.toml          lint config (excludes the verbatim solution files)
+  tests/             pytest suite: shapes, engine/build gates, every problem
   problems/<slug>/
     problem.py
     ref.py  ref.java  ref.cpp
@@ -166,7 +169,8 @@ apps/api/.venv/bin/python tools/testgen/build.py <slug>     # build one suite
 apps/api/.venv/bin/python tools/testgen/build.py --all      # every problem
 apps/api/.venv/bin/python tools/testgen/build.py --all --check  # CI: files up to date
 apps/api/.venv/bin/python -m pytest tools/testgen/tests
-apps/api/.venv/bin/ruff check tools/testgen --config apps/api/pyproject.toml  # run from repo root
+apps/api/.venv/bin/python tools/testgen/coverage.py [--strict]
+apps/api/.venv/bin/ruff check tools/testgen
 ```
 
 ## Implementation notes (what the validator taught us)
@@ -176,7 +180,36 @@ apps/api/.venv/bin/ruff check tools/testgen --config apps/api/pyproject.toml  # 
   in well under 2.5 s with the Python reference.
 - `small: true` marks the cases the brute-force oracle is checked against.
   A case is small when every list/string argument has length <= `BRUTE_MAX_N`
-  (default 10, a problem may override it). Integer magnitudes are not checked
-  yet; problems whose brute force is exponential in a value will set their own limit.
+  (default 10, a problem may override it), or when the problem's optional
+  `is_small(args)` says so (coin-step: its brute force recurses on `amount`).
 - The local validator only executes the Python reference. `ref.java` and
   `ref.cpp` are bundled as-is and are checked only by a Judge0-backed run.
+
+## Decisions made while building (additions to the design above)
+
+- **Hooks.** Optional problem functions, all called by the engine:
+  `repair(args, rng)` runs on every engine-slot and brute-force input (never on
+  `special()` output); `special(category, rng)` builds a whole input for an
+  unskipped problem slot; `is_small(args)` overrides the small rule;
+  `is_fair(args)` rejects generated (not public) inputs whose correct answer
+  is not unique under the comparator (course-prereq: `exact` on a topological
+  order, so generated graphs are cyclic or have a unique order).
+- **Multi-param shapes.** A shape may feed several adjacent params when their
+  values depend on each other: `PARAMS = {("numCourses", "prerequisites"):
+  EdgeList(...)}`, `PRIMARY = ("numCourses", "prerequisites")`. Its
+  `wire_type` is a tuple, one entry per param.
+- **MAX_N** is a shape argument (`Array(..., max_n=MAX_N)`). It caps the
+  `max_*` slots except `max_worst_case`, which always uses the full
+  constraint, so each suite keeps one full-size stress case that times out
+  slow solutions while the bundle stays under 2 MB.
+- **`medium=`** on `Array`/`Str` sets the length of the mid-size slots
+  (default 1000; edit-distance uses 100 so its O(m*n) reference fits the 2.5 s budget).
+- **Secondary params** follow the slot only in `small_nontrivial` (a small
+  case must be small in every param); otherwise they are random.
+- **Exhausted slots.** If a slot cannot produce an input distinct from the
+  ones already used (e.g. course-prereq's only minimum, `[1, []]`, is a public
+  case), it gets a random filler case instead (`random_c` ...).
+  `coverage.py` lists these as REPLACED.
+- **Answer balance.** When random inputs almost always give the same answer,
+  `repair` rebalances it (brackets: about half valid; coins: most amounts
+  reachable). Comments in each `problem.py` say why.

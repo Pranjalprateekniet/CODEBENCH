@@ -3,9 +3,8 @@
     apps/api/.venv/bin/python tools/testgen/build.py <slug> [--check]
     apps/api/.venv/bin/python tools/testgen/build.py --all [--check]
 
-Every step is a hard gate: on any failure nothing is written.
---check builds in memory and fails if the committed file differs.
-"""
+Every step is a hard gate: on any failure nothing is written. --check builds in
+memory and fails if the committed file differs."""
 
 import argparse
 import importlib.util
@@ -49,11 +48,13 @@ def load_problem(slug):
 def check_problem(problem, signature):
     """The problem file must agree with the question's signature (the single source)."""
     wire = {p["name"]: p["type"] for p in signature["params"]}
-    if list(problem.PARAMS) != list(wire):
-        raise BuildError(f"PARAMS {list(problem.PARAMS)} != signature params {list(wire)}")
-    for name, shape in problem.PARAMS.items():
+    names = engine.param_names(problem)
+    if names != list(wire):
+        raise BuildError(f"PARAMS {names} != signature params {list(wire)}")
+    for key, shape in problem.PARAMS.items():
+        expected = tuple(wire[k] for k in key) if isinstance(key, tuple) else wire[key]
         try:
-            check_shape(name, shape, wire[name])
+            check_shape(key, shape, expected)
         except ValueError as exc:
             raise BuildError(str(exc)) from exc
     if problem.PRIMARY not in problem.PARAMS:

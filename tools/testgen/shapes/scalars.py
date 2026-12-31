@@ -1,13 +1,11 @@
 """Scalar shapes: Int, Bool, Double, Str (and Char, the element of a Str).
 
-Int, Bool, Double and Char also act as array elements, so they provide the
-element methods arrays need: random, small, low, edges and spread
-(see sequence.py).
-"""
+Int, Bool, Double and Char also act as array elements, so they provide the element
+methods arrays need: random, small, low, edges and spread (see sequence.py)."""
 
 import string
 
-from shapes.sequence import fill, slot_length, small_length
+from shapes.sequence import MEDIUM_N, fill, slot_length, small_length
 
 PRINTABLE_ASCII = "".join(chr(c) for c in range(32, 127))
 LOWERCASE = string.ascii_lowercase
@@ -16,10 +14,11 @@ LOWERCASE = string.ascii_lowercase
 class Int:
     wire_type = "int"
 
-    def __init__(self, lo, hi):
+    def __init__(self, lo, hi, small=None):
         if lo > hi:
             raise ValueError("Int: lo must be <= hi")
         self.lo, self.hi = lo, hi
+        self.small_range = small  # optional (lo, hi) for brute-force values, e.g. (0, 30)
 
     def _clip(self, values):
         return [v for v in values if self.lo <= v <= self.hi]
@@ -28,8 +27,10 @@ class Int:
         return rng.randint(self.lo, self.hi)
 
     def small(self, rng):
-        pool = self._clip(range(-5, 6)) or list(range(self.lo, min(self.hi, self.lo + 10) + 1))
-        return rng.choice(pool)
+        if self.small_range:
+            return rng.randint(*self.small_range)
+        near_zero = self._clip(range(-5, 6))
+        return rng.choice(near_zero or range(self.lo, min(self.hi, self.lo + 10) + 1))
 
     def low(self, rng):
         if self.lo < 0:
@@ -155,8 +156,7 @@ class Char:
         return rng.choice(self.small_pool)
 
     def low(self, rng):
-        # For text, "zeros and negatives" means the odd characters at the alphabet's
-        # ends (space and punctuation for printable ASCII).
+        # "Zeros and negatives" for text: the alphabet's end characters (space, punctuation).
         return rng.choice(self.alphabet[:2] + self.alphabet[-2:])
 
     def edges(self):
@@ -177,13 +177,14 @@ class Str:
     wire_type = "String"
     NAMES = {"zeros_negatives": "edge_chars", "max_values": "max_edge_chars"}
 
-    def __init__(self, alphabet, length):
-        self.char = Char(alphabet)
-        self.alphabet = frozenset(alphabet)
+    def __init__(self, alphabet, length, medium=MEDIUM_N, max_n=None):
+        self.char, self.alphabet = Char(alphabet), frozenset(alphabet)
         self.lo, self.hi = length
+        self.medium, self.max_n = medium, max_n  # mid-size length; MAX_N cap (see sequence)
 
     def generate(self, slot, rng):
-        return "".join(fill(self.char, slot, slot_length(slot, self.lo, self.hi, rng), rng))
+        n = slot_length(slot, self.lo, self.hi, rng, self.medium, self.max_n)
+        return "".join(fill(self.char, slot, n, rng))
 
     def generate_small(self, rng):
         return "".join(self.char.small(rng) for _ in range(small_length(self.lo, self.hi, rng)))
