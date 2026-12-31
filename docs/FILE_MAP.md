@@ -103,6 +103,8 @@
 - `tools/testgen/render.py` — Renders a bundle as indented JSON with one test case per line for readable diffs.
 - `tools/testgen/engine.py` — Deterministic slug+slot-seeded generation of 14 distinct private inputs, hooks (`repair`/`special`/`is_small`/`is_fair`), multi-param shapes, fillers, and brute-force inputs.
 - `tools/testgen/coverage.py` — CLI listing questions with missing problem folders/suites/refs, SKIPPED slots, and REPLACED slots (`--strict` for CI).
+- `tools/testgen/check_refs.py` — CLI compiling each suite's Java/C++ references with the judge harness wrapper (C++ under UBSan) and comparing outputs.
+- `tools/testgen/tests/test_check_refs.py` — Tests for `check_refs.py`: harness compile/run, UBSan overflow detection, per-language status.
 - `tools/testgen/ruff.toml` — Lint config for the generator; excludes verbatim solution files and pins first-party imports.
 - `tools/testgen/shapes/__init__.py` — Package marker for the shape families.
 - `tools/testgen/shapes/registry.py` — Single import point for problem files, supported wire types, and `check_shape` signature check.

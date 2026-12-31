@@ -171,6 +171,7 @@ apps/api/.venv/bin/python tools/testgen/build.py --all      # every problem
 apps/api/.venv/bin/python tools/testgen/build.py --all --check  # CI: files up to date
 apps/api/.venv/bin/python -m pytest tools/testgen/tests
 apps/api/.venv/bin/python tools/testgen/coverage.py [--strict]
+apps/api/.venv/bin/python tools/testgen/check_refs.py [slug ...]  # Java/C++ refs via the harness
 apps/api/.venv/bin/ruff check tools/testgen
 ```
 
@@ -183,8 +184,10 @@ apps/api/.venv/bin/ruff check tools/testgen
   A case is small when every list/string argument has length <= `BRUTE_MAX_N`
   (default 10, a problem may override it), or when the problem's optional
   `is_small(args)` says so (coin-step: its brute force recurses on `amount`).
-- The local validator only executes the Python reference. `ref.java` and
-  `ref.cpp` are bundled as-is and are checked only by a Judge0-backed run.
+- The local validator only executes the Python reference. `check_refs.py`
+  compiles `ref.java` / `ref.cpp` with the judge's harness wrapper (C++ under
+  UBSan, so signed overflow aborts) and compares them on every case; a
+  missing compiler is reported as SKIP.
 
 ## Decisions made while building (additions to the design above)
 

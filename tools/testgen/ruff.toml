@@ -6,4 +6,4 @@ extend = "../../apps/api/pyproject.toml"
 extend-exclude = ["problems/*/ref.py", "problems/*/brute.py", "problems/*/wrong_*.py"]
 
 [lint.isort]
-known-first-party = ["app", "build", "coverage", "engine", "shapes"]
+known-first-party = ["app", "build", "check_refs", "coverage", "engine", "render", "shapes"]
