@@ -1,0 +1,37 @@
+{
+  "slug": "spiral-tile-order",
+  "version": 1,
+  "title": "Spiral Tile Order",
+  "difficulty": "medium",
+  "topics": ["arrays", "matrix"],
+  "statement_md": "A mosaic artist lays tiles in a spiral. The finished mosaic is an `m x n` grid of tile codes, `matrix`. Starting at the top-left corner, the artist walks right along the top row, then down the right column, then left along the bottom row, then up the left column, and keeps spiralling inward until every tile has been visited once.\n\nReturn the tile codes in the order the artist visits them.",
+  "constraints_md": "- `1 <= m, n <= 200`\n- every row has the same length\n- `-1000 <= matrix[i][j] <= 1000`",
+  "examples": [
+    {
+      "input": "matrix = [[1, 2, 3], [4, 5, 6]]",
+      "output": "[1, 2, 3, 6, 5, 4]",
+      "explanation": "Right along the top, down to 6, then back left."
+    },
+    {
+      "input": "matrix = [[7]]",
+      "output": "[7]"
+    },
+    {
+      "input": "matrix = [[1, 2], [3, 4], [5, 6]]",
+      "output": "[1, 2, 4, 6, 5, 3]",
+      "explanation": "Right 1, 2; down 4, 6; left 5; up 3."
+    }
+  ],
+  "starter_code": {
+    "java": "class Solution {\n    public int[] spiralOrder(int[][] matrix) {\n        return new int[0];\n    }\n}\n",
+    "python": "class Solution:\n    def spiral_order(self, matrix: list[list[int]]) -> list[int]:\n        return []\n",
+    "cpp": "#include <vector>\n\nclass Solution {\npublic:\n    std::vector<int> spiralOrder(std::vector<std::vector<int>>& matrix) {\n        return {};\n    }\n};\n"
+  },
+  "signature": {
+    "name": "spiralOrder",
+    "params": [{"name": "matrix", "type": "int[][]"}],
+    "returns": "int[]"
+  },
+  "limits": {"time_ms": 2000, "memory_kb": 262144},
+  "source_metadata": {"name": "CodeBench Original", "licence": "original", "confidence": 1.0}
+}

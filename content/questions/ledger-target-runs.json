@@ -1,0 +1,40 @@
+{
+  "slug": "ledger-target-runs",
+  "version": 1,
+  "title": "Ledger Target Runs",
+  "difficulty": "medium",
+  "topics": ["hashing", "prefix-sum", "arrays"],
+  "statement_md": "An accountant scans a ledger of daily balance changes, `changes[i]` for day `i` (changes may be negative or zero). They want to know how many runs of consecutive days (at least one day long) have changes adding up to exactly `k`.\n\nReturn the number of such runs. Runs are counted by their start and end days, so two runs with the same total but different days count separately.",
+  "constraints_md": "- `1 <= changes.length <= 2 * 10^4`\n- `-1000 <= changes[i] <= 1000`\n- `-10^7 <= k <= 10^7`",
+  "examples": [
+    {
+      "input": "changes = [2, -1, 1, 2], k = 2",
+      "output": "4",
+      "explanation": "[2], [2, -1, 1], [-1, 1, 2] and the last [2] each total 2."
+    },
+    {
+      "input": "changes = [5], k = 3",
+      "output": "0"
+    },
+    {
+      "input": "changes = [0, 0], k = 0",
+      "output": "3",
+      "explanation": "[0] twice and [0, 0] once."
+    }
+  ],
+  "starter_code": {
+    "java": "class Solution {\n    public int countTargetRuns(int[] changes, int k) {\n        return 0;\n    }\n}\n",
+    "python": "class Solution:\n    def count_target_runs(self, changes: list[int], k: int) -> int:\n        return 0\n",
+    "cpp": "#include <vector>\n\nclass Solution {\npublic:\n    int countTargetRuns(std::vector<int>& changes, int k) {\n        return 0;\n    }\n};\n"
+  },
+  "signature": {
+    "name": "countTargetRuns",
+    "params": [
+      {"name": "changes", "type": "int[]"},
+      {"name": "k", "type": "int"}
+    ],
+    "returns": "int"
+  },
+  "limits": {"time_ms": 2000, "memory_kb": 262144},
+  "source_metadata": {"name": "CodeBench Original", "licence": "original", "confidence": 1.0}
+}

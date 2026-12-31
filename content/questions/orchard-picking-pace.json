@@ -1,0 +1,40 @@
+{
+  "slug": "orchard-picking-pace",
+  "version": 1,
+  "title": "Orchard Picking Pace",
+  "difficulty": "medium",
+  "topics": ["binary-search"],
+  "statement_md": "A fruit picker must clear `trees.length` trees before the market closes in `hours` hours. Tree `i` holds `trees[i]` pieces of fruit. The picker chooses a fixed pace `p` (pieces per hour). Each hour they work on one tree only: they pick `p` pieces from it, or all that is left if fewer than `p` remain, and the rest of that hour is wasted.\n\nReturn the smallest whole pace `p` that clears every tree within `hours` hours.",
+  "constraints_md": "- `1 <= trees.length <= 10^4`\n- `trees.length <= hours <= 10^9`\n- `1 <= trees[i] <= 10^9`",
+  "examples": [
+    {
+      "input": "trees = [4, 9, 13], hours = 6",
+      "output": "5",
+      "explanation": "At 5 per hour the trees take 1 + 2 + 3 = 6 hours; at 4 per hour they take 8."
+    },
+    {
+      "input": "trees = [10], hours = 3",
+      "output": "4",
+      "explanation": "10 pieces in 3 hours needs at least 4 per hour."
+    },
+    {
+      "input": "trees = [1, 1, 1, 1], hours = 4",
+      "output": "1"
+    }
+  ],
+  "starter_code": {
+    "java": "class Solution {\n    public int minPace(int[] trees, int hours) {\n        return 0;\n    }\n}\n",
+    "python": "class Solution:\n    def min_pace(self, trees: list[int], hours: int) -> int:\n        return 0\n",
+    "cpp": "#include <vector>\n\nclass Solution {\npublic:\n    int minPace(std::vector<int>& trees, int hours) {\n        return 0;\n    }\n};\n"
+  },
+  "signature": {
+    "name": "minPace",
+    "params": [
+      {"name": "trees", "type": "int[]"},
+      {"name": "hours", "type": "int"}
+    ],
+    "returns": "int"
+  },
+  "limits": {"time_ms": 2000, "memory_kb": 262144},
+  "source_metadata": {"name": "CodeBench Original", "licence": "original", "confidence": 1.0}
+}

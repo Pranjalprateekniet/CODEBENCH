@@ -1,0 +1,38 @@
+{
+  "slug": "best-streak-total",
+  "version": 1,
+  "title": "Best Streak Total",
+  "difficulty": "medium",
+  "topics": ["dynamic-programming", "arrays"],
+  "statement_md": "A small shop records its daily profit (which may be negative) for a run of days: `profits[i]` is the profit on day `i`. The owner wants to advertise their best streak: a run of one or more consecutive days.\n\nReturn the largest total profit of any non-empty run of consecutive days.",
+  "constraints_md": "- `1 <= profits.length <= 10^5`\n- `-10^4 <= profits[i] <= 10^4`",
+  "examples": [
+    {
+      "input": "profits = [3, -5, 4, -1, 2, -6, 1]",
+      "output": "5",
+      "explanation": "Days 2-4 (4, -1, 2) total 5."
+    },
+    {
+      "input": "profits = [-7]",
+      "output": "-7",
+      "explanation": "The streak must contain at least one day."
+    },
+    {
+      "input": "profits = [-2, -3, -1]",
+      "output": "-1",
+      "explanation": "When every day loses money, the best streak is the single least bad day."
+    }
+  ],
+  "starter_code": {
+    "java": "class Solution {\n    public int bestStreak(int[] profits) {\n        return 0;\n    }\n}\n",
+    "python": "class Solution:\n    def best_streak(self, profits: list[int]) -> int:\n        return 0\n",
+    "cpp": "#include <vector>\n\nclass Solution {\npublic:\n    int bestStreak(std::vector<int>& profits) {\n        return 0;\n    }\n};\n"
+  },
+  "signature": {
+    "name": "bestStreak",
+    "params": [{"name": "profits", "type": "int[]"}],
+    "returns": "int"
+  },
+  "limits": {"time_ms": 2000, "memory_kb": 262144},
+  "source_metadata": {"name": "CodeBench Original", "licence": "original", "confidence": 1.0}
+}

@@ -1,0 +1,115 @@
+{
+  "slug": "longest-mirror-segment",
+  "signature": {
+    "name": "longestMirror",
+    "params": [
+      {"name": "s", "type": "String"}
+    ],
+    "returns": "String"
+  },
+  "comparator": "exact",
+  "public_cases": [
+    {"input": ["racecars"], "expected": "racecar", "category": "example", "small": true},
+    {"input": ["abcd"], "expected": "a", "category": "example", "small": true},
+    {"input": ["xaabbz"], "expected": "aa", "category": "example", "small": true}
+  ],
+  "private_cases": [
+    {"input": ["d"], "expected": "d", "category": "min", "small": true},
+    {"input": ["caaaaac"], "expected": "caaaaac", "category": "small_nontrivial", "small": true},
+    {"input": ["ccccccccccccccccccccccccccccccccccccccccccccccuafttfaucccccccccccccccccccccccccccccccccccccccccccccc"], "expected": "ccccccccccccccccccccccccccccccccccccccccccccccuafttfaucccccccccccccccccccccccccccccccccccccccccccccc", "category": "all_equal", "small": false},
+    {"input": ["aaaaaaabbbbbcdddeeefffgggghiiijjjjkkkklllmmmmmnnnnooooppppqrrrrrrrsssttttuuuuuuvvwwwwwwwwxxxyyyyzzzz"], "expected": "wwwwwwww", "category": "sorted_asc", "small": false},
+    {"input": ["zzyyyyxwwvvuuutttttsssssssrrrqqqqqqqqpppppooooonnnnmmmmmmmlllllligdtranaanartdgiffffeeddddccccbaaaaa"], "expected": "igdtranaanartdgi", "category": "sorted_desc", "small": false},
+    {"input": ["bayzyzbybzzybybyazyyyzabyzabazbyaybzybzybayzaylghtdiwaawidthglzyzyaabyzyzayaayyaaazabzyyayzabayzazaa"], "expected": "lghtdiwaawidthgl", "category": "edge_chars", "small": false},
+    {"input": ["yuuyowfzkwimwuqjwinjhxxyxyimzpatwbm"], "expected": "yuuy", "category": "random_a", "small": false},
+    {"input": ["hvpnscjzinqovcrhxlvxptvymetozuvunajnahbienfcdnfykglvivbclkxvalcpmifcdkilfitapvjanoxtwnqzuddsccwxmuletgidtrfrpvmxvvpeztprzthxcbnkqikzgnpzewzchwkzofgafjgfbxbguvtiafyjoxioyuaeeknvarldijcatvogvqisgziwhcetrwdhzuqxkcpflguqbkrwmutxoghesnrwjbnfsojkhnclylrxwrtmwponzxooixcaxpruojbepuiffnfqkgdruodqhmwiquruivvjtmznrvfxfcrygrzvbzvcnfpdpnoaupcbsotkqdauladquoeauwvhaograifuoeictrfyhgkmvjerrhvmfxrhsagncrwgtyvscpdmwthpguvxwdvmrixzuwmdhtsttbkfbqcjgwbuhlcppsbqhozlxbckjrbdgymiejlabgyiyonaxzklbqamyswpkjlrjkxwqtftctedicqrbuncwbdkddmmyrhfffblaghjkdrywaipgywfcdqpdbprjgezxlesycougfbydrhgdrmraemv"], "expected": "uvu", "category": "random_b", "small": false},
+    {"input": ["aqeomsjxeyavbekbnaebyqmqclqcqsfhcfsbzaznsncvlbclkrsalalfydltapuobamhfwgdsiaaoccdeczevfsmyoiglrdgolkworihefsghftqrmgfflulchabgbhxstijsamdvmobtqlnwtqaxbnuzysksslozrasakjzqmjyewbwqzleqxyplxpljhdlrrfdjapxjtssldxxmfyuhsuriyeqqjwjlnctnbvtrlpzszcuvjtbzmcnmhxvvgsseoukgujwnsfnhjnprwvhzhqfkiefkfxnbjhkisljksdberpwhdcphlcbcvzyctrlmrpzyeqfskmixacjnpnojdvtyhceunguvxsvatpcksyeqofflsopiwgjbtgqaawtjobuostybpdhludechfailvwonbonhuuxgtkpkmyokpxqtmbkmlmkbmtqxpkoymkpktgxuuhnobnowvliafhcedulhdpbytsoubojtwaaqgtbjgwiposlffoqeyskcptavsxvugnuechytvdjonpnjcaximksfqeyzprmlrtcyzvcbclhpcdhwprebdskjlsikhjbnxetcsqsppwmxrjchdifdspktemodrclctjotpcduzsiohyrayhgojwqwztgwyyjugzgejodahvsvtazsnlsuuxhbweyvmicqvvwcopimmvdazwxitkffdxtygkitbyrmklljcywjlphkyzlugobiupulwrexemsbbjjgbggndowjfuhiwmamehjfjfducirksqipchjssqmpugmikkhliagelpfujrxminwnljmmokpzfcxpqnfcnvsmpojrtbbesxhjxpvtdizimvalrfgtomfrhphxdilzlpyaxpkiwrvkhlgpiwlwjohmnjxaxhzgyhkvsembekiomeyjggtcfkrsnjomhuyggjmihnzziujjnhtfzggqhmasbvoljmxsybruhyfdhyvmvphoxqhhsajkpwlnpcicld"], "expected": "xnbjhkisljksdberpwhdcphlcbcvzyctrlmrpzyeqfskmixacjnpnojdvtyhceunguvxsvatpcksyeqofflsopiwgjbtgqaawtjobuostybpdhludechfailvwonbonhuuxgtkpkmyokpxqtmbkmlmkbmtqxpkoymkpktgxuuhnobnowvliafhcedulhdpbytsoubojtwaaqgtbjgwiposlffoqeyskcptavsxvugnuechytvdjonpnjcaximksfqeyzprmlrtcyzvcbclhpcdhwprebdskjlsikhjbnx", "category": "max_random", "small": false},
+    {"input": ["zzzazzazaaaaaaazzazaaaaazzzaazzzazzaazzzaazzazazzazzazaaazzzaazaaaaazaaazaaazazazzaazazazazzaaazaaaaaazzazazzazaaaazazazzzzazazzzzazazazzazazaaazzzaazzzzzzazaazaaazazaaazaaazzzaazzazzzzzazzzaazzzzazzzazzzzazzzzazzaazzzzaazazzaaaaaazaazazzazazaaaazzzzaaaaaaaaaazaaazzzzzzazazazzaazaaazzzaazaaazzzaaazazzzaaazazzazaazazzzazzaazazazazazazaazazaazaazzzazzaazaaaazaaazazzazaaaaazzzzaaazzzaazzazaazzazaazzaaazzazzzazazzazaaaazzaazzzzazzazaaaazzzzazaazazzazaazzaazazazzzzzzzazzzaaaazazazzaazaaazazzazaaaaaazazaazzzaaazzaaazzaaaazzazzzzazaazzzazaazaaaazaaazzaazazazzzzaazazzazazzzazzzazazzzaaazzzaazzaaazzazazzaaazazazzzzzzazzaaaaazzzzzzzazaaaazaazzazaaaazzaazaazaazaazaazzaazzzzzzzzzzazazzzaazaaazzzazazaaaaaazazazzzazaazazazzaazazzzazaaazaaazzzaazvxlatufutxxexnsgcswgggrymdftthuqhuwsxuavcjuejbntivscdtlvxoskqhrrgsdevxlxiuvychnkpzvypqgqpkekvggohvhxoloxhvhoggvkekpqgqpyvzpknhcyvuixlxvedsgrrhqksoxvltdcsvitnbjeujcvauxswuhquhttfdmyrgggwscgsnxexxtufutalxvaazazzzzzzzaazaazaaazzzzzzazzaaazzzzazaazaazaazzazzaazaz"], "expected": "vxlatufutxxexnsgcswgggrymdftthuqhuwsxuavcjuejbntivscdtlvxoskqhrrgsdevxlxiuvychnkpzvypqgqpkekvggohvhxoloxhvhoggvkekpqgqpyvzpknhcyvuixlxvedsgrrhqksoxvltdcsvitnbjeujcvauxswuhquhttfdmyrgggwscgsnxexxtufutalxv", "category": "max_edge_chars", "small": false},
+    {"input": ["lscuegqiobnkwfjzxardthmvpylscuegqiobnkwfjzxardthmvpylscuegqiobnkwfjzxardthmvpylscuegqiobnkwfjzxardthmvpylscuegqiobnkwfjzxardthmvpylscuegqiobnkwfjzxardthmvpylscuegqiobnkwfjzxardthmvpylscuegqiobnkwfjzxardthmvpylaxinmcvwgqoqdovyqoavqlywtrbpbncgihkblpwbxzavpsvasidisavspvazxbwplbkhigcnbpbrtwylqvaoqyvodqoqgwvcmnixapylscuegqiobnkwfjzxardthmvpylscuegqiobnkwfjzxardthmvpylscuegqiobnkwfjzxardthmvpylscuegqiobnkwfjzxardthmvpylscuegqiobnkwfjzxardthmvpylscuegqiobnkwfjzxardthmvpylscuegqiobnkwfjzxardthmvpylscuegqiobnkwfjzxardthmvpylscuegqiobnkwfjzxardthmvpylscuegqiobnkwfjzxardthmvpylscuegqiobnkwfjzxardthmvpylscuegqiobnkwfjzxardthmvpylscuegqiobnkwfjzxardthmvpylscuegqiobnkwfjzxardthmvpylscuegqiobnkwfjzxardthmvpylscuegqiobnkwfjzxardthmvpylscuegqiobnkwfjzxardthmvpylscuegqiobnkwfjzxardthmvpylscuegqiobnkwfjzxardthmvpylscuegqiobnkwfjzxardthmvpylscuegqiobnkwfjzxardthmvpylscuegqiobnkwfjzxardthmvpylscuegqiobnkwfjzxardthmvpylscuegqiobnkwfjzxardthmvpylscuegqiobnkwfjzxardthmvpylscuegqiobnkwfjzxardthmvpylscuegqiobnk"], "expected": "axinmcvwgqoqdovyqoavqlywtrbpbncgihkblpwbxzavpsvasidisavspvazxbwplbkhigcnbpbrtwylqvaoqyvodqoqgwvcmnixa", "category": "max_worst_case", "small": false},
+    {"input": ["jazuoqpegwljfliyoanmwsblrahlharlbswmcmqrmsyjhxpefdvqyx"], "expected": "mwsblrahlharlbswm", "category": "random_c", "small": false},
+    {"input": ["aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaakaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"], "expected": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaakaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa", "category": "boundary_answer", "small": false},
+    {"input": ["ndtbmhplsagqqquyyyzvuxxyxwwyyxywvuxzvvwuzwwxwvvwxyyzyzuwyyywuuwzzxyvuyywwwxxvwxzxvyzxvxxwxyyyzzvxvyyuzwyvvxzyrrqgaslphmbtdn"], "expected": "uwyyywu", "category": "anti_greedy", "small": false}
+  ],
+  "reference_solutions": {
+    "python": "class Solution:\n    def longest_mirror(self, s: str) -> str:\n        best_start, best_len = 0, 1\n        n = len(s)\n        for centre in range(2 * n - 1):\n            lo, hi = centre // 2, (centre + 1) // 2\n            while lo >= 0 and hi < n and s[lo] == s[hi]:\n                lo -= 1\n                hi += 1\n            length = hi - lo - 1\n            start = lo + 1\n            if length > best_len or (length == best_len and start < best_start):\n                best_start, best_len = start, length\n        return s[best_start:best_start + best_len]\n",
+    "java": "class Solution {\n    public String longestMirror(String s) {\n        int n = s.length(), bestStart = 0, bestLen = 1;\n        for (int centre = 0; centre < 2 * n - 1; centre++) {\n            int lo = centre / 2, hi = (centre + 1) / 2;\n            while (lo >= 0 && hi < n && s.charAt(lo) == s.charAt(hi)) { lo--; hi++; }\n            int length = hi - lo - 1, start = lo + 1;\n            if (length > bestLen || (length == bestLen && start < bestStart)) {\n                bestStart = start;\n                bestLen = length;\n            }\n        }\n        return s.substring(bestStart, bestStart + bestLen);\n    }\n}\n",
+    "cpp": "#include <string>\nclass Solution {\npublic:\n    std::string longestMirror(std::string s) {\n        int n = s.size(), bestStart = 0, bestLen = 1;\n        for (int centre = 0; centre < 2 * n - 1; ++centre) {\n            int lo = centre / 2, hi = (centre + 1) / 2;\n            while (lo >= 0 && hi < n && s[lo] == s[hi]) { lo--; hi++; }\n            int length = hi - lo - 1, start = lo + 1;\n            if (length > bestLen || (length == bestLen && start < bestStart)) {\n                bestStart = start;\n                bestLen = length;\n            }\n        }\n        return s.substr(bestStart, bestLen);\n    }\n};\n"
+  },
+  "brute_force": {
+    "language": "python",
+    "source": "class Solution:\n    def longest_mirror(self, s):\n        # Every substring, longest first, earliest first.\n        n = len(s)\n        for length in range(n, 0, -1):\n            for start in range(n - length + 1):\n                sub = s[start:start + length]\n                if sub == sub[::-1]:\n                    return sub\n        return \"\"\n",
+    "generated_inputs": [
+      ["bbba"],
+      ["b"],
+      ["babbcb"],
+      ["bccbvvbc"],
+      ["llcbbcba"],
+      ["a"],
+      ["baabcc"],
+      ["aabbbcaa"],
+      ["cac"],
+      ["caacuua"],
+      ["bc"],
+      ["aannb"],
+      ["cbcbc"],
+      ["ba"],
+      ["bbbjj"],
+      ["ceeb"],
+      ["caamm"],
+      ["cuubcbcbc"],
+      ["c"],
+      ["ccaccc"],
+      ["arrac"],
+      ["aab"],
+      ["awwcc"],
+      ["ffcaab"],
+      ["bacccacbb"],
+      ["cacrr"],
+      ["rracaab"],
+      ["cbbbbtbbc"],
+      ["assbabc"],
+      ["bxxb"],
+      ["cb"],
+      ["cbabyy"],
+      ["ccb"],
+      ["ccaaccca"],
+      ["ab"],
+      ["acqq"],
+      ["abacccaca"],
+      ["aarraca"],
+      ["affcbb"],
+      ["bbb"],
+      ["cnncabaa"],
+      ["abaacbbc"],
+      ["advdaabab"],
+      ["bcabcbb"],
+      ["aaaab"],
+      ["ccbzza"],
+      ["abc"],
+      ["ccccb"],
+      ["ccabmm"],
+      ["brrb"]
+    ]
+  },
+  "wrong_solutions": [
+    {
+      "label": "common-substring-with-reverse",
+      "language": "python",
+      "source": "class Solution:\n    def longest_mirror(self, s):\n        # Longest common substring of s and reversed s, which need not be a palindrome.\n        r = s[::-1]\n        best_len, best_end = 0, 0\n        prev = [0] * (len(s) + 1)\n        for i in range(1, len(s) + 1):\n            cur = [0] * (len(s) + 1)\n            for j in range(1, len(s) + 1):\n                if s[i - 1] == r[j - 1]:\n                    cur[j] = prev[j - 1] + 1\n                    if cur[j] > best_len:\n                        best_len, best_end = cur[j], i\n            prev = cur\n        return s[best_end - best_len:best_end]\n"
+    },
+    {
+      "label": "keeps-last-tie",
+      "language": "python",
+      "source": "class Solution:\n    def longest_mirror(self, s):\n        # Correct search, but a later palindrome of equal length replaces the earlier one.\n        best = s[0]\n        for centre in range(2 * len(s) - 1):\n            lo, hi = centre // 2, (centre + 1) // 2\n            while lo >= 0 and hi < len(s) and s[lo] == s[hi]:\n                lo, hi = lo - 1, hi + 1\n            if hi - lo - 1 >= len(best):\n                best = s[lo + 1:hi]\n        return best\n"
+    },
+    {
+      "label": "odd-centres-only",
+      "language": "python",
+      "source": "class Solution:\n    def longest_mirror(self, s):\n        # Expands only around single letters, so even-length palindromes are missed.\n        best = s[0]\n        for c in range(len(s)):\n            lo = hi = c\n            while lo >= 0 and hi < len(s) and s[lo] == s[hi]:\n                lo, hi = lo - 1, hi + 1\n            if hi - lo - 1 > len(best):\n                best = s[lo + 1:hi]\n        return best\n"
+    },
+    {
+      "label": "too-slow",
+      "language": "python",
+      "source": "class Solution:\n    def longest_mirror(self, s):\n        # Naive: test every substring with a character-by-character check, O(n^3).\n        n, best = len(s), s[0]\n        for i in range(n):\n            for j in range(i + 1, n):\n                lo, hi = i, j\n                while lo < hi and s[lo] == s[hi]:\n                    lo, hi = lo + 1, hi - 1\n                if lo >= hi and j - i + 1 > len(best):\n                    best = s[i:j + 1]\n        return best\n"
+    }
+  ]
+}
