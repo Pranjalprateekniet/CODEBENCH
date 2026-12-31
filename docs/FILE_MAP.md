@@ -98,3 +98,15 @@
 - `apps/web/src/components/ExecutionResultsPanel.tsx` — Docked `Testcase` / `Test Result` drawer with case pills, staged progress, and P2-10 isolation.
 - `apps/web/src/components/SubmitSummaryCard.tsx` — Post-submit result card with `Sample | Hidden` header, progress bar, and `"Amazing work!"` Accepted banner.
 - `apps/web/src/components/CodeEditorPane.tsx` — Right split pane with Java/Python/C++ selector, Reset, Run, Submit, Monaco markers, and `useDraftAutosave`.
+- `tools/testgen/DESIGN.md` — Test-generator design (shapes vs wire types, 14 private slots, build gates, milestones) and run commands.
+- `tools/testgen/build.py` — CLI building `content/test_suites/<slug>.json` through hard gates (signature, shapes, reference, validator); `--all`, `--check`.
+- `tools/testgen/engine.py` — Deterministic slug+slot-seeded generation of 14 distinct private inputs, SKIP fillers, and brute-force inputs.
+- `tools/testgen/shapes/__init__.py` — Package marker for the shape families.
+- `tools/testgen/shapes/registry.py` — Single import point for problem files, supported wire types, and `check_shape` signature check.
+- `tools/testgen/shapes/sequence.py` — Slot-length and slot-pattern logic shared by every sequence shape.
+- `tools/testgen/shapes/scalars.py` — `Int`, `Bool`, `Double`, `Str` (and `Char`) shapes plus alphabets.
+- `tools/testgen/shapes/arrays.py` — `Array`, `Permutation`, `SortedDistinct`, and `Matrix` shapes.
+- `tools/testgen/problems/longest-unique-telemetry-window/` — Problem definition (`problem.py`), references, brute force, and 3 wrong solutions.
+- `tools/testgen/tests/conftest.py` — Adds `tools/testgen` and `apps/api` to `sys.path` for the generator tests.
+- `tools/testgen/tests/test_shapes.py` — Shape contract tests for every slot, small inputs, determinism, and wire-type checks.
+- `tools/testgen/tests/test_build.py` — Engine gate tests and the end-to-end telemetry build matching the committed bundle.
