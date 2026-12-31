@@ -3,8 +3,9 @@
     apps/api/.venv/bin/python tools/testgen/coverage.py [--strict]
 
 For every question it reports:
-  MISSING  no testgen problem folder, no built suite, or no ref.java / ref.cpp
-  SKIPPED  problem slots listed in SKIP, with the reason given
+  MISSING  no testgen problem folder, no built suite, no ref.java / ref.cpp, or no
+           wrong_too_slow.py without a NO_TOO_SLOW reason
+  SKIPPED  problem slots listed in SKIP and NO_TOO_SLOW, with the reason given
   REPLACED engine slots whose input space was used up (e.g. a minimum that is also
            a public case), so the suite holds a random filler case instead
 --strict exits 1 when anything is MISSING (for CI).
@@ -33,6 +34,10 @@ def report(slug):
     missing = [f"no {name}" for name in ("ref.java", "ref.cpp") if not (pdir / name).is_file()]
     problem = build.load_problem(slug)
     skipped = [f"{slot}: {why}" for slot, why in getattr(problem, "SKIP", {}).items()]
+    if hasattr(problem, "NO_TOO_SLOW"):
+        skipped.append(f"too-slow: {problem.NO_TOO_SLOW}")
+    elif not (pdir / "wrong_too_slow.py").is_file():
+        missing.append("no wrong_too_slow.py (or a NO_TOO_SLOW reason)")
     suite = build.SUITES / f"{slug}.json"
     if not suite.is_file():
         return missing + ["no built suite"], skipped, []

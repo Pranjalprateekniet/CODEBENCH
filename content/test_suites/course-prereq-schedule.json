@@ -111,6 +111,11 @@
       "label": "reversed-edge-direction",
       "language": "python",
       "source": "import heapq\nclass Solution:\n    def build_course_order(self, num_courses, prerequisites):\n        adj = [[] for _ in range(num_courses)]\n        indeg = [0] * num_courses\n        for course, prereq in prerequisites:\n            adj[course].append(prereq)\n            indeg[prereq] += 1\n        heap = [i for i in range(num_courses) if indeg[i] == 0]\n        heapq.heapify(heap)\n        order = []\n        while heap:\n            u = heapq.heappop(heap)\n            order.append(u)\n            for v in adj[u]:\n                indeg[v] -= 1\n                if indeg[v] == 0:\n                    heapq.heappush(heap, v)\n        return order if len(order) == num_courses else []\n"
+    },
+    {
+      "label": "too-slow",
+      "language": "python",
+      "source": "class Solution:\n    def build_course_order(self, num_courses, prerequisites):\n        # Naive: each round rescans every edge to find the smallest available course.\n        done, order = [False] * num_courses, []\n        for _ in range(num_courses):\n            blocked = [False] * num_courses\n            for course, prereq in prerequisites:\n                if not done[prereq]:\n                    blocked[course] = True\n            nxt = next((c for c in range(num_courses) if not done[c] and not blocked[c]), None)\n            if nxt is None:\n                return []\n            done[nxt] = True\n            order.append(nxt)\n        return order\n"
     }
   ]
 }

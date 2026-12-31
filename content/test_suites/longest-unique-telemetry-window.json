@@ -105,6 +105,11 @@
       "label": "returns-total-unique-chars",
       "language": "python",
       "source": "class Solution:\n    def longest_unique_window(self, events):\n        return len(set(events))\n"
+    },
+    {
+      "label": "too-slow",
+      "language": "python",
+      "source": "class Solution:\n    def longest_unique_window(self, events):\n        # Naive: grow a window from every start, re-checking it from scratch each step.\n        best = 0\n        for i in range(len(events)):\n            j = i\n            while j < len(events) and len(set(events[i:j + 1])) == j - i + 1:\n                j += 1\n            best = max(best, j - i)\n        return best\n"
     }
   ]
 }

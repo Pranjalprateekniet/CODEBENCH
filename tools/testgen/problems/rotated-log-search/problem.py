@@ -14,6 +14,10 @@ PARAMS = {
     "target": Int(LO, HI),
 }
 
+# No wrong_too_slow.py: the naive answer is an O(n) scan, ~5 ms at n = 10**5. Reading
+# the input is already O(n), so no time limit can tell O(n) from O(log n).
+NO_TOO_SLOW = "an O(n) scan cannot be told apart from O(log n): reading input is O(n)"
+
 
 def is_valid(args):
     return True  # the Rotated shape already checks distinct + rotated-sorted

@@ -30,6 +30,13 @@ def test_build_passes_gates_and_matches_committed_file(slug):
     assert (build.SUITES / f"{slug}.json").read_text() == text
 
 
+@pytest.mark.parametrize("slug", SLUGS)
+def test_every_problem_has_a_too_slow_solution_or_says_why(slug):
+    has_file = (build.PROBLEMS / slug / "wrong_too_slow.py").is_file()
+    has_reason = hasattr(build.load_problem(slug), "NO_TOO_SLOW")
+    assert has_file != has_reason  # exactly one: the solution, or the reason it can't exist
+
+
 def test_pair_sum_plant_pair_leaves_exactly_one_pair():
     problem = build.load_problem("pair-sum-indices")
     rng = random.Random(0)
@@ -66,6 +73,7 @@ def test_bracket_helpers_build_valid_strings():
 def test_coverage_reports_skips_and_replacements():
     missing, skipped, replaced = coverage.report("longest-unique-telemetry-window")
     assert missing == [] and len(skipped) == 3 and replaced == []
+    assert any(item.startswith("too-slow:") for item in coverage.report("rotated-log-search")[1])
     assert coverage.report("course-prereq-schedule")[2] == ["min"]  # min is a public case
     assert coverage.report("no-such-problem")[0] == ["no problem folder"]
     assert coverage.main(["--strict"]) == 0

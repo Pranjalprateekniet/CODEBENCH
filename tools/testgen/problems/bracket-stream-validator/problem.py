@@ -13,6 +13,11 @@ PRIMARY = "tokens"
 PARAMS = {"tokens": Str(BRACKETS, length=(1, 10**4))}
 SKIP = {"no_answer": "every string is either valid or invalid"}
 
+# No wrong_too_slow.py: at n <= 10**4 an O(n^2) pair-deleting solution (C-level
+# slicing) finishes the deepest case in ~0.8 s, and max_worst_case (a cyclic
+# bracket pattern) is invalid within a few characters, so any algorithm exits early.
+NO_TOO_SLOW = "n <= 10**4 is too small for O(n^2) to exceed 2.5 s; max_worst_case fails fast"
+
 
 def is_valid(args):
     return True  # the shape already enforces length and alphabet

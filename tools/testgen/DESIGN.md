@@ -211,6 +211,10 @@ apps/api/.venv/bin/ruff check tools/testgen
   ones already used (e.g. course-prereq's only minimum, `[1, []]`, is a public
   case), it gets a random filler case instead (`random_c` ...).
   `coverage.py` lists these as REPLACED.
+- **too-slow.** Every problem has `wrong_too_slow.py`: a correct but naive
+  solution the 2.5 s limit must reject (usually on `max_worst_case`). If the
+  constraints make that impossible, `problem.py` says why in `NO_TOO_SLOW`
+  instead; `coverage.py` reports problems with neither as MISSING.
 - **Answer balance.** When random inputs almost always give the same answer,
   `repair` rebalances it (brackets: about half valid; coins: most amounts
   reachable). Comments in each `problem.py` say why.

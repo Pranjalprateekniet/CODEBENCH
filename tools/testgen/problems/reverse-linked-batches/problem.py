@@ -12,6 +12,10 @@ PARAMS = {
 }
 SKIP = {"no_answer": "every list has a result"}
 
+# No wrong_too_slow.py: n <= 5000, so even an O(n^2) re-walk-from-head solution is
+# ~10**7 steps (well under 2.5 s in Python).
+NO_TOO_SLOW = "n <= 5000 is too small for O(n^2) to exceed 2.5 s"
+
 
 def is_valid(args):
     head, k = args

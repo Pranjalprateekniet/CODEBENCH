@@ -105,6 +105,11 @@
       "label": "returns-level-sums-instead-of-averages",
       "language": "python",
       "source": "from collections import deque\nclass Solution:\n    def level_averages(self, root):\n        out, q = [], deque([root])\n        while q:\n            n, total = len(q), 0\n            for _ in range(n):\n                node = q.popleft()\n                total += node.val\n                if node.left: q.append(node.left)\n                if node.right: q.append(node.right)\n            out.append(float(total))\n        return out\n"
+    },
+    {
+      "label": "too-slow",
+      "language": "python",
+      "source": "class Solution:\n    def level_averages(self, root):\n        # Naive: one full traversal per depth, O(n * height).\n        out, depth = [], 0\n        while True:\n            total, count, stack = 0, 0, [(root, 0)]\n            while stack:\n                node, d = stack.pop()\n                if node is None or d > depth:\n                    continue\n                if d == depth:\n                    total += node.val\n                    count += 1\n                stack.append((node.left, d + 1))\n                stack.append((node.right, d + 1))\n            if count == 0:\n                return out\n            out.append(total / count)\n            depth += 1\n"
     }
   ]
 }
