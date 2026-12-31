@@ -1,0 +1,38 @@
+{
+  "slug": "expand-repeat-code",
+  "version": 1,
+  "title": "Expand Repeat Code",
+  "difficulty": "medium",
+  "topics": ["stack", "strings"],
+  "statement_md": "A compact message format writes `k[text]` to mean `text` repeated `k` times. Groups can be nested, and plain lowercase letters may appear anywhere, inside or outside groups. Every `k` is a positive integer written without leading zeros, and the brackets are always well formed.\n\nGiven an encoded message `s`, return the fully expanded message.",
+  "constraints_md": "- `1 <= s.length <= 2000`\n- `s` contains only lowercase letters, digits, `[` and `]`, and is a valid encoding\n- `1 <= k <= 300`\n- the expanded message has at most `10^5` letters",
+  "examples": [
+    {
+      "input": "s = \"2[ab]c\"",
+      "output": "\"ababc\"",
+      "explanation": "`ab` twice, then `c`."
+    },
+    {
+      "input": "s = \"3[x2[y]]\"",
+      "output": "\"xyyxyyxyy\"",
+      "explanation": "Each `x` is followed by `2[y]` = `yy`, and that whole block repeats three times."
+    },
+    {
+      "input": "s = \"q\"",
+      "output": "\"q\"",
+      "explanation": "Plain letters need no expanding."
+    }
+  ],
+  "starter_code": {
+    "java": "class Solution {\n    public String expandCode(String s) {\n        return \"\";\n    }\n}\n",
+    "python": "class Solution:\n    def expand_code(self, s: str) -> str:\n        return \"\"\n",
+    "cpp": "#include <string>\n\nclass Solution {\npublic:\n    std::string expandCode(std::string s) {\n        return \"\";\n    }\n};\n"
+  },
+  "signature": {
+    "name": "expandCode",
+    "params": [{"name": "s", "type": "String"}],
+    "returns": "String"
+  },
+  "limits": {"time_ms": 2000, "memory_kb": 262144},
+  "source_metadata": {"name": "CodeBench Original", "licence": "original", "confidence": 1.0}
+}

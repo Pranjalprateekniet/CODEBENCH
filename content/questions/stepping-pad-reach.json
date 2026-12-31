@@ -1,0 +1,38 @@
+{
+  "slug": "stepping-pad-reach",
+  "version": 1,
+  "title": "Stepping Pad Reach",
+  "difficulty": "medium",
+  "topics": ["greedy", "arrays"],
+  "statement_md": "A frog stands on the first of a row of lily pads. The number on pad `i`, `pads[i]`, is the longest hop the frog can make from that pad: it may hop forward by any whole number of pads from `1` up to `pads[i]` (a pad marked `0` is a dead end).\n\nReturn `true` if the frog can reach the last pad, otherwise `false`.",
+  "constraints_md": "- `1 <= pads.length <= 2 * 10^4`\n- `0 <= pads[i] <= 10^5`",
+  "examples": [
+    {
+      "input": "pads = [2, 0, 3, 0, 1]",
+      "output": "true",
+      "explanation": "Hop from pad 0 to pad 2, then from pad 2 straight past the end."
+    },
+    {
+      "input": "pads = [1, 1, 0, 2]",
+      "output": "false",
+      "explanation": "Every route ends on the dead-end pad 2."
+    },
+    {
+      "input": "pads = [0]",
+      "output": "true",
+      "explanation": "The frog already stands on the last pad."
+    }
+  ],
+  "starter_code": {
+    "java": "class Solution {\n    public boolean canReachEnd(int[] pads) {\n        return false;\n    }\n}\n",
+    "python": "class Solution:\n    def can_reach_end(self, pads: list[int]) -> bool:\n        return False\n",
+    "cpp": "#include <vector>\n\nclass Solution {\npublic:\n    bool canReachEnd(std::vector<int>& pads) {\n        return false;\n    }\n};\n"
+  },
+  "signature": {
+    "name": "canReachEnd",
+    "params": [{"name": "pads", "type": "int[]"}],
+    "returns": "boolean"
+  },
+  "limits": {"time_ms": 2000, "memory_kb": 262144},
+  "source_metadata": {"name": "CodeBench Original", "licence": "original", "confidence": 1.0}
+}

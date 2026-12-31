@@ -1,0 +1,38 @@
+{
+  "slug": "others-product-board",
+  "version": 1,
+  "title": "Others' Product Board",
+  "difficulty": "medium",
+  "topics": ["arrays", "prefix-sum"],
+  "statement_md": "A puzzle board shows a row of integer tiles, `tiles[i]`. For every position, the board must display the product of all the other tiles (every tile except the one at that position).\n\nReturn an array `answer` where `answer[i]` is the product of all `tiles[j]` with `j != i`. Do not use division, and aim for `O(n)` time.",
+  "constraints_md": "- `2 <= tiles.length <= 2 * 10^4`\n- `-30 <= tiles[i] <= 30`\n- the product of the absolute values of all non-zero tiles is at most `2^30`, so every answer fits in a 32-bit integer",
+  "examples": [
+    {
+      "input": "tiles = [2, 3, -1, 4]",
+      "output": "[-12, -8, 24, -6]",
+      "explanation": "For position 0: 3 * -1 * 4 = -12, and so on."
+    },
+    {
+      "input": "tiles = [0, 5]",
+      "output": "[5, 0]",
+      "explanation": "Each tile's \"others\" is just the other tile."
+    },
+    {
+      "input": "tiles = [1, 0, 2, 0]",
+      "output": "[0, 0, 0, 0]",
+      "explanation": "Two zeros make every product zero."
+    }
+  ],
+  "starter_code": {
+    "java": "class Solution {\n    public int[] othersProduct(int[] tiles) {\n        return new int[0];\n    }\n}\n",
+    "python": "class Solution:\n    def others_product(self, tiles: list[int]) -> list[int]:\n        return []\n",
+    "cpp": "#include <vector>\n\nclass Solution {\npublic:\n    std::vector<int> othersProduct(std::vector<int>& tiles) {\n        return {};\n    }\n};\n"
+  },
+  "signature": {
+    "name": "othersProduct",
+    "params": [{"name": "tiles", "type": "int[]"}],
+    "returns": "int[]"
+  },
+  "limits": {"time_ms": 2000, "memory_kb": 262144},
+  "source_metadata": {"name": "CodeBench Original", "licence": "original", "confidence": 1.0}
+}

@@ -1,0 +1,40 @@
+{
+  "slug": "add-reversed-tallies",
+  "version": 1,
+  "title": "Add Reversed Tallies",
+  "difficulty": "medium",
+  "topics": ["linked-list", "math"],
+  "statement_md": "Two counting machines store their tallies as singly linked lists of decimal digits, least significant digit first: the list `3 -> 4 -> 2` means 243. A tally has no leading zeros, except the tally zero itself, which is the single digit `0`.\n\nReturn the sum of the two tallies in the same format (least significant digit first). The numbers can be far too long for any built-in integer type, so work digit by digit.",
+  "constraints_md": "- `1 <= number of nodes in each list <= 10^4`\n- `0 <= node.val <= 9`\n- neither list has leading zeros (its last node is not `0`), unless it is exactly `[0]`",
+  "examples": [
+    {
+      "input": "first = [1, 8], second = [9, 1]",
+      "output": "[0, 0, 1]",
+      "explanation": "81 + 19 = 100."
+    },
+    {
+      "input": "first = [0], second = [0]",
+      "output": "[0]"
+    },
+    {
+      "input": "first = [9, 9, 9], second = [1]",
+      "output": "[0, 0, 0, 1]",
+      "explanation": "999 + 1 = 1000: the carry adds a digit."
+    }
+  ],
+  "starter_code": {
+    "java": "class Solution {\n    public ListNode addTallies(ListNode first, ListNode second) {\n        return null;\n    }\n}\n",
+    "python": "class Solution:\n    def add_tallies(self, first: \"ListNode | None\", second: \"ListNode | None\") -> \"ListNode | None\":\n        return None\n",
+    "cpp": "class Solution {\npublic:\n    ListNode* addTallies(ListNode* first, ListNode* second) {\n        return nullptr;\n    }\n};\n"
+  },
+  "signature": {
+    "name": "addTallies",
+    "params": [
+      {"name": "first", "type": "ListNode"},
+      {"name": "second", "type": "ListNode"}
+    ],
+    "returns": "ListNode"
+  },
+  "limits": {"time_ms": 2000, "memory_kb": 262144},
+  "source_metadata": {"name": "CodeBench Original", "licence": "original", "confidence": 1.0}
+}
