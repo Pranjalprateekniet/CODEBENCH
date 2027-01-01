@@ -2,6 +2,7 @@
 
 CPP_TEMPLATE = '''\
 #include <algorithm>
+#include <iomanip>
 #include <iostream>
 #include <queue>
 #include <sstream>
@@ -146,7 +147,7 @@ static std::string toJson(const std::vector<int>& a) {{
     os << ']'; return os.str();
 }}
 static std::string toJson(const std::vector<double>& a) {{
-    std::ostringstream os; os << '[';
+    std::ostringstream os; os << std::setprecision(17) << '[';
     for (size_t i = 0; i < a.size(); ++i) {{ if (i) os << ','; os << a[i]; }}
     os << ']'; return os.str();
 }}
