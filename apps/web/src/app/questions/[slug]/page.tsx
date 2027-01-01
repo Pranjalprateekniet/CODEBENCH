@@ -2,11 +2,12 @@
 
 import Link from "next/link";
 import { useParams } from "next/navigation";
-import { useEffect, useRef, useState } from "react";
+import { useCallback, useEffect, useRef, useState } from "react";
 import { CodeEditorPane } from "@/components/CodeEditorPane";
+import { type EditorSnapshot, InterviewerPanel } from "@/components/InterviewerPanel";
 import { ProblemPane } from "@/components/ProblemPane";
 import { TimerControls } from "@/components/TimerControls";
-import { type Difficulty, type QuestionDetail, fetchQuestion } from "@/lib/api";
+import { type Difficulty, type LanguageId, type QuestionDetail, fetchQuestion } from "@/lib/api";
 
 const DIFFICULTY_STYLES: Record<Difficulty, string> = {
   easy: "bg-emerald-500/15 text-emerald-300 border-emerald-500/30",
@@ -22,6 +23,23 @@ export default function QuestionWorkspacePage() {
   const [question, setQuestion] = useState<QuestionDetail | null>(null);
   const [error, setError] = useState<string | null>(null);
   const [leftPercent, setLeftPercent] = useState(42);
+  const [leftTab, setLeftTab] = useState<"problem" | "interviewer">("problem");
+  const editorSnapshotRef = useRef<EditorSnapshot>({
+    language: "java",
+    candidateCode: "",
+    latestVerdict: null,
+  });
+
+  const handleEditorStateChange = useCallback((language: LanguageId, candidateCode: string) => {
+    editorSnapshotRef.current.language = language;
+    editorSnapshotRef.current.candidateCode = candidateCode;
+  }, []);
+
+  const handleExecutionVerdict = useCallback((verdict: string) => {
+    editorSnapshotRef.current.latestVerdict = verdict;
+  }, []);
+
+  const getEditorSnapshot = useCallback(() => editorSnapshotRef.current, []);
 
   useEffect(() => {
     if (!slug) return;
@@ -98,9 +116,35 @@ export default function QuestionWorkspacePage() {
         <div ref={containerRef} className="flex min-h-0 flex-1 overflow-hidden">
           <aside
             style={{ width: `${leftPercent}%` }}
-            className="h-full min-w-[280px] overflow-hidden border-r border-neutral-800 bg-neutral-950"
+            className="flex h-full min-w-[280px] flex-col overflow-hidden border-r border-neutral-800 bg-neutral-950"
           >
-            <ProblemPane question={question} />
+            <div className="flex shrink-0 items-center gap-1 border-b border-neutral-800 bg-neutral-900/50 px-3 py-1.5 text-xs">
+              {(["problem", "interviewer"] as const).map((tab) => (
+                <button
+                  key={tab}
+                  type="button"
+                  onClick={() => setLeftTab(tab)}
+                  className={`rounded px-2.5 py-1 font-medium transition ${
+                    leftTab === tab
+                      ? "bg-neutral-800 text-neutral-100"
+                      : "text-neutral-400 hover:text-neutral-200"
+                  }`}
+                >
+                  {tab === "problem" ? "Problem" : "AI Interviewer"}
+                </button>
+              ))}
+            </div>
+            <div className={leftTab === "problem" ? "min-h-0 flex-1 overflow-hidden" : "hidden"}>
+              <ProblemPane question={question} />
+            </div>
+            <div className={leftTab === "interviewer" ? "min-h-0 flex-1 overflow-hidden" : "hidden"}>
+              <InterviewerPanel
+                questionSlug={question.slug}
+                defaultDifficulty={question.difficulty}
+                topics={question.topics}
+                getEditorSnapshot={getEditorSnapshot}
+              />
+            </div>
           </aside>
 
           <div
@@ -115,6 +159,8 @@ export default function QuestionWorkspacePage() {
               slug={question.slug}
               starterCode={question.starter_code}
               examples={question.examples}
+              onEditorStateChange={handleEditorStateChange}
+              onExecutionVerdict={handleExecutionVerdict}
             />
           </section>
         </div>

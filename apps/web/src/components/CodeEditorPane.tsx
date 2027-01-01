@@ -1,7 +1,7 @@
 "use client";
 
 import dynamic from "next/dynamic";
-import { useRef, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import {
   ExecutionResultsPanel,
   type MonacoApiRef,
@@ -34,13 +34,11 @@ const STATUS_TEXT: Record<SaveStatus, string> = {
 };
 
 export function CodeEditorPane({
-  slug,
-  starterCode,
-  examples = [],
+  slug, starterCode, examples = [], onEditorStateChange, onExecutionVerdict,
 }: {
-  slug: string;
-  starterCode: Record<LanguageId, string>;
-  examples?: QuestionExample[];
+  slug: string; starterCode: Record<LanguageId, string>; examples?: QuestionExample[];
+  onEditorStateChange?: (language: LanguageId, code: string) => void;
+  onExecutionVerdict?: (verdict: string) => void;
 }) {
   const [language, setLanguage] = useState<LanguageId>("java");
   const { buffers, saveStatus, updateCode, resetLanguage } = useDraftAutosave(slug, starterCode);
@@ -56,6 +54,11 @@ export function CodeEditorPane({
   const paneRef = useRef<HTMLDivElement | null>(null);
   const editorRef = useRef<MonacoEditorRef | null>(null);
   const monacoRef = useRef<MonacoApiRef | null>(null);
+  const currentCode = buffers[language] ?? "";
+
+  useEffect(() => {
+    onEditorStateChange?.(language, currentCode);
+  }, [language, currentCode, onEditorStateChange]);
 
   function startDrawerResize(ev: React.PointerEvent<HTMLDivElement>) {
     ev.currentTarget.setPointerCapture(ev.pointerId);
@@ -101,10 +104,12 @@ export function CodeEditorPane({
       if (mode === "run") {
         const res = await runCode(slug, language, buffers[language] ?? "", setJobStatus);
         setRunResult(res);
+        onExecutionVerdict?.(res.verdict);
         applyMonacoMarkers(editorRef.current, monacoRef.current, res.markers ?? []);
       } else {
         const res = await submitCode(slug, language, buffers[language] ?? "", setJobStatus);
         setSubmitResult(res);
+        onExecutionVerdict?.(res.verdict);
         applyMonacoMarkers(editorRef.current, monacoRef.current, res.error_markers ?? []);
       }
     } catch (err) {
@@ -128,13 +133,10 @@ export function CodeEditorPane({
             }}
             className="rounded-md border border-neutral-700 bg-neutral-900 px-2.5 py-1 text-xs font-medium text-neutral-100 focus:border-neutral-500 focus:outline-none"
           >
-            {LANGUAGES.map((lang) => (
-              <option key={lang.id} value={lang.id}>{lang.label}</option>
-            ))}
+            {LANGUAGES.map((lang) => <option key={lang.id} value={lang.id}>{lang.label}</option>)}
           </select>
           <button
-            type="button"
-            onClick={handleReset}
+            type="button" onClick={handleReset}
             className="rounded-md border border-neutral-800 px-2.5 py-1 text-xs text-neutral-300 transition hover:bg-neutral-800"
           >
             Reset
@@ -147,17 +149,13 @@ export function CodeEditorPane({
         </div>
         <div className="flex items-center gap-2">
           <button
-            type="button"
-            onClick={() => void execute("run")}
-            disabled={execMode !== null}
+            type="button" onClick={() => void execute("run")} disabled={execMode !== null}
             className="rounded-md border border-neutral-700 bg-neutral-800 px-3 py-1 text-xs font-medium text-neutral-100 transition hover:bg-neutral-700 disabled:opacity-50"
           >
             Run
           </button>
           <button
-            type="button"
-            onClick={() => void execute("submit")}
-            disabled={execMode !== null}
+            type="button" onClick={() => void execute("submit")} disabled={execMode !== null}
             className="rounded-md border border-emerald-500/40 bg-emerald-600/20 px-3 py-1 text-xs font-medium text-emerald-200 transition hover:bg-emerald-600/30 disabled:opacity-50"
           >
             Submit

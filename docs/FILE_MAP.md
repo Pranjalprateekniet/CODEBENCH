@@ -168,11 +168,14 @@
 - `apps/web/src/app/questions/[slug]/page.tsx` — Resizable split-pane workspace page with header, timer, and Monaco editor.
 - `apps/web/src/lib/api.ts` — Typed frontend API client for questions, topics, drafts, and async `runCode`/`submitCode` polling.
 - `apps/web/src/lib/useDraftAutosave.ts` — React hook for per-language draft loading, 800ms debounced autosave, and reset persistence.
+- `apps/web/src/lib/interviewApi.ts` — Typed Phase 3 REST client for interview creation, restoration, turn submission, and HTTP error mapping.
 - `apps/web/src/components/TimerControls.tsx` — Start/pause/reset interview timer component (`MM:SS`).
 - `apps/web/src/components/ProblemPane.tsx` — Left split pane displaying problem statement, examples, and constraints.
 - `apps/web/src/components/ExecutionResultsPanel.tsx` — Docked `Testcase` / `Test Result` drawer with case pills, staged progress, and P2-10 isolation.
 - `apps/web/src/components/SubmitSummaryCard.tsx` — Post-submit result card with `Sample | Hidden` header, progress bar, and `"Amazing work!"` Accepted banner.
 - `apps/web/src/components/CodeEditorPane.tsx` — Right split pane with Java/Python/C++ selector, Reset, Run, Submit, Monaco markers, and `useDraftAutosave`.
+- `apps/web/src/components/InterviewerPanel.tsx` — Left-pane AI Interviewer setup form, `sessionStorage` restore, and turn submission controller.
+- `apps/web/src/components/InterviewerChatView.tsx` — Active/completed AI Interviewer thread, phase/hint/confidence bar, and Enter/Shift+Enter composer.
 - `tools/testgen/DESIGN.md` — Test-generator design (shapes vs wire types, 14 private slots, build gates, milestones), build-time decisions, and run commands.
 - `tools/testgen/build.py` — CLI building `content/test_suites/<slug>.json` through hard gates (signature, shapes, reference, answer balance, validator); `--all`, `--check`.
 - `tools/testgen/render.py` — Renders a bundle as indented JSON with one test case per line for readable diffs.
