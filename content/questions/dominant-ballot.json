@@ -1,0 +1,37 @@
+{
+  "slug": "dominant-ballot",
+  "version": 1,
+  "title": "Dominant Ballot",
+  "difficulty": "easy",
+  "topics": ["arrays", "hashing"],
+  "statement_md": "A club election produces a list of ballots, where `votes[i]` is the candidate number written on ballot `i`. The club's rules guarantee that one candidate received more than half of all ballots.\n\nReturn that candidate's number.",
+  "constraints_md": "- `1 <= votes.length <= 5 * 10^4`\n- `-10^9 <= votes[i] <= 10^9`\n- some value occurs more than `votes.length / 2` times",
+  "examples": [
+    {
+      "input": "votes = [4, 1, 4, 4, 2]",
+      "output": "4",
+      "explanation": "Candidate 4 has 3 of the 5 ballots."
+    },
+    {
+      "input": "votes = [-3]",
+      "output": "-3"
+    },
+    {
+      "input": "votes = [6, 6, 5, 5, 6]",
+      "output": "6",
+      "explanation": "Candidate 6 has 3 of 5 ballots; 5 has only 2."
+    }
+  ],
+  "starter_code": {
+    "java": "class Solution {\n    public int dominantBallot(int[] votes) {\n        return 0;\n    }\n}\n",
+    "python": "class Solution:\n    def dominant_ballot(self, votes: list[int]) -> int:\n        return 0\n",
+    "cpp": "#include <vector>\n\nclass Solution {\npublic:\n    int dominantBallot(std::vector<int>& votes) {\n        return 0;\n    }\n};\n"
+  },
+  "signature": {
+    "name": "dominantBallot",
+    "params": [{"name": "votes", "type": "int[]"}],
+    "returns": "int"
+  },
+  "limits": {"time_ms": 2000, "memory_kb": 262144},
+  "source_metadata": {"name": "CodeBench Original", "licence": "original", "confidence": 1.0}
+}

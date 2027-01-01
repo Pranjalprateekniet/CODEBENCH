@@ -1,0 +1,42 @@
+{
+  "slug": "relatives-at-distance",
+  "version": 1,
+  "title": "Relatives At Distance",
+  "difficulty": "medium",
+  "topics": ["trees", "bfs", "graphs"],
+  "statement_md": "A genealogy chart is a binary tree in which every person has a distinct id. Two people are at distance `d` if the shortest path between their nodes, moving along parent-child links in either direction, uses `d` links.\n\nGiven the tree `root`, the id `target` of one person in it, and `k`, return the ids of everyone at distance exactly `k` from `target`, in any order.",
+  "constraints_md": "- `1 <= number of nodes <= 10^4`\n- `0 <= node.val <= 10^5`, all ids distinct\n- `target` is the id of a node in the tree\n- `0 <= k <= 10^4`",
+  "examples": [
+    {
+      "input": "root = [3, 5, 1, 6, 2, null, null, null, null, 7], target = 5, k = 2",
+      "output": "[1, 7]",
+      "explanation": "From 5: its child 7, and 1, reached through the root 3."
+    },
+    {
+      "input": "root = [4, 9], target = 9, k = 0",
+      "output": "[9]",
+      "explanation": "Distance 0 is the target itself."
+    },
+    {
+      "input": "root = [1, 2], target = 1, k = 3",
+      "output": "[]",
+      "explanation": "Nobody is 3 links away."
+    }
+  ],
+  "starter_code": {
+    "java": "class Solution {\n    public int[] atDistance(TreeNode root, int target, int k) {\n        return new int[0];\n    }\n}\n",
+    "python": "class Solution:\n    def at_distance(self, root: \"TreeNode | None\", target: int, k: int) -> list[int]:\n        return []\n",
+    "cpp": "#include <vector>\n\nclass Solution {\npublic:\n    std::vector<int> atDistance(TreeNode* root, int target, int k) {\n        return {};\n    }\n};\n"
+  },
+  "signature": {
+    "name": "atDistance",
+    "params": [
+      {"name": "root", "type": "TreeNode"},
+      {"name": "target", "type": "int"},
+      {"name": "k", "type": "int"}
+    ],
+    "returns": "int[]"
+  },
+  "limits": {"time_ms": 2000, "memory_kb": 262144},
+  "source_metadata": {"name": "CodeBench Original", "licence": "original", "confidence": 1.0}
+}

@@ -1,0 +1,41 @@
+{
+  "slug": "same-letter-tiles",
+  "version": 1,
+  "title": "Same Letter Tiles",
+  "difficulty": "easy",
+  "topics": ["hashing", "strings"],
+  "statement_md": "In a word game each word is laid out with letter tiles. Given two words `s` and `t`, decide whether the tiles of `s` can be rearranged to spell `t` exactly, using every tile once and no extra tiles.\n\nReturn `true` if they can, otherwise `false`.",
+  "constraints_md": "- `1 <= s.length, t.length <= 5 * 10^4`\n- `s` and `t` contain only lowercase English letters",
+  "examples": [
+    {
+      "input": "s = \"night\", t = \"thing\"",
+      "output": "true",
+      "explanation": "The same five tiles in a different order."
+    },
+    {
+      "input": "s = \"tables\", t = \"bleat\"",
+      "output": "false",
+      "explanation": "`t` can be spelled from `s`'s tiles, but the `s` tile would be left over."
+    },
+    {
+      "input": "s = \"aab\", t = \"abb\"",
+      "output": "false",
+      "explanation": "Same letters and length, but `s` has two `a` tiles and `t` has only one."
+    }
+  ],
+  "starter_code": {
+    "java": "class Solution {\n    public boolean sameTiles(String s, String t) {\n        return false;\n    }\n}\n",
+    "python": "class Solution:\n    def same_tiles(self, s: str, t: str) -> bool:\n        return False\n",
+    "cpp": "#include <string>\n\nclass Solution {\npublic:\n    bool sameTiles(std::string s, std::string t) {\n        return false;\n    }\n};\n"
+  },
+  "signature": {
+    "name": "sameTiles",
+    "params": [
+      {"name": "s", "type": "String"},
+      {"name": "t", "type": "String"}
+    ],
+    "returns": "boolean"
+  },
+  "limits": {"time_ms": 2000, "memory_kb": 262144},
+  "source_metadata": {"name": "CodeBench Original", "licence": "original", "confidence": 1.0}
+}

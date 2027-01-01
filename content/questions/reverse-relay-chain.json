@@ -1,0 +1,36 @@
+{
+  "slug": "reverse-relay-chain",
+  "version": 1,
+  "title": "Reverse Relay Chain",
+  "difficulty": "easy",
+  "topics": ["linked-list"],
+  "statement_md": "A relay team is stored as a singly linked list of runner numbers, from the first runner to the last. For the return leg the order is flipped: the last runner starts and the first runner finishes.\n\nReverse the list by relinking its nodes and return the new head. An empty team stays empty.",
+  "constraints_md": "- `0 <= number of nodes <= 5 * 10^4`\n- `-5000 <= node.val <= 5000`",
+  "examples": [
+    {
+      "input": "head = [4, 8, 15]",
+      "output": "[15, 8, 4]"
+    },
+    {
+      "input": "head = []",
+      "output": "[]",
+      "explanation": "An empty list reverses to an empty list."
+    },
+    {
+      "input": "head = [7, 7, 1]",
+      "output": "[1, 7, 7]"
+    }
+  ],
+  "starter_code": {
+    "java": "class Solution {\n    public ListNode reverseChain(ListNode head) {\n        return null;\n    }\n}\n",
+    "python": "class Solution:\n    def reverse_chain(self, head: \"ListNode | None\") -> \"ListNode | None\":\n        return None\n",
+    "cpp": "class Solution {\npublic:\n    ListNode* reverseChain(ListNode* head) {\n        return nullptr;\n    }\n};\n"
+  },
+  "signature": {
+    "name": "reverseChain",
+    "params": [{"name": "head", "type": "ListNode"}],
+    "returns": "ListNode"
+  },
+  "limits": {"time_ms": 2000, "memory_kb": 262144},
+  "source_metadata": {"name": "CodeBench Original", "licence": "original", "confidence": 1.0}
+}

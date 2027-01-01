@@ -1,0 +1,37 @@
+{
+  "slug": "deepest-cave-level",
+  "version": 1,
+  "title": "Deepest Cave Level",
+  "difficulty": "easy",
+  "topics": ["trees", "bfs"],
+  "statement_md": "A cave survey maps the caverns as a binary tree: the entrance is the root, and each cavern leads down to at most two deeper caverns. The depth of the system is the number of caverns on the longest path from the entrance down to a dead end, counting both ends.\n\nReturn the depth. An empty map (no entrance) has depth `0`.",
+  "constraints_md": "- `0 <= number of nodes <= 10^4`\n- `-100 <= node.val <= 100`",
+  "examples": [
+    {
+      "input": "root = [4, 2, 6, null, 3]",
+      "output": "3",
+      "explanation": "The path 4, 2, 3 has three caverns."
+    },
+    {
+      "input": "root = [9]",
+      "output": "1"
+    },
+    {
+      "input": "root = [1, null, 2, null, 3]",
+      "output": "3",
+      "explanation": "Each cavern has only a right branch."
+    }
+  ],
+  "starter_code": {
+    "java": "class Solution {\n    public int caveDepth(TreeNode root) {\n        return 0;\n    }\n}\n",
+    "python": "class Solution:\n    def cave_depth(self, root: \"TreeNode | None\") -> int:\n        return 0\n",
+    "cpp": "class Solution {\npublic:\n    int caveDepth(TreeNode* root) {\n        return 0;\n    }\n};\n"
+  },
+  "signature": {
+    "name": "caveDepth",
+    "params": [{"name": "root", "type": "TreeNode"}],
+    "returns": "int"
+  },
+  "limits": {"time_ms": 2000, "memory_kb": 262144},
+  "source_metadata": {"name": "CodeBench Original", "licence": "original", "confidence": 1.0}
+}

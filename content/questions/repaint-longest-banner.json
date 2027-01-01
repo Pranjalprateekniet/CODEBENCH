@@ -1,0 +1,40 @@
+{
+  "slug": "repaint-longest-banner",
+  "version": 1,
+  "title": "Repaint Longest Banner",
+  "difficulty": "medium",
+  "topics": ["sliding-window", "strings"],
+  "statement_md": "A parade banner is a row of panels, each painted one colour, written as an uppercase letter in `panels`. A painter may repaint at most `k` panels, each to any colour.\n\nReturn the length of the longest run of consecutive panels that can end up all the same colour.",
+  "constraints_md": "- `1 <= panels.length <= 10^5`\n- `panels` contains only uppercase English letters\n- `0 <= k <= panels.length`",
+  "examples": [
+    {
+      "input": "panels = \"ABBAA\", k = 2",
+      "output": "5",
+      "explanation": "Repaint the two `B`s between the `A`s."
+    },
+    {
+      "input": "panels = \"XYZ\", k = 0",
+      "output": "1"
+    },
+    {
+      "input": "panels = \"ABCCCB\", k = 0",
+      "output": "3",
+      "explanation": "With no repaints, the longest same-colour run is `CCC`."
+    }
+  ],
+  "starter_code": {
+    "java": "class Solution {\n    public int longestRepaint(String panels, int k) {\n        return 0;\n    }\n}\n",
+    "python": "class Solution:\n    def longest_repaint(self, panels: str, k: int) -> int:\n        return 0\n",
+    "cpp": "#include <string>\n\nclass Solution {\npublic:\n    int longestRepaint(std::string panels, int k) {\n        return 0;\n    }\n};\n"
+  },
+  "signature": {
+    "name": "longestRepaint",
+    "params": [
+      {"name": "panels", "type": "String"},
+      {"name": "k", "type": "int"}
+    ],
+    "returns": "int"
+  },
+  "limits": {"time_ms": 2000, "memory_kb": 262144},
+  "source_metadata": {"name": "CodeBench Original", "licence": "original", "confidence": 1.0}
+}

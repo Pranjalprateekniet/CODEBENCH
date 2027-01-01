@@ -1,0 +1,37 @@
+{
+  "slug": "mirror-phrase-check",
+  "version": 1,
+  "title": "Mirror Phrase Check",
+  "difficulty": "easy",
+  "topics": ["two-pointers", "strings"],
+  "statement_md": "A sign maker wants to know which slogans read the same forwards and backwards. To compare, keep only the letters (`a`-`z`, `A`-`Z`) and digits (`0`-`9`) of the slogan, treat each uppercase letter as its lowercase form, and ignore everything else (spaces, punctuation, symbols).\n\nReturn `true` if what remains reads the same in both directions. A slogan with no letters or digits at all counts as `true`.",
+  "constraints_md": "- `1 <= s.length <= 2 * 10^5`\n- `s` contains only printable ASCII characters (codes 32 to 126)",
+  "examples": [
+    {
+      "input": "s = \"Step on no pets!\"",
+      "output": "true",
+      "explanation": "Keeping letters only gives `steponnopets`, which reverses to itself."
+    },
+    {
+      "input": "s = \"Hello, world\"",
+      "output": "false"
+    },
+    {
+      "input": "s = \" ,.!\"",
+      "output": "true",
+      "explanation": "Nothing is left after removing spaces and punctuation."
+    }
+  ],
+  "starter_code": {
+    "java": "class Solution {\n    public boolean isMirrorPhrase(String s) {\n        return false;\n    }\n}\n",
+    "python": "class Solution:\n    def is_mirror_phrase(self, s: str) -> bool:\n        return False\n",
+    "cpp": "#include <string>\n\nclass Solution {\npublic:\n    bool isMirrorPhrase(std::string s) {\n        return false;\n    }\n};\n"
+  },
+  "signature": {
+    "name": "isMirrorPhrase",
+    "params": [{"name": "s", "type": "String"}],
+    "returns": "boolean"
+  },
+  "limits": {"time_ms": 2000, "memory_kb": 262144},
+  "source_metadata": {"name": "CodeBench Original", "licence": "original", "confidence": 1.0}
+}

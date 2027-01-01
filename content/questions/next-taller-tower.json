@@ -1,0 +1,40 @@
+{
+  "slug": "next-taller-tower",
+  "version": 1,
+  "title": "Next Taller Tower",
+  "difficulty": "easy",
+  "topics": ["stack", "arrays", "hashing"],
+  "statement_md": "Radio towers stand in a row, west to east; `towers[i]` is the height of tower `i`, and no two towers have the same height. A survey asks about some of the towers: `queries` lists heights, each of which belongs to exactly one tower in the row (no height is asked twice).\n\nFor each queried tower, find the first tower east of it that is taller. Return an array where entry `j` is that taller tower's height for `queries[j]`, or `-1` if no tower to the east is taller.",
+  "constraints_md": "- `1 <= queries.length <= towers.length <= 4 * 10^4`\n- `0 <= towers[i] <= 10^5`\n- all values in `towers` are distinct\n- all values in `queries` are distinct and appear in `towers`",
+  "examples": [
+    {
+      "input": "queries = [3, 2], towers = [2, 5, 3, 8, 1]",
+      "output": "[8, 5]",
+      "explanation": "East of 3 the first taller tower is 8; east of 2 it is 5."
+    },
+    {
+      "input": "queries = [9], towers = [4, 9]",
+      "output": "[-1]",
+      "explanation": "Nothing stands east of the tallest tower."
+    },
+    {
+      "input": "queries = [2, 7, 6], towers = [6, 2, 7, 9, 1]",
+      "output": "[7, 9, 7]"
+    }
+  ],
+  "starter_code": {
+    "java": "class Solution {\n    public int[] nextTaller(int[] queries, int[] towers) {\n        return new int[0];\n    }\n}\n",
+    "python": "class Solution:\n    def next_taller(self, queries: list[int], towers: list[int]) -> list[int]:\n        return []\n",
+    "cpp": "#include <vector>\n\nclass Solution {\npublic:\n    std::vector<int> nextTaller(std::vector<int>& queries, std::vector<int>& towers) {\n        return {};\n    }\n};\n"
+  },
+  "signature": {
+    "name": "nextTaller",
+    "params": [
+      {"name": "queries", "type": "int[]"},
+      {"name": "towers", "type": "int[]"}
+    ],
+    "returns": "int[]"
+  },
+  "limits": {"time_ms": 2000, "memory_kb": 262144},
+  "source_metadata": {"name": "CodeBench Original", "licence": "original", "confidence": 1.0}
+}

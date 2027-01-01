@@ -1,0 +1,38 @@
+{
+  "slug": "charging-loop-start",
+  "version": 1,
+  "title": "Charging Loop Start",
+  "difficulty": "medium",
+  "topics": ["greedy", "arrays"],
+  "statement_md": "An electric shuttle drives a circular route past `n` charging stops, numbered `0` to `n - 1` in driving order. At stop `i` it can take on `charge[i]` units of energy, and driving from stop `i` to the next stop (stop `0` after stop `n - 1`) uses `drain[i]` units. The battery starts empty and has no upper limit.\n\nReturn the stop where the shuttle can start and complete one full loop without the battery ever going below zero, or `-1` if no stop works. The inputs guarantee that at most one stop works.",
+  "constraints_md": "- `1 <= n <= 10^5`\n- `charge.length == drain.length == n`\n- `0 <= charge[i], drain[i] <= 10^4`\n- at most one starting stop completes the loop",
+  "examples": [
+    {
+      "input": "charge = [3, 1, 4, 2], drain = [2, 3, 1, 4]",
+      "output": "2"
+    },
+    {
+      "input": "charge = [1, 1], drain = [2, 2]",
+      "output": "-1"
+    },
+    {
+      "input": "charge = [0, 5, 0], drain = [2, 1, 2]",
+      "output": "1"
+    }
+  ],
+  "starter_code": {
+    "java": "class Solution {\n    public int loopStart(int[] charge, int[] drain) {\n        return 0;\n    }\n}\n",
+    "python": "class Solution:\n    def loop_start(self, charge: list[int], drain: list[int]) -> int:\n        return 0\n",
+    "cpp": "#include <vector>\n\nclass Solution {\npublic:\n    int loopStart(std::vector<int>& charge, std::vector<int>& drain) {\n        return 0;\n    }\n};\n"
+  },
+  "signature": {
+    "name": "loopStart",
+    "params": [
+      {"name": "charge", "type": "int[]"},
+      {"name": "drain", "type": "int[]"}
+    ],
+    "returns": "int"
+  },
+  "limits": {"time_ms": 2000, "memory_kb": 262144},
+  "source_metadata": {"name": "CodeBench Original", "licence": "original", "confidence": 1.0}
+}

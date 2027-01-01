@@ -1,0 +1,37 @@
+{
+  "slug": "stall-rental-plan",
+  "version": 1,
+  "title": "Stall Rental Plan",
+  "difficulty": "medium",
+  "topics": ["dynamic-programming"],
+  "statement_md": "A market street has a row of stalls. Renting stall `i` brings in `footfall[i]` visitors. The market rules forbid one trader from renting two neighbouring stalls.\n\nReturn the largest total footfall a trader can get by renting any set of stalls, no two of them next to each other (renting none is allowed).",
+  "constraints_md": "- `1 <= footfall.length <= 10^5`\n- `0 <= footfall[i] <= 10^4`",
+  "examples": [
+    {
+      "input": "footfall = [4, 1, 2, 7, 5, 3, 1]",
+      "output": "14",
+      "explanation": "Stalls 0, 3 and 5 give 4 + 7 + 3."
+    },
+    {
+      "input": "footfall = [9]",
+      "output": "9"
+    },
+    {
+      "input": "footfall = [5, 1, 1, 5]",
+      "output": "10",
+      "explanation": "The two end stalls beat any alternating pattern."
+    }
+  ],
+  "starter_code": {
+    "java": "class Solution {\n    public int bestRental(int[] footfall) {\n        return 0;\n    }\n}\n",
+    "python": "class Solution:\n    def best_rental(self, footfall: list[int]) -> int:\n        return 0\n",
+    "cpp": "#include <vector>\n\nclass Solution {\npublic:\n    int bestRental(std::vector<int>& footfall) {\n        return 0;\n    }\n};\n"
+  },
+  "signature": {
+    "name": "bestRental",
+    "params": [{"name": "footfall", "type": "int[]"}],
+    "returns": "int"
+  },
+  "limits": {"time_ms": 2000, "memory_kb": 262144},
+  "source_metadata": {"name": "CodeBench Original", "licence": "original", "confidence": 1.0}
+}

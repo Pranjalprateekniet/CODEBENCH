@@ -1,0 +1,110 @@
+{
+  "slug": "even-split-crates",
+  "signature": {
+    "name": "canSplitEvenly",
+    "params": [
+      {"name": "crates", "type": "int[]"}
+    ],
+    "returns": "boolean"
+  },
+  "comparator": "exact",
+  "public_cases": [
+    {"input": [[3, 7, 4]], "expected": true, "category": "example", "small": true},
+    {"input": [[100, 1, 1, 2]], "expected": false, "category": "example", "small": true},
+    {"input": [[3, 3, 2, 2, 2]], "expected": true, "category": "example", "small": true}
+  ],
+  "private_cases": [
+    {"input": [[7]], "expected": false, "category": "min", "small": true},
+    {"input": [[1, 1, 2, 2, 3, 2, 2, 2, 99]], "expected": false, "category": "small_nontrivial", "small": true},
+    {"input": [[3, 1, 2, 3, 99]], "expected": false, "category": "all_equal", "small": true},
+    {"input": [[3, 2, 3, 3, 99]], "expected": false, "category": "sorted_asc", "small": true},
+    {"input": [[100, 100, 97, 93, 93, 93, 92, 91, 90, 83, 81, 81, 74, 72, 65, 59, 56, 55, 55, 55, 55, 52, 47, 45, 44, 43, 43, 43, 42, 41, 40, 38, 37, 36, 34, 34, 33, 33, 30, 27, 26, 25, 24, 24, 23, 21, 18, 17, 17, 17, 11, 11, 10, 9, 9, 6, 4, 4, 1, 1]], "expected": true, "category": "sorted_desc", "small": false},
+    {"input": [[2, 1, 1, 2, 1, 1, 1, 1, 2, 1, 1, 1, 1, 2, 1, 1, 2, 2, 2, 2, 1, 1, 2, 1, 1, 1, 2, 1, 1, 2, 1, 1, 1, 2, 2, 1, 2, 2, 1, 1, 2, 1, 2, 1, 1, 1, 1, 1, 2, 1, 2, 2, 2, 1, 1, 1, 2, 1, 1, 1]], "expected": true, "category": "zeros_negatives", "small": false},
+    {"input": [[80, 82, 67, 79, 24, 99, 11, 12, 5, 25, 98, 89, 27, 76, 78, 11, 27, 92, 14, 35, 42, 26, 8, 63, 49, 44, 64, 21, 45, 19, 38, 83, 1, 2, 17, 39]], "expected": true, "category": "random_a", "small": false},
+    {"input": [[48, 48, 14, 73, 69, 70, 63, 91, 93, 93, 41, 59, 24, 10, 24, 22, 72, 91, 55, 91, 4, 22, 49, 21, 93, 94, 100, 59, 62, 50, 89, 23, 24, 44, 22, 89, 35, 74, 61, 82, 72, 32, 10, 47, 49, 77, 81, 26, 42, 10, 6, 77, 32, 57, 7, 18, 53, 64, 65, 93, 52, 50, 68, 74, 67, 36, 87, 15, 33, 45, 40, 44, 27, 43, 60, 20, 16, 38, 5, 47, 53, 14, 72, 96, 89, 22, 12, 68, 18, 79, 26, 94, 3, 24, 38, 13, 76, 67, 47, 52, 60, 26, 10, 98, 19, 73, 85, 1, 5, 33, 54, 55, 4, 88, 78, 18, 38, 78, 52, 39, 8, 50, 80, 22, 53, 14, 88, 52, 33, 12, 24, 72, 35, 20, 3, 77, 50, 26, 79, 10, 32, 46, 69, 6, 69, 12, 95, 40, 3, 61, 12, 67, 21, 18, 97, 2, 88, 54, 2, 97, 34, 97, 6, 3, 93, 83, 85, 76, 39, 36, 59]], "expected": true, "category": "random_b", "small": false},
+    {"input": [[31, 91, 59, 59, 60, 86, 32, 67, 26, 14, 87, 34, 59, 5, 15, 54, 30, 95, 98, 47, 16, 99, 51, 61, 98, 83, 2, 6, 61, 66, 7, 30, 92, 15, 76, 7, 82, 39, 92, 5, 58, 20, 58, 32, 56, 63, 81, 11, 92, 40, 94, 33, 4, 25, 93, 31, 49, 100, 25, 37, 93, 74, 69, 77, 100, 1, 30, 45, 58, 51, 64, 16, 90, 39, 78, 4, 15, 91, 28, 9, 94, 94, 52, 27, 99, 43, 40, 21, 38, 28, 42, 98, 13, 50, 25, 11, 26, 83, 7, 59, 78, 22, 100, 44, 86, 51, 97, 61, 91, 17, 45, 16, 94, 10, 90, 72, 54, 95, 71, 7, 35, 47, 94, 3, 99, 40, 11, 45, 80, 50, 75, 62, 2, 40, 66, 62, 59, 79, 5, 46, 41, 37, 93, 62, 12, 50, 38, 92, 13, 36, 56, 58, 29, 2, 57, 42, 29, 45, 85, 31, 20, 1, 73, 24, 59, 32, 3, 28, 93, 1, 19, 78, 43, 85, 28, 99, 54, 45, 31, 9, 47, 30, 6, 96, 32, 52, 14, 77, 10, 92, 94, 10, 54, 28, 12, 15, 9, 37, 31, 99]], "expected": true, "category": "max_random", "small": false},
+    {"input": [[100, 1, 1, 100, 100, 100, 100, 100, 100, 1, 100, 1, 1, 100, 100, 100, 100, 1, 1, 1, 1, 1, 1, 100, 100, 1, 100, 100, 1, 1, 100, 1, 1, 1, 1, 1, 1, 1, 100, 1, 1, 1, 100, 1, 1, 100, 100, 100, 100, 100, 100, 1, 1, 1, 100, 1, 1, 100, 100, 100, 1, 100, 100, 100, 100, 1, 100, 100, 100, 1, 100, 100, 1, 100, 100, 1, 100, 100, 100, 1, 100, 100, 100, 1, 100, 100, 1, 1, 1, 1, 1, 1, 100, 1, 1, 1, 100, 1, 100, 100, 1, 1, 100, 100, 100, 1, 100, 1, 1, 1, 100, 1, 100, 1, 1, 100, 1, 100, 100, 1, 1, 1, 100, 1, 100, 100, 1, 1, 1, 100, 100, 1, 1, 1, 100, 1, 1, 100, 1, 100, 1, 1, 100, 100, 1, 1, 1, 1, 100, 100, 100, 1, 1, 100, 100, 1, 100, 100, 100, 1, 100, 100, 1, 1, 100, 100, 100, 100, 100, 100, 1, 1, 1, 1, 100, 1, 1, 100, 100, 1, 100, 1, 100, 1, 100, 100, 1, 100, 100, 100, 1, 1, 1, 1, 1, 1, 100, 100, 1, 100]], "expected": true, "category": "max_values", "small": false},
+    {"input": [[2, 2, 2, 2, 2, 100]], "expected": false, "category": "max_worst_case", "small": true},
+    {"input": [[2, 2, 1, 2, 2, 1, 2, 3, 3, 100]], "expected": false, "category": "random_c", "small": true},
+    {"input": [[2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 4]], "expected": false, "category": "boundary_answer", "small": false},
+    {"input": [[3, 3, 2, 2, 2, 3, 3, 2, 2, 2, 3, 3, 2, 2, 2, 3, 3, 2, 2, 2, 3, 3, 2, 2, 2, 3, 3, 2, 2, 2, 3, 3, 2, 2, 2, 3, 3, 2, 2, 2, 3, 3, 2, 2, 2, 3, 3, 2, 2, 2, 3, 3, 2, 2, 2, 3, 3, 2, 2, 2, 3, 3, 2, 2, 2, 3, 3, 2, 2, 2, 3, 3, 2, 2, 2, 3, 3, 2, 2, 2, 3, 3, 2, 2, 2, 3, 3, 2, 2, 2, 3, 3, 2, 2, 2, 3, 3, 2, 2, 2, 3, 3, 2, 2, 2, 3, 3, 2, 2, 2, 3, 3, 2, 2, 2, 3, 3, 2, 2, 2, 3, 3, 2, 2, 2, 3, 3, 2, 2, 2, 3, 3, 2, 2, 2, 3, 3, 2, 2, 2, 3, 3, 2, 2, 2, 3, 3, 2, 2, 2]], "expected": true, "category": "anti_greedy", "small": false}
+  ],
+  "reference_solutions": {
+    "python": "class Solution:\n    def can_split_evenly(self, crates: list[int]) -> bool:\n        total = sum(crates)\n        if total % 2:\n            return False\n        half = total // 2\n        reachable = 1  # bit s is set when some subset sums to s\n        for c in crates:\n            reachable |= reachable << c\n        return bool(reachable >> half & 1)\n",
+    "java": "class Solution {\n    public boolean canSplitEvenly(int[] crates) {\n        int total = 0;\n        for (int c : crates) total += c;\n        if (total % 2 != 0) return false;\n        int half = total / 2;\n        boolean[] can = new boolean[half + 1];\n        can[0] = true;\n        for (int c : crates) {\n            for (int s = half; s >= c; s--) if (can[s - c]) can[s] = true;\n        }\n        return can[half];\n    }\n}\n",
+    "cpp": "#include <vector>\nclass Solution {\npublic:\n    bool canSplitEvenly(std::vector<int>& crates) {\n        int total = 0;\n        for (int c : crates) total += c;\n        if (total % 2 != 0) return false;\n        int half = total / 2;\n        std::vector<bool> can(half + 1, false);\n        can[0] = true;\n        for (int c : crates) {\n            for (int s = half; s >= c; --s) if (can[s - c]) can[s] = true;\n        }\n        return can[half];\n    }\n};\n"
+  },
+  "brute_force": {
+    "language": "python",
+    "source": "class Solution:\n    def can_split_evenly(self, crates):\n        total, n = sum(crates), len(crates)\n        return any(2 * sum(crates[i] for i in range(n) if mask >> i & 1) == total\n                   for mask in range(1 << n))\n",
+    "generated_inputs": [
+      [[10, 5, 7, 5, 1, 1, 6, 5, 12]],
+      [[2, 1, 2, 2, 1, 3, 3, 3, 99]],
+      [[2, 3, 1, 3, 1, 2, 1, 99]],
+      [[3, 3, 2, 1, 2, 1, 3, 99]],
+      [[12, 4]],
+      [[10, 12, 5, 11]],
+      [[9, 12, 7, 1, 12, 6, 6, 5]],
+      [[11, 11, 6]],
+      [[3, 2, 2, 3, 1, 99]],
+      [[4, 10, 5, 5]],
+      [[2, 1, 3, 3, 1, 1, 2, 3, 100]],
+      [[1, 3, 2, 1, 2, 99]],
+      [[7, 6, 7, 2]],
+      [[3, 2, 3, 2, 2, 100]],
+      [[5, 2]],
+      [[10, 8, 9, 1, 3, 4, 6]],
+      [[8]],
+      [[3, 2, 4, 7, 3, 11, 1, 9]],
+      [[2, 2, 1, 3, 2, 3, 3, 1, 2, 99]],
+      [[5, 12, 9]],
+      [[10, 10, 11, 4, 9, 5, 7, 2, 8]],
+      [[11, 5]],
+      [[1, 3, 2, 1, 1, 2, 2, 3, 1, 2, 100]],
+      [[6, 10, 9, 2, 8, 7]],
+      [[9, 5, 2]],
+      [[11, 5, 12]],
+      [[7, 8, 2]],
+      [[3, 2, 1, 1, 3, 3, 2, 3, 100]],
+      [[8, 8]],
+      [[6, 2, 10, 12, 5, 2, 9]],
+      [[9]],
+      [[6, 6]],
+      [[7, 12]],
+      [[3, 2, 3, 100]],
+      [[6, 9]],
+      [[2, 1, 7, 3, 11]],
+      [[12, 2, 7, 5, 4, 4]],
+      [[9, 11, 10, 5, 12, 2, 4, 10]],
+      [[1, 1, 3, 4, 12, 10, 5, 8, 10]],
+      [[8, 12, 10, 8, 10]],
+      [[3, 1, 3, 2, 99]],
+      [[2, 2, 2, 2, 1, 3, 1, 99]],
+      [[6, 10, 10, 3, 10, 3, 4, 9, 3]],
+      [[1, 2, 3, 2, 2, 2, 100]],
+      [[12, 12, 2]],
+      [[10, 1, 6, 11, 1, 2, 4, 5]],
+      [[12, 1, 10, 6, 1, 4]],
+      [[4, 8]],
+      [[8, 7, 10, 9, 12, 10, 11, 3, 12]],
+      [[7, 11, 9, 13, 2]]
+    ]
+  },
+  "wrong_solutions": [
+    {
+      "label": "even-total-is-enough",
+      "language": "python",
+      "source": "class Solution:\n    def can_split_evenly(self, crates):\n        # Assumes any even total can be split.\n        return sum(crates) % 2 == 0\n"
+    },
+    {
+      "label": "lighter-truck-greedy",
+      "language": "python",
+      "source": "class Solution:\n    def can_split_evenly(self, crates):\n        # Greedy: heaviest crates first, each onto the currently lighter truck.\n        a = b = 0\n        for c in sorted(crates, reverse=True):\n            if a <= b:\n                a += c\n            else:\n                b += c\n        return a == b\n"
+    },
+    {
+      "label": "too-slow",
+      "language": "python",
+      "source": "class Solution:\n    def can_split_evenly(self, crates):\n        # Naive: put each crate on either truck, recursively, exponential.\n        total = sum(crates)\n        if total % 2:\n            return False\n\n        def fits(i, left):\n            if left == 0:\n                return True\n            if i == len(crates) or left < 0:\n                return False\n            return fits(i + 1, left - crates[i]) or fits(i + 1, left)\n        return fits(0, total // 2)\n"
+    }
+  ]
+}

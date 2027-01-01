@@ -1,0 +1,12 @@
+class Solution {
+public:
+    bool isMirrorReading(int x) {
+        if (x < 0 || (x % 10 == 0 && x != 0)) return false;
+        int back = 0;
+        while (x > back) {
+            back = back * 10 + x % 10;
+            x /= 10;
+        }
+        return x == back || x == back / 10;
+    }
+};

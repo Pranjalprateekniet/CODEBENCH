@@ -1,0 +1,36 @@
+{
+  "slug": "sort-three-bins",
+  "version": 1,
+  "title": "Sort Three Bins",
+  "difficulty": "medium",
+  "topics": ["two-pointers", "sorting"],
+  "statement_md": "A recycling line carries items tagged `0` (glass), `1` (paper) or `2` (metal). Rearrange the tags so that all `0`s come first, then all `1`s, then all `2`s. Do not use a library sort; a single pass over the line is possible. (A classic version of this task works in place; here you return the result.)",
+  "constraints_md": "- `1 <= items.length <= 10^5`\n- `items[i]` is `0`, `1` or `2`",
+  "examples": [
+    {
+      "input": "items = [2, 0, 1, 2, 0]",
+      "output": "[0, 0, 1, 2, 2]"
+    },
+    {
+      "input": "items = [1]",
+      "output": "[1]"
+    },
+    {
+      "input": "items = [2, 2, 0]",
+      "output": "[0, 2, 2]",
+      "explanation": "Both metal items move behind the glass."
+    }
+  ],
+  "starter_code": {
+    "java": "class Solution {\n    public int[] sortBins(int[] items) {\n        return new int[0];\n    }\n}\n",
+    "python": "class Solution:\n    def sort_bins(self, items: list[int]) -> list[int]:\n        return []\n",
+    "cpp": "#include <vector>\n\nclass Solution {\npublic:\n    std::vector<int> sortBins(std::vector<int>& items) {\n        return {};\n    }\n};\n"
+  },
+  "signature": {
+    "name": "sortBins",
+    "params": [{"name": "items", "type": "int[]"}],
+    "returns": "int[]"
+  },
+  "limits": {"time_ms": 2000, "memory_kb": 262144},
+  "source_metadata": {"name": "CodeBench Original", "licence": "original", "confidence": 1.0}
+}

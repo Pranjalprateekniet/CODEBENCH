@@ -1,0 +1,41 @@
+{
+  "slug": "parcel-van-capacity",
+  "version": 1,
+  "title": "Parcel Van Capacity",
+  "difficulty": "medium",
+  "topics": ["binary-search", "greedy"],
+  "statement_md": "A courier must deliver a queue of parcels, `weights[i]` in order, using one van trip per day over at most `days` days. Each day the van takes parcels from the front of the queue, in order, as long as their total weight stays within the van's capacity; a parcel is never split or skipped.\n\nReturn the smallest whole-number capacity that lets every parcel go out within `days` days.",
+  "constraints_md": "- `1 <= days <= weights.length <= 5 * 10^4`\n- `1 <= weights[i] <= 500`",
+  "examples": [
+    {
+      "input": "weights = [3, 2, 2, 4, 1, 4], days = 3",
+      "output": "6",
+      "explanation": "Capacity 8 gives trips [3, 2, 2], [4, 1], [4]: three days. Capacity 7 needs four."
+    },
+    {
+      "input": "weights = [5, 9, 1], days = 1",
+      "output": "15",
+      "explanation": "One day: everything goes at once."
+    },
+    {
+      "input": "weights = [7, 2, 3], days = 3",
+      "output": "7",
+      "explanation": "Each parcel gets its own day; the heaviest sets the capacity."
+    }
+  ],
+  "starter_code": {
+    "java": "class Solution {\n    public int minCapacity(int[] weights, int days) {\n        return 0;\n    }\n}\n",
+    "python": "class Solution:\n    def min_capacity(self, weights: list[int], days: int) -> int:\n        return 0\n",
+    "cpp": "#include <vector>\n\nclass Solution {\npublic:\n    int minCapacity(std::vector<int>& weights, int days) {\n        return 0;\n    }\n};\n"
+  },
+  "signature": {
+    "name": "minCapacity",
+    "params": [
+      {"name": "weights", "type": "int[]"},
+      {"name": "days", "type": "int"}
+    ],
+    "returns": "int"
+  },
+  "limits": {"time_ms": 2000, "memory_kb": 262144},
+  "source_metadata": {"name": "CodeBench Original", "licence": "original", "confidence": 1.0}
+}

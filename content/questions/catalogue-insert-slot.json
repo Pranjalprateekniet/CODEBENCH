@@ -1,0 +1,41 @@
+{
+  "slug": "catalogue-insert-slot",
+  "version": 1,
+  "title": "Catalogue Insert Slot",
+  "difficulty": "easy",
+  "topics": ["binary-search", "arrays"],
+  "statement_md": "A library catalogue lists call numbers in strictly increasing order: `nums` has no repeats. A librarian looks up the call number `target`.\n\nIf `target` is in the catalogue, return its index. Otherwise return the index where it would have to be inserted to keep the catalogue in order. Aim for `O(log n)` time.",
+  "constraints_md": "- `1 <= nums.length <= 10^4`\n- `-10^9 <= nums[i], target <= 10^9`\n- `nums` is strictly increasing",
+  "examples": [
+    {
+      "input": "nums = [2, 5, 8, 12], target = 8",
+      "output": "2",
+      "explanation": "8 is at index 2."
+    },
+    {
+      "input": "nums = [2, 5, 8, 12], target = 6",
+      "output": "2",
+      "explanation": "6 is missing; it belongs between 5 and 8, at index 2."
+    },
+    {
+      "input": "nums = [-4], target = -9",
+      "output": "0",
+      "explanation": "-9 is smaller than everything, so it goes first."
+    }
+  ],
+  "starter_code": {
+    "java": "class Solution {\n    public int insertSlot(int[] nums, int target) {\n        return 0;\n    }\n}\n",
+    "python": "class Solution:\n    def insert_slot(self, nums: list[int], target: int) -> int:\n        return 0\n",
+    "cpp": "#include <vector>\n\nclass Solution {\npublic:\n    int insertSlot(std::vector<int>& nums, int target) {\n        return 0;\n    }\n};\n"
+  },
+  "signature": {
+    "name": "insertSlot",
+    "params": [
+      {"name": "nums", "type": "int[]"},
+      {"name": "target", "type": "int"}
+    ],
+    "returns": "int"
+  },
+  "limits": {"time_ms": 2000, "memory_kb": 262144},
+  "source_metadata": {"name": "CodeBench Original", "licence": "original", "confidence": 1.0}
+}

@@ -1,0 +1,38 @@
+{
+  "slug": "clear-path-length",
+  "version": 1,
+  "title": "Clear Path Length",
+  "difficulty": "medium",
+  "topics": ["graphs", "bfs"],
+  "statement_md": "A square courtyard is an `n x n` grid: `0` is open paving and `1` is a planter. A visitor enters at the top-left cell and must reach the bottom-right cell, stepping between open cells that touch on a side or a corner (8 directions).\n\nReturn the number of cells on the shortest such route, counting both ends, or `-1` if no route exists (including when either end cell is a planter).",
+  "constraints_md": "- `1 <= n <= 200`\n- `grid` is `n x n`\n- `grid[i][j]` is `0` or `1`",
+  "examples": [
+    {
+      "input": "grid = [[0, 0, 1, 0], [1, 1, 0, 1], [1, 1, 0, 0], [1, 1, 1, 0]]",
+      "output": "5",
+      "explanation": "Diagonal steps make the route 4 cells long."
+    },
+    {
+      "input": "grid = [[1, 0], [0, 0]]",
+      "output": "-1",
+      "explanation": "The start cell is blocked."
+    },
+    {
+      "input": "grid = [[0]]",
+      "output": "1",
+      "explanation": "A single open cell is a route of length 1."
+    }
+  ],
+  "starter_code": {
+    "java": "class Solution {\n    public int clearPathLength(int[][] grid) {\n        return 0;\n    }\n}\n",
+    "python": "class Solution:\n    def clear_path_length(self, grid: list[list[int]]) -> int:\n        return 0\n",
+    "cpp": "#include <vector>\n\nclass Solution {\npublic:\n    int clearPathLength(std::vector<std::vector<int>>& grid) {\n        return 0;\n    }\n};\n"
+  },
+  "signature": {
+    "name": "clearPathLength",
+    "params": [{"name": "grid", "type": "int[][]"}],
+    "returns": "int"
+  },
+  "limits": {"time_ms": 2000, "memory_kb": 262144},
+  "source_metadata": {"name": "CodeBench Original", "licence": "original", "confidence": 1.0}
+}

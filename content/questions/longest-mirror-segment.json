@@ -1,0 +1,37 @@
+{
+  "slug": "longest-mirror-segment",
+  "version": 1,
+  "title": "Longest Mirror Segment",
+  "difficulty": "medium",
+  "topics": ["strings", "two-pointers", "dynamic-programming"],
+  "statement_md": "A text restorer looks for the longest unbroken stretch of a manuscript line that reads the same forwards and backwards. Given a lowercase string `s`, find its longest contiguous substring that is a palindrome.\n\nIf several palindromic substrings share the greatest length, return the one that starts earliest (smallest starting index).",
+  "constraints_md": "- `1 <= s.length <= 1500`\n- `s` contains only lowercase English letters",
+  "examples": [
+    {
+      "input": "s = \"racecars\"",
+      "output": "\"racecar\""
+    },
+    {
+      "input": "s = \"abcd\"",
+      "output": "\"a\"",
+      "explanation": "Every single letter is a palindrome; the earliest is `a`."
+    },
+    {
+      "input": "s = \"xaabbz\"",
+      "output": "\"aa\"",
+      "explanation": "`aa` and `bb` both have length 2; `aa` starts first."
+    }
+  ],
+  "starter_code": {
+    "java": "class Solution {\n    public String longestMirror(String s) {\n        return \"\";\n    }\n}\n",
+    "python": "class Solution:\n    def longest_mirror(self, s: str) -> str:\n        return \"\"\n",
+    "cpp": "#include <string>\n\nclass Solution {\npublic:\n    std::string longestMirror(std::string s) {\n        return \"\";\n    }\n};\n"
+  },
+  "signature": {
+    "name": "longestMirror",
+    "params": [{"name": "s", "type": "String"}],
+    "returns": "String"
+  },
+  "limits": {"time_ms": 2000, "memory_kb": 262144},
+  "source_metadata": {"name": "CodeBench Original", "licence": "original", "confidence": 1.0}
+}

@@ -1,0 +1,37 @@
+{
+  "slug": "single-trade-profit",
+  "version": 1,
+  "title": "Single Trade Profit",
+  "difficulty": "easy",
+  "topics": ["arrays", "greedy"],
+  "statement_md": "A trader tracks the closing price of one commodity for a run of days: `prices[i]` is the price on day `i`. They may make at most one trade: buy one unit on some day and sell it on a strictly later day.\n\nReturn the largest profit (sell price minus buy price) that one trade can make. If no trade makes money, return `0`.",
+  "constraints_md": "- `1 <= prices.length <= 10^5`\n- `0 <= prices[i] <= 10^5`",
+  "examples": [
+    {
+      "input": "prices = [6, 2, 9, 4, 1, 5]",
+      "output": "7",
+      "explanation": "Buy on day 1 at 2 and sell on day 2 at 9."
+    },
+    {
+      "input": "prices = [9, 7, 4, 2]",
+      "output": "0",
+      "explanation": "Prices only fall, so the best choice is not to trade."
+    },
+    {
+      "input": "prices = [3, 3, 8]",
+      "output": "5"
+    }
+  ],
+  "starter_code": {
+    "java": "class Solution {\n    public int bestTradeProfit(int[] prices) {\n        return 0;\n    }\n}\n",
+    "python": "class Solution:\n    def best_trade_profit(self, prices: list[int]) -> int:\n        return 0\n",
+    "cpp": "#include <vector>\n\nclass Solution {\npublic:\n    int bestTradeProfit(std::vector<int>& prices) {\n        return 0;\n    }\n};\n"
+  },
+  "signature": {
+    "name": "bestTradeProfit",
+    "params": [{"name": "prices", "type": "int[]"}],
+    "returns": "int"
+  },
+  "limits": {"time_ms": 2000, "memory_kb": 262144},
+  "source_metadata": {"name": "CodeBench Original", "licence": "original", "confidence": 1.0}
+}

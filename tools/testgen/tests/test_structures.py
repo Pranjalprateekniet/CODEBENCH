@@ -13,7 +13,9 @@ from shapes.registry import (
     EdgeList,
     Grid,
     Int,
+    Intervals,
     LinkedList,
+    Ragged,
     Rotated,
     SortedDistinct,
     check_shape,
@@ -28,6 +30,8 @@ SHAPES = {
     "graph_chain": EdgeList(nodes=(1, 2000), edges=(0, 4000), chain=True, order="to_from"),
     "rotated": Rotated(SortedDistinct(Int(-10**9, 10**9), length=(1, 3000))),
     "grid": Grid(rows=(1, 40), cols=(1, 40)),
+    "intervals": Intervals(Int(0, 10**6), count=(1, 3000)),
+    "ragged": Ragged(Int(-50, 50), rows=(1, 500), total=(0, 3000)),
 }
 
 
@@ -128,3 +132,28 @@ def test_max_n_caps_max_slots_but_not_worst_case():
     assert len(shape.generate("max_values", rng)) == 100
     assert len(shape.generate("max_worst_case", rng)) == 5000
     assert shape.is_valid([0] * 5000)  # validity still follows the real constraint
+
+
+def test_intervals_slots_and_validity():
+    shape = SHAPES["intervals"]
+    rng = random.Random(0)
+    disjoint = sorted(shape.generate("max_worst_case", rng))
+    assert len(disjoint) == 3000
+    assert all(a[1] < b[0] for a, b in zip(disjoint, disjoint[1:]))  # no overlap, no touch
+    assert len({tuple(p) for p in shape.generate("all_equal", rng)}) == 1
+    starts = [p[0] for p in shape.generate("sorted_asc", rng)]
+    assert starts == sorted(starts)
+    assert not shape.is_valid([[3, 2]])  # start after end
+    assert not shape.is_valid([[1, 2, 3]])
+
+
+def test_ragged_slots_and_validity():
+    shape = SHAPES["ragged"]
+    rng = random.Random(0)
+    assert len({len(r) for r in shape.generate("all_equal", rng)}) == 1
+    grow = [len(r) for r in shape.generate("sorted_asc", rng)]
+    assert grow == sorted(grow)
+    long_row = shape.generate("max_worst_case", rng)
+    assert len(long_row[0]) == 3000 and all(not r for r in long_row[1:])
+    assert shape.is_valid([[1, 2], [], [3]])  # rows may differ in length
+    assert not shape.is_valid([[1, 99]])  # value out of range

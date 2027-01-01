@@ -1,0 +1,36 @@
+{
+  "slug": "next-lock-combination",
+  "version": 1,
+  "title": "Next Lock Combination",
+  "difficulty": "medium",
+  "topics": ["arrays", "two-pointers"],
+  "statement_md": "A puzzle lock cycles through every arrangement of its dials in dictionary order. The dials show `dials`, a list of numbers (repeats allowed). Arrangements are compared position by position from the left, so `[1, 3, 2]` comes before `[2, 1, 3]`.\n\nReturn the arrangement of the same numbers that comes right after `dials` in this order. If `dials` is already the last arrangement (non-increasing), wrap around to the first one (non-decreasing). (A classic version of this task works in place; here you return the result.)",
+  "constraints_md": "- `1 <= dials.length <= 5 * 10^4`\n- `0 <= dials[i] <= 100`",
+  "examples": [
+    {
+      "input": "dials = [1, 3, 2]",
+      "output": "[2, 1, 3]"
+    },
+    {
+      "input": "dials = [5, 4, 4]",
+      "output": "[4, 4, 5]",
+      "explanation": "[5, 4, 4] is the last arrangement, so it wraps to the first."
+    },
+    {
+      "input": "dials = [2, 2, 7, 1]",
+      "output": "[2, 7, 1, 2]"
+    }
+  ],
+  "starter_code": {
+    "java": "class Solution {\n    public int[] nextCombination(int[] dials) {\n        return new int[0];\n    }\n}\n",
+    "python": "class Solution:\n    def next_combination(self, dials: list[int]) -> list[int]:\n        return []\n",
+    "cpp": "#include <vector>\n\nclass Solution {\npublic:\n    std::vector<int> nextCombination(std::vector<int>& dials) {\n        return {};\n    }\n};\n"
+  },
+  "signature": {
+    "name": "nextCombination",
+    "params": [{"name": "dials", "type": "int[]"}],
+    "returns": "int[]"
+  },
+  "limits": {"time_ms": 2000, "memory_kb": 262144},
+  "source_metadata": {"name": "CodeBench Original", "licence": "original", "confidence": 1.0}
+}

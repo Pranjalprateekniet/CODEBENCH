@@ -36,6 +36,8 @@ tools/testgen/
     arrays.py        Array(elem), Permutation, Matrix(elem)
     ordered.py       SortedDistinct, Rotated(SortedDistinct)  (split from arrays.py for size)
     graphs.py        EdgeList (n + edges on int[][]), Grid
+    intervals.py     Intervals ([start, end] pairs on int[][])
+    ragged.py        Ragged (int lists of varying lengths on int[][])
     trees.py         BinaryTree, Bst (level-order with null)
     lists.py         LinkedList
   engine.py          builds the 17 inputs for one problem

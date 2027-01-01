@@ -1,0 +1,40 @@
+{
+  "slug": "top-k-requested-items",
+  "version": 1,
+  "title": "Top K Requested Items",
+  "difficulty": "medium",
+  "topics": ["hashing", "heap", "sorting"],
+  "statement_md": "A library logs each book request as the book's catalogue number: `requests[i]` is the number of the `i`-th requested book. Given `k`, return the `k` catalogue numbers that were requested most often.\n\nThe log is such that the answer is unique: every number in the top `k` was requested strictly more often than every number outside it. You may return the `k` numbers in any order.",
+  "constraints_md": "- `1 <= requests.length <= 10^5`\n- `-10^4 <= requests[i] <= 10^4`\n- `1 <= k <=` number of distinct values in `requests`\n- the set of the `k` most requested numbers is unique",
+  "examples": [
+    {
+      "input": "requests = [5, 5, 5, 2, 2, 9], k = 2",
+      "output": "[5, 2]",
+      "explanation": "5 was requested three times and 2 twice; 9 only once."
+    },
+    {
+      "input": "requests = [7], k = 1",
+      "output": "[7]"
+    },
+    {
+      "input": "requests = [4, -1, -1, 4, 4, 3], k = 1",
+      "output": "[4]",
+      "explanation": "4 was requested three times, more than -1 and 3."
+    }
+  ],
+  "starter_code": {
+    "java": "class Solution {\n    public int[] topRequested(int[] requests, int k) {\n        return new int[0];\n    }\n}\n",
+    "python": "class Solution:\n    def top_requested(self, requests: list[int], k: int) -> list[int]:\n        return []\n",
+    "cpp": "#include <vector>\n\nclass Solution {\npublic:\n    std::vector<int> topRequested(std::vector<int>& requests, int k) {\n        return {};\n    }\n};\n"
+  },
+  "signature": {
+    "name": "topRequested",
+    "params": [
+      {"name": "requests", "type": "int[]"},
+      {"name": "k", "type": "int"}
+    ],
+    "returns": "int[]"
+  },
+  "limits": {"time_ms": 2000, "memory_kb": 262144},
+  "source_metadata": {"name": "CodeBench Original", "licence": "original", "confidence": 1.0}
+}

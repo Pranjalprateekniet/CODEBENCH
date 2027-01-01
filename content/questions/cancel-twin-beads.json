@@ -1,0 +1,38 @@
+{
+  "slug": "cancel-twin-beads",
+  "version": 1,
+  "title": "Cancel Twin Beads",
+  "difficulty": "easy",
+  "topics": ["stack", "strings"],
+  "statement_md": "A string of beads is written as lowercase letters, one per bead. Whenever two neighbouring beads have the same letter, both vanish and the beads on either side become neighbours. This repeats until no two neighbouring beads match.\n\nReturn the final string. The result does not depend on the order in which pairs vanish, and it may be empty.",
+  "constraints_md": "- `1 <= s.length <= 10^5`\n- `s` contains only lowercase English letters",
+  "examples": [
+    {
+      "input": "s = \"cabbad\"",
+      "output": "\"cd\"",
+      "explanation": "`bb` vanishes, which brings the two `a`s together, and they vanish too."
+    },
+    {
+      "input": "s = \"xyz\"",
+      "output": "\"xyz\"",
+      "explanation": "No two neighbours match."
+    },
+    {
+      "input": "s = \"aaa\"",
+      "output": "\"a\"",
+      "explanation": "One pair vanishes and a single `a` is left."
+    }
+  ],
+  "starter_code": {
+    "java": "class Solution {\n    public String collapseTwins(String s) {\n        return \"\";\n    }\n}\n",
+    "python": "class Solution:\n    def collapse_twins(self, s: str) -> str:\n        return \"\"\n",
+    "cpp": "#include <string>\n\nclass Solution {\npublic:\n    std::string collapseTwins(std::string s) {\n        return \"\";\n    }\n};\n"
+  },
+  "signature": {
+    "name": "collapseTwins",
+    "params": [{"name": "s", "type": "String"}],
+    "returns": "String"
+  },
+  "limits": {"time_ms": 2000, "memory_kb": 262144},
+  "source_metadata": {"name": "CodeBench Original", "licence": "original", "confidence": 1.0}
+}

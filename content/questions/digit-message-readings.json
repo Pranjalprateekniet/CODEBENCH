@@ -1,0 +1,38 @@
+{
+  "slug": "digit-message-readings",
+  "version": 1,
+  "title": "Digit Message Readings",
+  "difficulty": "medium",
+  "topics": ["dynamic-programming", "strings"],
+  "statement_md": "A spy encodes messages by replacing each letter with its position in the alphabet: `A` becomes `1`, `B` becomes `2`, ..., `Z` becomes `26`, then joins the numbers with no separators. The intercepted digit string `s` may therefore be read in several ways; a code never has a leading zero (`06` is not a letter).\n\nReturn the number of different letter messages that `s` can be read as, or `0` if it cannot be read at all. The inputs are chosen so the answer fits in a 32-bit signed integer.",
+  "constraints_md": "- `1 <= s.length <= 100`\n- `s` contains only digits\n- the answer is at most `2^31 - 1`",
+  "examples": [
+    {
+      "input": "s = \"113\"",
+      "output": "3",
+      "explanation": "1 1 3, 11 3 and 1 13."
+    },
+    {
+      "input": "s = \"2101\"",
+      "output": "1",
+      "explanation": "Only 2 10 1 works: `21 01` would need a code with a leading zero."
+    },
+    {
+      "input": "s = \"40\"",
+      "output": "0",
+      "explanation": "`40` is not a letter and `0` alone is not either."
+    }
+  ],
+  "starter_code": {
+    "java": "class Solution {\n    public int countReadings(String s) {\n        return 0;\n    }\n}\n",
+    "python": "class Solution:\n    def count_readings(self, s: str) -> int:\n        return 0\n",
+    "cpp": "#include <string>\n\nclass Solution {\npublic:\n    int countReadings(std::string s) {\n        return 0;\n    }\n};\n"
+  },
+  "signature": {
+    "name": "countReadings",
+    "params": [{"name": "s", "type": "String"}],
+    "returns": "int"
+  },
+  "limits": {"time_ms": 2000, "memory_kb": 262144},
+  "source_metadata": {"name": "CodeBench Original", "licence": "original", "confidence": 1.0}
+}

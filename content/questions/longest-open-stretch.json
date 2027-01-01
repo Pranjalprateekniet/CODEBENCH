@@ -1,0 +1,40 @@
+{
+  "slug": "longest-open-stretch",
+  "version": 1,
+  "title": "Longest Open Stretch",
+  "difficulty": "medium",
+  "topics": ["sliding-window", "arrays"],
+  "statement_md": "A row of shop fronts is described by `fronts`: `1` means open and `0` means shuttered. The town may pay to reopen at most `k` shuttered fronts.\n\nReturn the length of the longest run of consecutive fronts that can all be open.",
+  "constraints_md": "- `1 <= fronts.length <= 10^5`\n- `fronts[i]` is `0` or `1`\n- `0 <= k <= fronts.length`",
+  "examples": [
+    {
+      "input": "fronts = [1, 1, 0, 0, 1, 1, 0], k = 2",
+      "output": "6",
+      "explanation": "Reopen the shuttered fronts at positions 3 and 4."
+    },
+    {
+      "input": "fronts = [0, 0], k = 0",
+      "output": "0"
+    },
+    {
+      "input": "fronts = [1, 0, 1, 1, 0, 1], k = 0",
+      "output": "2",
+      "explanation": "With no reopening allowed, the longest open run is 2."
+    }
+  ],
+  "starter_code": {
+    "java": "class Solution {\n    public int longestOpen(int[] fronts, int k) {\n        return 0;\n    }\n}\n",
+    "python": "class Solution:\n    def longest_open(self, fronts: list[int], k: int) -> int:\n        return 0\n",
+    "cpp": "#include <vector>\n\nclass Solution {\npublic:\n    int longestOpen(std::vector<int>& fronts, int k) {\n        return 0;\n    }\n};\n"
+  },
+  "signature": {
+    "name": "longestOpen",
+    "params": [
+      {"name": "fronts", "type": "int[]"},
+      {"name": "k", "type": "int"}
+    ],
+    "returns": "int"
+  },
+  "limits": {"time_ms": 2000, "memory_kb": 262144},
+  "source_metadata": {"name": "CodeBench Original", "licence": "original", "confidence": 1.0}
+}

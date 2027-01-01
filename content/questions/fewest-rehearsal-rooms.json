@@ -1,0 +1,37 @@
+{
+  "slug": "fewest-rehearsal-rooms",
+  "version": 1,
+  "title": "Fewest Rehearsal Rooms",
+  "difficulty": "medium",
+  "topics": ["heap", "sorting", "greedy"],
+  "statement_md": "A music school books rehearsals as `[start, end]` pairs: a rehearsal occupies a room from time `start` up to, but not including, time `end`. A room can host one rehearsal at a time; a rehearsal that starts exactly when another ends may use the same room.\n\nReturn the fewest rooms needed to host every rehearsal.",
+  "constraints_md": "- `1 <= bookings.length <= 2 * 10^4`\n- `0 <= start < end <= 10^6`",
+  "examples": [
+    {
+      "input": "bookings = [[1, 5], [2, 6], [5, 8]]",
+      "output": "2",
+      "explanation": "[1, 5] and [2, 6] overlap; [5, 8] can reuse the room [1, 5] frees at time 5."
+    },
+    {
+      "input": "bookings = [[3, 4]]",
+      "output": "1"
+    },
+    {
+      "input": "bookings = [[0, 10], [1, 2], [3, 4], [2, 3]]",
+      "output": "2",
+      "explanation": "[0, 10] needs its own room; the other three run back to back in a second room."
+    }
+  ],
+  "starter_code": {
+    "java": "class Solution {\n    public int fewestRooms(int[][] bookings) {\n        return 0;\n    }\n}\n",
+    "python": "class Solution:\n    def fewest_rooms(self, bookings: list[list[int]]) -> int:\n        return 0\n",
+    "cpp": "#include <vector>\n\nclass Solution {\npublic:\n    int fewestRooms(std::vector<std::vector<int>>& bookings) {\n        return 0;\n    }\n};\n"
+  },
+  "signature": {
+    "name": "fewestRooms",
+    "params": [{"name": "bookings", "type": "int[][]"}],
+    "returns": "int"
+  },
+  "limits": {"time_ms": 2000, "memory_kb": 262144},
+  "source_metadata": {"name": "CodeBench Original", "licence": "original", "confidence": 1.0}
+}

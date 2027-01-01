@@ -1,0 +1,37 @@
+{
+  "slug": "count-land-masses",
+  "version": 1,
+  "title": "Count Land Masses",
+  "difficulty": "medium",
+  "topics": ["graphs", "bfs"],
+  "statement_md": "A survey drone photographs a stretch of ocean and turns the picture into a grid: `1` marks a land cell and `0` marks a water cell.\n\nTwo land cells belong to the same land mass when they share a side (up, down, left or right). Cells that only touch at a corner are not connected. Everything outside the grid is water.\n\nReturn the number of separate land masses in the grid.",
+  "constraints_md": "- `1 <= grid.length, grid[i].length <= 200`\n- every row has the same length\n- `grid[i][j]` is `0` or `1`",
+  "examples": [
+    {
+      "input": "grid = [[1, 1, 0, 0], [0, 1, 0, 1], [1, 0, 0, 1]]",
+      "output": "3",
+      "explanation": "The top-left group of three cells, the two cells on the right edge, and the single cell at the bottom left."
+    },
+    {
+      "input": "grid = [[0, 0], [0, 0]]",
+      "output": "0"
+    },
+    {
+      "input": "grid = [[1, 0, 1], [1, 1, 1], [0, 0, 0]]",
+      "output": "1",
+      "explanation": "The two top corners are joined through the middle row."
+    }
+  ],
+  "starter_code": {
+    "java": "class Solution {\n    public int countLandMasses(int[][] grid) {\n        return 0;\n    }\n}\n",
+    "python": "class Solution:\n    def count_land_masses(self, grid: list[list[int]]) -> int:\n        return 0\n",
+    "cpp": "#include <vector>\n\nclass Solution {\npublic:\n    int countLandMasses(std::vector<std::vector<int>>& grid) {\n        return 0;\n    }\n};\n"
+  },
+  "signature": {
+    "name": "countLandMasses",
+    "params": [{"name": "grid", "type": "int[][]"}],
+    "returns": "int"
+  },
+  "limits": {"time_ms": 2000, "memory_kb": 262144},
+  "source_metadata": {"name": "CodeBench Original", "licence": "original", "confidence": 1.0}
+}

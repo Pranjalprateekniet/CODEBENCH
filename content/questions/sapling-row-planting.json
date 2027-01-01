@@ -1,0 +1,40 @@
+{
+  "slug": "sapling-row-planting",
+  "version": 1,
+  "title": "Sapling Row Planting",
+  "difficulty": "easy",
+  "topics": ["greedy", "arrays"],
+  "statement_md": "A nursery has a single row of plots. `plots[i]` is `1` if plot `i` already holds a sapling and `0` if it is empty. Saplings need room: no two saplings may ever stand in neighbouring plots, and the current row already obeys this rule.\n\nDecide whether `n` new saplings can be planted in empty plots without breaking the rule. Return `true` if they can, otherwise `false`.",
+  "constraints_md": "- `1 <= plots.length <= 5 * 10^4`\n- `plots[i]` is `0` or `1`\n- no two adjacent plots are both `1`\n- `0 <= n <= plots.length`",
+  "examples": [
+    {
+      "input": "plots = [1, 0, 0, 0, 0, 1], n = 1",
+      "output": "true",
+      "explanation": "The four empty plots between the saplings fit only one more."
+    },
+    {
+      "input": "plots = [0, 0, 1, 0, 0], n = 3",
+      "output": "false",
+      "explanation": "Each end has two empty plots, room for one sapling each: two in total, not three."
+    },
+    {
+      "input": "plots = [0], n = 1",
+      "output": "true"
+    }
+  ],
+  "starter_code": {
+    "java": "class Solution {\n    public boolean canPlant(int[] plots, int n) {\n        return false;\n    }\n}\n",
+    "python": "class Solution:\n    def can_plant(self, plots: list[int], n: int) -> bool:\n        return False\n",
+    "cpp": "#include <vector>\n\nclass Solution {\npublic:\n    bool canPlant(std::vector<int>& plots, int n) {\n        return false;\n    }\n};\n"
+  },
+  "signature": {
+    "name": "canPlant",
+    "params": [
+      {"name": "plots", "type": "int[]"},
+      {"name": "n", "type": "int"}
+    ],
+    "returns": "boolean"
+  },
+  "limits": {"time_ms": 2000, "memory_kb": 262144},
+  "source_metadata": {"name": "CodeBench Original", "licence": "original", "confidence": 1.0}
+}

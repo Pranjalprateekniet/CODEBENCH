@@ -1,0 +1,40 @@
+{
+  "slug": "cheap-basket-runs",
+  "version": 1,
+  "title": "Cheap Basket Runs",
+  "difficulty": "medium",
+  "topics": ["sliding-window", "two-pointers"],
+  "statement_md": "A shopper walks along a shelf of items with positive prices, `prices[i]`. A *basket run* is a stretch of one or more consecutive items. Its cost is the product of its prices.\n\nReturn the number of basket runs whose product is strictly less than `k`.",
+  "constraints_md": "- `1 <= prices.length <= 3 * 10^4`\n- `1 <= prices[i] <= 1000`\n- `0 <= k <= 10^6`",
+  "examples": [
+    {
+      "input": "prices = [10, 5, 2, 6], k = 100",
+      "output": "8",
+      "explanation": "The runs [10], [5], [2], [6], [10, 5], [5, 2], [2, 6] and [5, 2, 6] are all below 100."
+    },
+    {
+      "input": "prices = [1, 2, 3], k = 0",
+      "output": "0",
+      "explanation": "No product of positive integers is below 1."
+    },
+    {
+      "input": "prices = [2, 2, 3], k = 6",
+      "output": "4"
+    }
+  ],
+  "starter_code": {
+    "java": "class Solution {\n    public int countCheapRuns(int[] prices, int k) {\n        return 0;\n    }\n}\n",
+    "python": "class Solution:\n    def count_cheap_runs(self, prices: list[int], k: int) -> int:\n        return 0\n",
+    "cpp": "#include <vector>\n\nclass Solution {\npublic:\n    int countCheapRuns(std::vector<int>& prices, int k) {\n        return 0;\n    }\n};\n"
+  },
+  "signature": {
+    "name": "countCheapRuns",
+    "params": [
+      {"name": "prices", "type": "int[]"},
+      {"name": "k", "type": "int"}
+    ],
+    "returns": "int"
+  },
+  "limits": {"time_ms": 2000, "memory_kb": 262144},
+  "source_metadata": {"name": "CodeBench Original", "licence": "original", "confidence": 1.0}
+}

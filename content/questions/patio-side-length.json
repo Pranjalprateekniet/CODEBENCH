@@ -1,0 +1,37 @@
+{
+  "slug": "patio-side-length",
+  "version": 1,
+  "title": "Patio Side Length",
+  "difficulty": "easy",
+  "topics": ["binary-search", "math"],
+  "statement_md": "A builder has `x` square tiles and wants to lay the largest square patio possible, `s` tiles by `s` tiles, without cutting tiles. Leftover tiles are fine.\n\nReturn the largest integer `s` with `s * s <= x`. Do not use a built-in square root or power function.",
+  "constraints_md": "- `0 <= x <= 2^31 - 1`",
+  "examples": [
+    {
+      "input": "x = 17",
+      "output": "4",
+      "explanation": "A 4 by 4 patio uses 16 tiles; 5 by 5 would need 25."
+    },
+    {
+      "input": "x = 0",
+      "output": "0"
+    },
+    {
+      "input": "x = 81",
+      "output": "9",
+      "explanation": "81 tiles make exactly a 9 by 9 patio."
+    }
+  ],
+  "starter_code": {
+    "java": "class Solution {\n    public int patioSide(int x) {\n        return 0;\n    }\n}\n",
+    "python": "class Solution:\n    def patio_side(self, x: int) -> int:\n        return 0\n",
+    "cpp": "class Solution {\npublic:\n    int patioSide(int x) {\n        return 0;\n    }\n};\n"
+  },
+  "signature": {
+    "name": "patioSide",
+    "params": [{"name": "x", "type": "int"}],
+    "returns": "int"
+  },
+  "limits": {"time_ms": 2000, "memory_kb": 262144},
+  "source_metadata": {"name": "CodeBench Original", "licence": "original", "confidence": 1.0}
+}

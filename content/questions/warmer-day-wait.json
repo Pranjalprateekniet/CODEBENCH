@@ -1,0 +1,37 @@
+{
+  "slug": "warmer-day-wait",
+  "version": 1,
+  "title": "Warmer Day Wait",
+  "difficulty": "medium",
+  "topics": ["stack", "arrays"],
+  "statement_md": "A weather station logs one temperature per day, `temps[i]` for day `i`. For each day, find how many days you would have to wait for a strictly warmer day.\n\nReturn an array where entry `i` is that number of days, or `0` if no later day is warmer.",
+  "constraints_md": "- `1 <= temps.length <= 5 * 10^4`\n- `30 <= temps[i] <= 100`",
+  "examples": [
+    {
+      "input": "temps = [50, 48, 52, 49, 60]",
+      "output": "[2, 1, 2, 1, 0]",
+      "explanation": "Day 0 (50) waits 2 days for 52; day 4 is never beaten."
+    },
+    {
+      "input": "temps = [70]",
+      "output": "[0]"
+    },
+    {
+      "input": "temps = [40, 40, 41]",
+      "output": "[2, 1, 0]",
+      "explanation": "Equal temperatures do not count as warmer."
+    }
+  ],
+  "starter_code": {
+    "java": "class Solution {\n    public int[] waitForWarmer(int[] temps) {\n        return new int[0];\n    }\n}\n",
+    "python": "class Solution:\n    def wait_for_warmer(self, temps: list[int]) -> list[int]:\n        return []\n",
+    "cpp": "#include <vector>\n\nclass Solution {\npublic:\n    std::vector<int> waitForWarmer(std::vector<int>& temps) {\n        return {};\n    }\n};\n"
+  },
+  "signature": {
+    "name": "waitForWarmer",
+    "params": [{"name": "temps", "type": "int[]"}],
+    "returns": "int[]"
+  },
+  "limits": {"time_ms": 2000, "memory_kb": 262144},
+  "source_metadata": {"name": "CodeBench Original", "licence": "original", "confidence": 1.0}
+}

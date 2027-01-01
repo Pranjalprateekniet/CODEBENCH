@@ -1,0 +1,38 @@
+{
+  "slug": "ledger-grid-lookup",
+  "version": 1,
+  "title": "Ledger Grid Lookup",
+  "difficulty": "medium",
+  "topics": ["binary-search", "matrix"],
+  "statement_md": "An archive stores account numbers in an `m x n` grid. Reading the grid row by row, left to right and top to bottom, gives the numbers in strictly increasing order: each row is increasing, and each row starts above where the previous row ended.\n\nReturn `true` if `target` is in the grid, otherwise `false`. Aim for `O(log(m * n))` time.",
+  "constraints_md": "- `1 <= m, n <= 100`\n- `-10^9 <= grid[i][j], target <= 10^9`\n- the grid is strictly increasing in row-major order",
+  "examples": [
+    {
+      "input": "grid = [[2, 5, 8], [11, 14, 20], [23, 40, 41]], target = 14",
+      "output": "true"
+    },
+    {
+      "input": "grid = [[2, 5, 8], [11, 14, 20], [23, 40, 41]], target = 9",
+      "output": "false"
+    },
+    {
+      "input": "grid = [[-3]], target = -3",
+      "output": "true"
+    }
+  ],
+  "starter_code": {
+    "java": "class Solution {\n    public boolean inLedger(int[][] grid, int target) {\n        return false;\n    }\n}\n",
+    "python": "class Solution:\n    def in_ledger(self, grid: list[list[int]], target: int) -> bool:\n        return False\n",
+    "cpp": "#include <vector>\n\nclass Solution {\npublic:\n    bool inLedger(std::vector<std::vector<int>>& grid, int target) {\n        return false;\n    }\n};\n"
+  },
+  "signature": {
+    "name": "inLedger",
+    "params": [
+      {"name": "grid", "type": "int[][]"},
+      {"name": "target", "type": "int"}
+    ],
+    "returns": "boolean"
+  },
+  "limits": {"time_ms": 2000, "memory_kb": 262144},
+  "source_metadata": {"name": "CodeBench Original", "licence": "original", "confidence": 1.0}
+}
