@@ -1,5 +1,6 @@
 """API tests for Phase 1 catalogue endpoints."""
 
+import json
 from collections.abc import Generator
 from pathlib import Path
 
@@ -49,21 +50,34 @@ def client() -> Generator[TestClient, None, None]:
 
 
 def test_list_questions_and_filters(client: TestClient) -> None:
+    payloads = [
+        json.loads(p.read_text(encoding="utf-8")) for p in sorted(QUESTIONS_DIR.glob("*.json"))
+    ]
+    assert len(payloads) >= 10
+
     resp = client.get("/api/questions")
     assert resp.status_code == 200
     items = resp.json()
-    assert len(items) == 10
+    assert len(items) == len(payloads)
     assert {"id", "slug", "title", "difficulty", "topics"} == set(items[0].keys())
 
     easy = client.get("/api/questions", params={"difficulty": "easy"}).json()
-    assert len(easy) == 3
+    assert len(easy) == sum(1 for p in payloads if p["difficulty"] == "easy")
     assert all(item["difficulty"] == "easy" for item in easy)
 
     dp = client.get("/api/questions", params={"topic": "dynamic-programming"}).json()
-    assert {item["slug"] for item in dp} == {"coin-step-minimum", "edit-distance-cost"}
+    expected_dp = {p["slug"] for p in payloads if "dynamic-programming" in p.get("topics", [])}
+    assert {item["slug"] for item in dp} == expected_dp
+    assert {"coin-step-minimum", "edit-distance-cost"} <= expected_dp
 
     search = client.get("/api/questions", params={"q": "Telemetry"}).json()
-    assert [item["slug"] for item in search] == ["longest-unique-telemetry-window"]
+    expected_search = {
+        p["slug"]
+        for p in payloads
+        if "telemetry" in p["title"].lower() or "telemetry" in p["slug"].lower()
+    }
+    assert {item["slug"] for item in search} == expected_search
+    assert "longest-unique-telemetry-window" in expected_search
 
 
 def test_get_question_detail_and_404(client: TestClient) -> None:

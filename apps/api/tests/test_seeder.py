@@ -86,10 +86,10 @@ def seeded_env() -> Generator[tuple[TestClient, sessionmaker[Session]], None, No
         Base.metadata.drop_all(engine)
 
 
-def test_all_ten_question_suites_pass_publish_gate() -> None:
+def test_all_question_suites_pass_publish_gate() -> None:
     question_slugs = {p.stem for p in QUESTIONS_DIR.glob("*.json")}
     suite_files = sorted(SUITES_DIR.glob("*.json"))
-    assert len(question_slugs) == 10
+    assert len(question_slugs) >= 10
     assert {p.stem for p in suite_files} == question_slugs
 
     for path in suite_files:
@@ -99,6 +99,8 @@ def test_all_ten_question_suites_pass_publish_gate() -> None:
 
 
 def test_seeder_is_idempotent_on_double_run() -> None:
+    expected_count = len(list(SUITES_DIR.glob("*.json")))
+    assert expected_count >= 10
     engine = create_engine(
         "sqlite://", connect_args={"check_same_thread": False}, poolclass=StaticPool
     )
@@ -111,10 +113,10 @@ def test_seeder_is_idempotent_on_double_run() -> None:
         tc_count = db.scalar(select(func.count(TestCase.id)))
         ref_count = db.scalar(select(func.count(ReferenceSolution.id)))
 
-    assert first.suites_processed == 10
-    assert second.suites_processed == 10
+    assert first.suites_processed == expected_count
+    assert second.suites_processed == expected_count
     assert tc_count == first.test_cases_written
-    assert ref_count == 30  # 10 questions x 3 languages (python, java, cpp)
+    assert ref_count == expected_count * 3  # expected_count questions x 3 languages
     Base.metadata.drop_all(engine)
 
 

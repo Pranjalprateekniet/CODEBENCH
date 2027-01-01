@@ -72,12 +72,14 @@ def test_invalid_question_bad_difficulty_and_slug_rejected() -> None:
 
 
 def test_importer_is_idempotent_and_gates_dev_user() -> None:
+    expected_count = len(list(QUESTIONS_DIR.glob("*.json")))
+    assert expected_count >= 10
     with _make_memory_session() as db:
         first = import_directory(
             db, QUESTIONS_DIR, dev_user_email="dev@codebench.local", app_env="dev"
         )
-        assert first.questions_created == 10
-        assert first.versions_created == 10
+        assert first.questions_created == expected_count
+        assert first.versions_created == expected_count
         assert first.topics_created >= 10
         assert first.links_created >= 10
         assert first.sources_created == 1
@@ -93,8 +95,8 @@ def test_importer_is_idempotent_and_gates_dev_user() -> None:
         assert second.sources_created == 0
         assert second.dev_user_created == 0
 
-        assert db.scalar(select(func.count()).select_from(Question)) == 10
-        assert db.scalar(select(func.count()).select_from(QuestionVersion)) == 10
+        assert db.scalar(select(func.count()).select_from(Question)) == expected_count
+        assert db.scalar(select(func.count()).select_from(QuestionVersion)) == expected_count
         assert db.scalar(select(func.count()).select_from(QuestionSource)) == 1
         assert db.scalar(select(func.count()).select_from(User)) == 1
 
