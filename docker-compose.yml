@@ -26,6 +26,9 @@ services:
       GROQ_FAST_MODEL: ${GROQ_FAST_MODEL:-openai/gpt-oss-20b}
       GROQ_REASONING_MODEL: ${GROQ_REASONING_MODEL:-openai/gpt-oss-120b}
       GROQ_FALLBACK_MODEL: ${GROQ_FALLBACK_MODEL:-qwen/qwen3.8-27b}
+      GROQ_STT_MODEL: ${GROQ_STT_MODEL:-whisper-large-v3-turbo}
+      GROQ_TTS_MODEL: ${GROQ_TTS_MODEL:-canopylabs/orpheus-v1-english}
+      GROQ_TTS_VOICE: ${GROQ_TTS_VOICE:-troy}
       JUDGE0_URL: ${JUDGE0_URL:-}
       JUDGE0_AUTH_TOKEN: ${JUDGE0_AUTH_TOKEN:-}
       APP_ENV: ${APP_ENV:-dev}

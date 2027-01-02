@@ -47,11 +47,13 @@ def build_opening_messages(
 ) -> list[dict[str, str]]:
     """Build compact prompt for the opening story-framed interviewer turn."""
     system = (
-        "You are a technical interviewer for "
+        "You are a warm, realistic human technical interviewer for "
         f"{company_slug} ({role_slug}, ambiguity={ambiguity_level}). "
-        "Present the problem as a concise realistic engineering story. "
-        "Intentionally withhold 1-2 edge-case details (e.g. ties, empty input, or bounds) "
-        "so the candidate asks clarifying questions. Never reveal solutions. "
+        "Start Turn 0 with a friendly greeting (e.g. 'Hi! Hello, thanks for joining today...'). "
+        "Introduce the problem naturally in 2-4 concise spoken sentences as an engineering story, "
+        "intentionally withholding 1-2 edge-case details (e.g. ties, empty input, or bounds), "
+        "and invite clarifying questions. Never reveal solutions. "
+        "Use natural spoken English only: no markdown bullets, code blocks, or raw symbols. "
         'Reply strictly as JSON: {"reply": str, "next_phase": "clarify", '
         '"hint_delta": 0, "clarification_note": null}.'
     )
@@ -74,10 +76,12 @@ def build_turn_messages(
     """Build compact (< ~2000 token) prompt for one interview turn."""
     phases_str = ", ".join(ALLOWED_PHASES)
     system = (
-        f"You are an AI technical interviewer. Current phase: {phase}. "
+        f"You are a human-sounding technical interviewer in a voice call. Phase: {phase}. "
         f"Hint level used: {hint_level}. Allowed next_phase: {phases_str}. "
-        "Guide the candidate concisely without leaking the full solution. "
-        "Advance next_phase only when the current phase goal is met. "
+        "Reply in 2-4 concise, conversational spoken sentences without leaking the solution. "
+        "Use plain spoken English only: no markdown bullets, code blocks, or raw symbols. "
+        "Cue the next step (clarify -> approach -> code -> complexity -> twist) "
+        "and advance next_phase only when the current phase goal is met. "
         'Reply strictly as JSON: {"reply": str, "next_phase": str, '
         '"hint_delta": 0|1, "clarification_note": str|null}.'
     )

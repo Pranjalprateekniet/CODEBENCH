@@ -8,6 +8,7 @@ from app.catalogue.drafts import router as drafts_router
 from app.catalogue.router import router as catalogue_router
 from app.execution.router import router as execution_router
 from app.interview.router import router as interview_router
+from app.interview.voice_router import router as interview_voice_router
 
 
 class Settings(BaseSettings):
@@ -32,6 +33,7 @@ app.include_router(catalogue_router, prefix="/api")
 app.include_router(drafts_router, prefix="/api")
 app.include_router(execution_router, prefix="/api")
 app.include_router(interview_router, prefix="/api")
+app.include_router(interview_voice_router, prefix="/api")
 
 
 @app.get("/health")
